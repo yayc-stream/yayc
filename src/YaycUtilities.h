@@ -50,6 +50,7 @@ public:
     static bool isPlasma;
     static QDateTime appstartTS;
     static QString settingsFileToDelete;
+    static QString profileToReset;
 
     explicit YaycUtilities(QObject *parent = nullptr);
     ~YaycUtilities() override;
@@ -101,6 +102,10 @@ public:
     Q_INVOKABLE void restartApp(int code);
     Q_INVOKABLE void restartApp();
     Q_INVOKABLE void clearSettings(const QString &settingsUrl);
+    // main.cpp resets it after WebEngine is down (resetProfileDir)
+    Q_INVOKABLE static void scheduleProfileReset(const QString &profilePath);
+    // Deletes data/ and cache/, nothing else: the user picks this path
+    static bool resetProfileDir(const QString &profilePath);
 
     // SIGTERM (pkill, logout) emits quitRequested(), so QML quits cleanly.
     // A second SIGTERM kills at once. Unix only. Call again after Chromium

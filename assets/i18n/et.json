@@ -237,5 +237,8 @@
   "Run": "Käivita",
   "Run this command with a video URL": "Käivita see käsk video URL-iga",
   "Video URL": "Video URL",
-  "Set volume": "Seadista helitugevus"
+  "Set volume": "Seadista helitugevus",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

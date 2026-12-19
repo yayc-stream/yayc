@@ -237,5 +237,8 @@
   "Run": "Suorita",
   "Run this command with a video URL": "Suorita tämä komento videon URL-osoitteella",
   "Video URL": "Videon URL-osoite",
-  "Set volume": "Aseta äänenvoimakkuus"
+  "Set volume": "Aseta äänenvoimakkuus",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

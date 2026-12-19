@@ -237,5 +237,8 @@
   "Run": "Çalıştır",
   "Run this command with a video URL": "Bu komutu bir video URL'si ile çalıştır",
   "Video URL": "Video URL'si",
-  "Set volume": "Ses düzeyini ayarla"
+  "Set volume": "Ses düzeyini ayarla",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

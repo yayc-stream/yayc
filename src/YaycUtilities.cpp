@@ -95,6 +95,7 @@ void onQuitSignal(int)
 bool YaycUtilities::isPlasma = false;
 QDateTime YaycUtilities::appstartTS;
 QString YaycUtilities::settingsFileToDelete;
+QString YaycUtilities::profileToReset;
 
 YaycUtilities::YaycUtilities(QObject *parent)
     : QObject(parent)
@@ -410,6 +411,33 @@ void YaycUtilities::clearSettings(const QString &settingsUrl)
     if (!settingsUrl.isEmpty())
         settingsFileToDelete = QUrl(settingsUrl).toLocalFile();
     restartApp(YaycUtilities::EXIT_CODE_ERASE_SETTINGS);
+}
+
+void YaycUtilities::scheduleProfileReset(const QString &profilePath)
+{
+    profileToReset = profilePath;
+}
+
+bool YaycUtilities::resetProfileDir(const QString &profilePath)
+{
+    const QUrl url(profilePath);
+    const QString path = url.isLocalFile() ? url.toLocalFile() : profilePath;
+    if (path.isEmpty())
+        return false;
+    const QDir dir(path);
+    // Not a WebEngine profile: then data/ is someone else's
+    if (!QFileInfo::exists(dir.filePath(QStringLiteral("data/Cookies")))
+            && !QFileInfo(dir.filePath(QStringLiteral("data/Local Storage"))).isDir()) {
+        qWarning() << "Profile reset: no WebEngine profile in" << path << "- nothing deleted";
+        return false;
+    }
+    bool ok = true;
+    for (const QString &sub : {QStringLiteral("data"), QStringLiteral("cache")}) {
+        QDir subDir(dir.filePath(sub));
+        if (subDir.exists() && !subDir.removeRecursively())
+            ok = false;
+    }
+    return ok;
 }
 
 void YaycUtilities::watchQuitSignals()

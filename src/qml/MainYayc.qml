@@ -1217,7 +1217,39 @@ Item {
         id: profileEditDialog
         dialogTitle: uiTr("Profile directory")
         initialPath: WebBrowsingProfiles.profilePath
+        extraActionText: uiTr("Reset profile") + "…"
+        // Off the record: nothing on disk
+        extraActionEnabled: WebBrowsingProfiles.profilePath !== ""
         onPathAccepted: function(p) { WebBrowsingProfiles.profilePath = p }
+        onExtraActionTriggered: { close(); profileResetDialog.open() }
+    }
+    Dialog {
+        id: profileResetDialog
+        title: uiTr("Reset profile")
+        modal: true
+        width: 600
+        anchors.centerIn: parent
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        Label {
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: uiTr("You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.")
+                  + "\n\n" + WebBrowsingProfiles.profilePath
+        }
+        footer: DialogButtonBox {
+            Button {
+                text: uiTr("Reset")
+                DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
+            }
+            Button {
+                text: uiTr("Cancel")
+                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+            }
+        }
+        onAccepted: {
+            utilities.scheduleProfileReset(WebBrowsingProfiles.profilePath)
+            win.restart()
+        }
     }
     PathEditDialog {
         id: extWorkDirEditDialog

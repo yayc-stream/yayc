@@ -237,5 +237,8 @@
   "Run": "Jalankan",
   "Run this command with a video URL": "Jalankan perintah ini dengan URL video",
   "Video URL": "URL Video",
-  "Set volume": "Atur volume"
+  "Set volume": "Atur volume",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

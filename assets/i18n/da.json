@@ -237,5 +237,8 @@
   "Run": "Kør",
   "Run this command with a video URL": "Kør denne kommando med en video-URL",
   "Video URL": "Video-URL",
-  "Set volume": "Indstil lydstyrke"
+  "Set volume": "Indstil lydstyrke",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

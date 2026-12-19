@@ -237,5 +237,8 @@
   "Run": "运行",
   "Run this command with a video URL": "使用视频 URL 运行此命令",
   "Video URL": "视频 URL",
-  "Set volume": "设置音量"
+  "Set volume": "设置音量",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

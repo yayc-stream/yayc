@@ -15,7 +15,11 @@ Dialog {
 
     property string dialogTitle: ""
     property string initialPath: ""
+    // Optional action left of OK/Cancel
+    property string extraActionText: ""
+    property bool extraActionEnabled: true
     signal pathAccepted(string path)
+    signal extraActionTriggered()
 
     title: dialogTitle
     modal: true
@@ -68,15 +72,29 @@ Dialog {
         }
     }
 
-    footer: DialogButtonBox {
+    // A row: a hidden button takes no space here
+    footer: RowLayout {
         Button {
-            text: uiTr("OK")
-            DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
-            enabled: pathField.text === "" || utilities.directoryExists(pathField.text)
+            visible: dlg.extraActionText !== ""
+            enabled: dlg.extraActionEnabled
+            flat: true
+            text: dlg.extraActionText
+            Layout.leftMargin: 16
+            onClicked: dlg.extraActionTriggered()
         }
-        Button {
-            text: uiTr("Cancel")
-            DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+        DialogButtonBox {
+            Layout.fillWidth: true
+            Button {
+                text: uiTr("OK")
+                DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
+                enabled: pathField.text === "" || utilities.directoryExists(pathField.text)
+            }
+            Button {
+                text: uiTr("Cancel")
+                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+            }
+            onAccepted: dlg.accept()
+            onRejected: dlg.reject()
         }
     }
 

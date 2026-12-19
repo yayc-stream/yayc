@@ -237,5 +237,8 @@
   "Run": "Kjør",
   "Run this command with a video URL": "Kjør denne kommandoen med en video-URL",
   "Video URL": "Video-URL",
-  "Set volume": "Angi volum"
+  "Set volume": "Angi volum",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

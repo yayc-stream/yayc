@@ -237,5 +237,8 @@
   "Run": "Vykdyti",
   "Run this command with a video URL": "Vykdyti šią komandą su vaizdo įrašo URL",
   "Video URL": "Vaizdo įrašo URL",
-  "Set volume": "Nustatyti garsumą"
+  "Set volume": "Nustatyti garsumą",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

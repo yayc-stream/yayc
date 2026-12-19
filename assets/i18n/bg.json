@@ -237,5 +237,8 @@
   "Run": "Изпълни",
   "Run this command with a video URL": "Изпълни тази команда с URL адрес на видео",
   "Video URL": "URL адрес на видео",
-  "Set volume": "Задаване на силата на звука"
+  "Set volume": "Задаване на силата на звука",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

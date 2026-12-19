@@ -237,5 +237,8 @@
   "Run": "Покрени",
   "Run this command with a video URL": "Покрени ову команду са URL-ом видеа",
   "Video URL": "URL видеа",
-  "Set volume": "Postavi jačinu zvuka"
+  "Set volume": "Postavi jačinu zvuka",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

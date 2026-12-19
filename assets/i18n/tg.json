@@ -237,5 +237,8 @@
   "Run": "Patakbuhin",
   "Run this command with a video URL": "Patakbuhin ang command na ito gamit ang video URL",
   "Video URL": "Video URL",
-  "Set volume": "Itakda ang volume"
+  "Set volume": "Itakda ang volume",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

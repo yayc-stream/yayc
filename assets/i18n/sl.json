@@ -237,5 +237,8 @@
   "Run": "Zaženi",
   "Run this command with a video URL": "Zaženi ta ukaz z URL-jem videoposnetka",
   "Video URL": "URL videoposnetka",
-  "Set volume": "Nastavi glasnost"
+  "Set volume": "Nastavi glasnost",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

@@ -237,5 +237,8 @@
   "Run": "Chạy",
   "Run this command with a video URL": "Chạy lệnh này với URL video",
   "Video URL": "URL video",
-  "Set volume": "Thiết lập âm lượng"
+  "Set volume": "Thiết lập âm lượng",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

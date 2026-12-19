@@ -237,5 +237,8 @@
   "Run": "Futtatás",
   "Run this command with a video URL": "Futtasd ezt a parancsot videó URL-lel",
   "Video URL": "Videó URL",
-  "Set volume": "Hangerő beállítása"
+  "Set volume": "Hangerő beállítása",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

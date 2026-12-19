@@ -237,5 +237,8 @@
   "Run": "Ausführen",
   "Run this command with a video URL": "Diesen Befehl mit einer Video-URL ausführen",
   "Video URL": "Video-URL",
-  "Set volume": "Lautstärke festlegen"
+  "Set volume": "Lautstärke festlegen",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

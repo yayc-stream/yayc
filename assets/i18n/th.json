@@ -237,5 +237,8 @@
   "Run": "รัน",
   "Run this command with a video URL": "รันคำสั่งนี้ด้วย URL ของวิดีโอ",
   "Video URL": "URL ของวิดีโอ",
-  "Set volume": "ตั้งค่าระดับเสียง"
+  "Set volume": "ตั้งค่าระดับเสียง",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

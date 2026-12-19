@@ -237,5 +237,8 @@
   "Run": "Keyra",
   "Run this command with a video URL": "Keyra þessa skipun með vefslóð myndbands",
   "Video URL": "Vefslóð myndbands",
-  "Set volume": "Stilla hljóðstyrk"
+  "Set volume": "Stilla hljóðstyrk",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

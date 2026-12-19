@@ -237,5 +237,8 @@
   "Run": "चलाएं",
   "Run this command with a video URL": "वीडियो URL के साथ यह कमांड चलाएं",
   "Video URL": "वीडियो URL",
-  "Set volume": "वॉल्यूम सेट करें"
+  "Set volume": "वॉल्यूम सेट करें",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }

@@ -61,6 +61,7 @@ private slots:
     void quitSignalRestoresPreviousHandler();
     void isSafeToRemoveBackup();
     void isYaycDir();
+    void resetProfileDir();
     void readManifest();
     void writeBytesUntranslated();
     void carryOverDirs();
@@ -2296,6 +2297,33 @@ void TestYayc::isYaycDir()
     QVERIFY(!UpdateConfig::isYaycDir("C:/Users/u/Downloads"));
     QVERIFY(!UpdateConfig::isYaycDir("/home/u/yayc/bin"));
     QVERIFY(!UpdateConfig::isYaycDir(QString()));
+}
+
+void TestYayc::resetProfileDir()
+{
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    const QDir root(tmp.path());
+    auto touch = [&](const QString &rel) {
+        QVERIFY(root.mkpath(QFileInfo(root.filePath(rel)).path()));
+        QFile f(root.filePath(rel));
+        QVERIFY(f.open(QIODevice::WriteOnly));
+    };
+    QVERIFY(!YaycUtilities::resetProfileDir(QString()));
+
+    // No WebEngine profile: data/ is someone else's
+    touch("data/notes.txt");
+    QVERIFY(!YaycUtilities::resetProfileDir(tmp.path()));
+    QVERIFY(QFileInfo::exists(root.filePath("data/notes.txt")));
+
+    // A profile: data/ and cache/ go, everything else stays
+    touch("data/Cookies");
+    touch("cache/Cache_Data/index");
+    touch("bookmarks/video.yayc");
+    QVERIFY(YaycUtilities::resetProfileDir(QUrl::fromLocalFile(tmp.path()).toString()));
+    QVERIFY(!root.exists("data"));
+    QVERIFY(!root.exists("cache"));
+    QVERIFY(QFileInfo::exists(root.filePath("bookmarks/video.yayc")));
 }
 
 void TestYayc::assetNames_data()

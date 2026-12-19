@@ -348,6 +348,9 @@ int main(int argc, char *argv[])
         configLock = singleInstance.release();
     }
     const bool restart = currentExitCode <= YaycUtilities::EXIT_CODE_ERASE_SETTINGS;
+    // WebEngine is down: nothing holds the profile files now
+    if (!YaycUtilities::profileToReset.isEmpty())
+        YaycUtilities::resetProfileDir(YaycUtilities::profileToReset);
     // Before the update: its carry-over would copy the file into the new version
     if (currentExitCode == YaycUtilities::EXIT_CODE_ERASE_SETTINGS) {
         QLoggingCategory category("qmldebug");

@@ -237,5 +237,8 @@
   "Run": "இயக்கு",
   "Run this command with a video URL": "வீடியோ URL உடன் இந்தக் கட்டளையை இயக்கு",
   "Video URL": "வீடியோ URL",
-  "Set volume": "ஒலி அளவை அமைக்கவும்"
+  "Set volume": "ஒலி அளவை அமைக்கவும்",
+  "Reset": "",
+  "Reset profile": "",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
 }
