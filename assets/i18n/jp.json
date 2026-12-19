@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "YouTube と Google からサインアウトされ、このプロファイルのサイトデータはすべて削除されます。ブックマークと履歴は残ります。YAYC が再起動します。",
   "Sign in": "サインイン",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube のサインインが不完全です。再生に失敗する可能性があります。もう一度サインインしてください。",
-  "Your YouTube sign-in expires soon.": "YouTube のサインインはまもなく期限切れになります。"
+  "Your YouTube sign-in expires soon.": "YouTube のサインインはまもなく期限切れになります。",
+  "Add a comment...": "コメントを追加...",
+  "Comment": "コメント",
+  "Comment failed": "コメントの投稿に失敗しました",
+  "Comment posted": "コメントを投稿しました",
+  "Comment...": "コメント...",
+  "Comments are turned off": "コメントはオフになっています",
+  "No answer from YouTube. Check the video before you post again.": "YouTubeから応答がありません。再度投稿する前に動画を確認してください。",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "他のユーザーにあなたのコメントが表示されていません。YouTubeによって非表示にされた可能性があります。手動で再投稿できるよう、コメントをコピーしてください:",
+  "Post": "投稿",
+  "Show in the context menu": "コンテキストメニューに表示"
 }

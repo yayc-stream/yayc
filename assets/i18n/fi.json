@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Sinut kirjataan ulos YouTubesta ja Googlesta, ja kaikki tämän profiilin sivustotiedot poistetaan. Kirjanmerkit ja historia säilyvät. YAYC käynnistyy uudelleen.",
   "Sign in": "Kirjaudu sisään",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube-kirjautuminen on keskeneräinen: toisto saattaa epäonnistua. Kirjaudu uudelleen sisään.",
-  "Your YouTube sign-in expires soon.": "YouTube-kirjautumisesi vanhenee pian."
+  "Your YouTube sign-in expires soon.": "YouTube-kirjautumisesi vanhenee pian.",
+  "Add a comment...": "Lisää kommentti...",
+  "Comment": "Kommentti",
+  "Comment failed": "Kommentin lähetys epäonnistui",
+  "Comment posted": "Kommentti julkaistu",
+  "Comment...": "Kommentti...",
+  "Comments are turned off": "Kommentit on poistettu käytöstä",
+  "No answer from YouTube. Check the video before you post again.": "YouTubesta ei saatu vastausta. Tarkista video ennen kuin julkaiset uudelleen.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Muut eivät näe kommenttiasi: YouTube on ehkä piilottanut sen. Kopioi se ja julkaise uudelleen käsin:",
+  "Post": "Julkaise",
+  "Show in the context menu": "Näytä pikavalikossa"
 }

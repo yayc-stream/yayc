@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "आप YouTube और Google से साइन आउट हो जाएँगे, और इस प्रोफ़ाइल का सारा साइट डेटा मिट जाएगा। बुकमार्क और इतिहास बने रहेंगे। YAYC पुनः आरंभ होगा।",
   "Sign in": "साइन इन करें",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube साइन-इन अधूरा है: प्लेबैक विफल हो सकता है। फिर से साइन इन करें।",
-  "Your YouTube sign-in expires soon.": "आपका YouTube साइन-इन जल्द ही समाप्त हो जाएगा।"
+  "Your YouTube sign-in expires soon.": "आपका YouTube साइन-इन जल्द ही समाप्त हो जाएगा।",
+  "Add a comment...": "टिप्पणी जोड़ें...",
+  "Comment": "टिप्पणी",
+  "Comment failed": "टिप्पणी विफल रही",
+  "Comment posted": "टिप्पणी पोस्ट की गई",
+  "Comment...": "टिप्पणी...",
+  "Comments are turned off": "टिप्पणियाँ बंद हैं",
+  "No answer from YouTube. Check the video before you post again.": "YouTube से कोई उत्तर नहीं मिला। दोबारा पोस्ट करने से पहले वीडियो जाँच लें।",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "अन्य लोग आपकी टिप्पणी नहीं देख सकते: हो सकता है YouTube ने इसे छिपा दिया हो। इसे दोबारा हाथ से पोस्ट करने के लिए कॉपी करें:",
+  "Post": "पोस्ट करें",
+  "Show in the context menu": "संदर्भ मेनू में दिखाएँ"
 }

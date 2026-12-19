@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Þú verður skráð/ur út af YouTube og Google og öllum vefgögnum í þessum prófíl verður eytt. Bókamerki og ferill haldast. YAYC endurræsist.",
   "Sign in": "Skrá inn",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Innskráningu á YouTube er ólokið: spilun gæti mistekist. Skráðu þig inn aftur.",
-  "Your YouTube sign-in expires soon.": "Innskráningin þín á YouTube rennur brátt út."
+  "Your YouTube sign-in expires soon.": "Innskráningin þín á YouTube rennur brátt út.",
+  "Add a comment...": "Bættu við athugasemd...",
+  "Comment": "Athugasemd",
+  "Comment failed": "Athugasemd mistókst",
+  "Comment posted": "Athugasemd birt",
+  "Comment...": "Athugasemd...",
+  "Comments are turned off": "Athugasemdir eru óvirkar",
+  "No answer from YouTube. Check the video before you post again.": "Ekkert svar frá YouTube. Athugaðu myndbandið áður en þú birtir aftur.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Aðrir sjá ekki athugasemdina þína: YouTube gæti hafa falið hana. Afritaðu hana til að birta hana aftur handvirkt:",
+  "Post": "Birta",
+  "Show in the context menu": "Sýna í samhengisvalmynd"
 }

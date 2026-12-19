@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Made-sign out ka sa YouTube at Google, at made-delete ang lahat ng site data sa profile na ito. Mananatili ang mga bookmark at history. Mag-r-restart ang YAYC.",
   "Sign in": "Mag-sign in",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Hindi kumpleto ang pag-sign in sa YouTube: maaaring mabigo ang playback. Mag-sign in muli.",
-  "Your YouTube sign-in expires soon.": "Malapit nang mag-expire ang iyong pag-sign in sa YouTube."
+  "Your YouTube sign-in expires soon.": "Malapit nang mag-expire ang iyong pag-sign in sa YouTube.",
+  "Add a comment...": "Magdagdag ng komento...",
+  "Comment": "Komento",
+  "Comment failed": "Hindi naipost ang komento",
+  "Comment posted": "Naipost na ang komento",
+  "Comment...": "Komento...",
+  "Comments are turned off": "Naka-off ang mga komento",
+  "No answer from YouTube. Check the video before you post again.": "Walang sagot mula sa YouTube. Tingnan ang video bago ulit mag-post.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Hindi makikita ng iba ang iyong komento: maaaring itinago ito ng YouTube. Kopyahin ito para manu-manong i-post muli:",
+  "Post": "I-post",
+  "Show in the context menu": "Ipakita sa context menu"
 }

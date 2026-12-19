@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Budete odhlášeni z YouTube a Googlu a všechna data webu v tomto profilu budou vymazána. Záložky a historie zůstanou. YAYC se restartuje.",
   "Sign in": "Přihlásit se",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Přihlášení k YouTube není úplné: přehrávání se může nezdařit. Přihlaste se znovu.",
-  "Your YouTube sign-in expires soon.": "Vaše přihlášení k YouTube brzy vyprší."
+  "Your YouTube sign-in expires soon.": "Vaše přihlášení k YouTube brzy vyprší.",
+  "Add a comment...": "Přidat komentář...",
+  "Comment": "Komentář",
+  "Comment failed": "Komentář se nepodařilo odeslat",
+  "Comment posted": "Komentář byl odeslán",
+  "Comment...": "Komentář...",
+  "Comments are turned off": "Komentáře jsou vypnuty",
+  "No answer from YouTube. Check the video before you post again.": "Od YouTube nepřišla žádná odpověď. Před dalším odesláním zkontrolujte video.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Ostatní váš komentář nevidí: YouTube jej mohl skrýt. Zkopírujte jej a odešlete znovu ručně:",
+  "Post": "Odeslat",
+  "Show in the context menu": "Zobrazit v kontextové nabídce"
 }

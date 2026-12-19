@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Būsite atjungti nuo YouTube ir Google, o visi šio profilio svetainių duomenys bus ištrinti. Žymės ir istorija liks. YAYC bus paleistas iš naujo.",
   "Sign in": "Prisijungti",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube prisijungimas neužbaigtas: atkūrimas gali nepavykti. Prisijunkite iš naujo.",
-  "Your YouTube sign-in expires soon.": "Jūsų YouTube prisijungimas netrukus baigsis."
+  "Your YouTube sign-in expires soon.": "Jūsų YouTube prisijungimas netrukus baigsis.",
+  "Add a comment...": "Pridėkite komentarą...",
+  "Comment": "Komentaras",
+  "Comment failed": "Komentaro paskelbti nepavyko",
+  "Comment posted": "Komentaras paskelbtas",
+  "Comment...": "Komentaras...",
+  "Comments are turned off": "Komentarai išjungti",
+  "No answer from YouTube. Check the video before you post again.": "YouTube neatsakė. Prieš skelbdami dar kartą patikrinkite vaizdo įrašą.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Kiti nemato jūsų komentaro: YouTube jį galbūt paslėpė. Nukopijuokite jį, kad paskelbtumėte dar kartą rankiniu būdu:",
+  "Post": "Skelbti",
+  "Show in the context menu": "Rodyti kontekstiniame meniu"
 }

@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Veți fi deconectat de la YouTube și Google, iar toate datele site-urilor din acest profil vor fi șterse. Marcajele și istoricul rămân. YAYC va reporni.",
   "Sign in": "Conectați-vă",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Conectarea la YouTube este incompletă: redarea poate eșua. Conectați-vă din nou.",
-  "Your YouTube sign-in expires soon.": "Conectarea dvs. la YouTube expiră în curând."
+  "Your YouTube sign-in expires soon.": "Conectarea dvs. la YouTube expiră în curând.",
+  "Add a comment...": "Adaugă un comentariu...",
+  "Comment": "Comentariu",
+  "Comment failed": "Comentariul nu a putut fi trimis",
+  "Comment posted": "Comentariul a fost postat",
+  "Comment...": "Comentariu...",
+  "Comments are turned off": "Comentariile sunt dezactivate",
+  "No answer from YouTube. Check the video before you post again.": "Niciun răspuns de la YouTube. Verifică videoclipul înainte să postezi din nou.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Ceilalți nu pot vedea comentariul tău: YouTube l-ar fi putut ascunde. Copiază-l pentru a-l posta din nou manual:",
+  "Post": "Postează",
+  "Show in the context menu": "Afișează în meniul contextual"
 }

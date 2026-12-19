@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Bit ćete odjavljeni iz YouTubea i Googlea, a svi podaci o web-mjestima u ovom profilu bit će izbrisani. Oznake i povijest ostaju. YAYC se ponovno pokreće.",
   "Sign in": "Prijavi se",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Prijava na YouTube nije dovršena: reprodukcija može ne uspjeti. Prijavite se ponovno.",
-  "Your YouTube sign-in expires soon.": "Vaša prijava na YouTube uskoro ističe."
+  "Your YouTube sign-in expires soon.": "Vaša prijava na YouTube uskoro ističe.",
+  "Add a comment...": "Dodajte komentar...",
+  "Comment": "Komentar",
+  "Comment failed": "Komentar nije uspio",
+  "Comment posted": "Komentar je objavljen",
+  "Comment...": "Komentar...",
+  "Comments are turned off": "Komentari su isključeni",
+  "No answer from YouTube. Check the video before you post again.": "Nema odgovora s YouTubea. Provjerite videozapis prije ponovnog objavljivanja.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Drugi ne mogu vidjeti vaš komentar: YouTube ga je možda sakrio. Kopirajte ga da ga ručno ponovno objavite:",
+  "Post": "Objavi",
+  "Show in the context menu": "Prikaži u kontekstnom izborniku"
 }

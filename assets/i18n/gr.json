@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Θα αποσυνδεθείτε από το YouTube και το Google, και όλα τα δεδομένα ιστότοπων σε αυτό το προφίλ θα διαγραφούν. Οι σελιδοδείκτες και το ιστορικό θα παραμείνουν. Το YAYC θα επανεκκινηθεί.",
   "Sign in": "Σύνδεση",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Η σύνδεση στο YouTube είναι ελλιπής: η αναπαραγωγή ενδέχεται να αποτύχει. Συνδεθείτε ξανά.",
-  "Your YouTube sign-in expires soon.": "Η σύνδεσή σας στο YouTube λήγει σύντομα."
+  "Your YouTube sign-in expires soon.": "Η σύνδεσή σας στο YouTube λήγει σύντομα.",
+  "Add a comment...": "Προσθέστε σχόλιο...",
+  "Comment": "Σχόλιο",
+  "Comment failed": "Η δημοσίευση του σχολίου απέτυχε",
+  "Comment posted": "Το σχόλιο δημοσιεύτηκε",
+  "Comment...": "Σχόλιο...",
+  "Comments are turned off": "Τα σχόλια είναι απενεργοποιημένα",
+  "No answer from YouTube. Check the video before you post again.": "Δεν υπήρξε απάντηση από το YouTube. Ελέγξτε το βίντεο πριν δημοσιεύσετε ξανά.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Οι άλλοι χρήστες δεν μπορούν να δουν το σχόλιό σας: το YouTube ενδέχεται να το έχει αποκρύψει. Αντιγράψτε το για να το δημοσιεύσετε ξανά χειροκίνητα:",
+  "Post": "Δημοσίευση",
+  "Show in the context menu": "Εμφάνιση στο μενού περιεχομένου"
 }

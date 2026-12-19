@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Sind logitakse välja YouTube'ist ja Google'ist ning selle profiili kõik saidiandmed kustutatakse. Järjehoidjad ja ajalugu jäävad alles. YAYC käivitub uuesti.",
   "Sign in": "Logi sisse",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube'i sisselogimine on poolik: esitamine võib ebaõnnestuda. Logi uuesti sisse.",
-  "Your YouTube sign-in expires soon.": "Sinu YouTube'i sisselogimine aegub varsti."
+  "Your YouTube sign-in expires soon.": "Sinu YouTube'i sisselogimine aegub varsti.",
+  "Add a comment...": "Lisa kommentaar...",
+  "Comment": "Kommentaar",
+  "Comment failed": "Kommentaari lisamine ebaõnnestus",
+  "Comment posted": "Kommentaar postitatud",
+  "Comment...": "Kommentaar...",
+  "Comments are turned off": "Kommentaarid on välja lülitatud",
+  "No answer from YouTube. Check the video before you post again.": "YouTube ei vastanud. Kontrolli videot enne uuesti postitamist.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Teised ei näe sinu kommentaari: YouTube on selle võib-olla peitnud. Kopeeri see, et saaksid selle käsitsi uuesti postitada:",
+  "Post": "Postita",
+  "Show in the context menu": "Näita kontekstimenüüs"
 }

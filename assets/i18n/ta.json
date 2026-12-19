@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "நீங்கள் YouTube மற்றும் Google இலிருந்து வெளியேற்றப்படுவீர்கள், இந்த சுயவிவரத்தின் அனைத்து தள தரவும் அழிக்கப்படும். புக்மார்க்குகளும் வரலாறும் அப்படியே இருக்கும். YAYC மறுதொடக்கம் செய்யப்படும்.",
   "Sign in": "உள்நுழை",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube உள்நுழைவு முழுமையடையவில்லை: இயக்கம் தோல்வியடையலாம். மீண்டும் உள்நுழையவும்.",
-  "Your YouTube sign-in expires soon.": "உங்கள் YouTube உள்நுழைவு விரைவில் காலாவதியாகும்."
+  "Your YouTube sign-in expires soon.": "உங்கள் YouTube உள்நுழைவு விரைவில் காலாவதியாகும்.",
+  "Add a comment...": "கருத்தைச் சேர்க்கவும்...",
+  "Comment": "கருத்து",
+  "Comment failed": "கருத்து இடுவது தோல்வியடைந்தது",
+  "Comment posted": "கருத்து இடப்பட்டது",
+  "Comment...": "கருத்து...",
+  "Comments are turned off": "கருத்துகள் முடக்கப்பட்டுள்ளன",
+  "No answer from YouTube. Check the video before you post again.": "YouTube-இடமிருந்து பதில் இல்லை. மீண்டும் இடுவதற்கு முன் வீடியோவைச் சரிபார்க்கவும்.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "உங்கள் கருத்தை மற்றவர்கள் பார்க்க முடியவில்லை: YouTube அதை மறைத்திருக்கலாம். கைமுறையாக மீண்டும் இட அதை நகலெடுக்கவும்:",
+  "Post": "இடுக",
+  "Show in the context menu": "சூழல் பட்டியலில் காட்டு"
 }

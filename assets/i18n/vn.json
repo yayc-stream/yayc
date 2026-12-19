@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Bạn sẽ bị đăng xuất khỏi YouTube và Google, và toàn bộ dữ liệu trang web trong hồ sơ này sẽ bị xóa. Dấu trang và lịch sử vẫn được giữ lại. YAYC sẽ khởi động lại.",
   "Sign in": "Đăng nhập",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Đăng nhập YouTube chưa hoàn tất: việc phát có thể thất bại. Vui lòng đăng nhập lại.",
-  "Your YouTube sign-in expires soon.": "Phiên đăng nhập YouTube của bạn sắp hết hạn."
+  "Your YouTube sign-in expires soon.": "Phiên đăng nhập YouTube của bạn sắp hết hạn.",
+  "Add a comment...": "Thêm bình luận...",
+  "Comment": "Bình luận",
+  "Comment failed": "Đăng bình luận thất bại",
+  "Comment posted": "Đã đăng bình luận",
+  "Comment...": "Bình luận...",
+  "Comments are turned off": "Bình luận đã bị tắt",
+  "No answer from YouTube. Check the video before you post again.": "YouTube không phản hồi. Hãy kiểm tra video trước khi đăng lại.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Người khác không thể thấy bình luận của bạn: YouTube có thể đã ẩn nó. Hãy sao chép để tự đăng lại:",
+  "Post": "Đăng",
+  "Show in the context menu": "Hiển thị trong menu ngữ cảnh"
 }

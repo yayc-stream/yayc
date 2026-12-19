@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Та YouTube болон Google-ээс гарах бөгөөд энэ профайл дахь вэбсайтын бүх өгөгдөл устгагдана. Хадгалсан хаягууд болон түүх хадгалагдана. YAYC дахин эхэлнэ.",
   "Sign in": "Нэвтрэх",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube-д нэвтрэлт дутуу байна: тоглуулахад алдаа гарч магадгүй. Дахин нэвтэрнэ үү.",
-  "Your YouTube sign-in expires soon.": "Таны YouTube-д нэвтрэлт удахгүй дуусна."
+  "Your YouTube sign-in expires soon.": "Таны YouTube-д нэвтрэлт удахгүй дуусна.",
+  "Add a comment...": "Сэтгэгдэл нэмэх...",
+  "Comment": "Сэтгэгдэл",
+  "Comment failed": "Сэтгэгдэл нийтлэхэд алдаа гарлаа",
+  "Comment posted": "Сэтгэгдэл нийтлэгдлээ",
+  "Comment...": "Сэтгэгдэл...",
+  "Comments are turned off": "Сэтгэгдэл идэвхгүй болгосон байна",
+  "No answer from YouTube. Check the video before you post again.": "YouTube-ээс хариу ирсэнгүй. Дахин нийтлэхийн өмнө видеог шалгана уу.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Бусад хүмүүс таны сэтгэгдлийг харахгүй байна: YouTube үүнийг нуусан байж магадгүй. Дахин гараар нийтлэхийн тулд хуулж авна уу:",
+  "Post": "Нийтлэх",
+  "Show in the context menu": "Контекст цэсэд харуулах"
 }

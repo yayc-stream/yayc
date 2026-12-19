@@ -728,6 +728,15 @@ Item {
                         function onYoutubeLoggedInChanged() {
                             root.youtubeLoggedIn = webEngineViewLoader.item.youtubeLoggedIn
                         }
+                        // Full text on Copy; the toast shows the start
+                        function onCommentHidden(text) {
+                            toasts.show("comment-" + Date.now(),
+                                        uiTr("Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:")
+                                        + "\n\n" + (text.length > 300 ? text.substring(0, 300) + "…" : text),
+                                        { level: "warning",
+                                          actionText: uiTr("Copy"),
+                                          action: function() { utilities.copyText(text) } })
+                        }
                     }
                 } // Loader
 

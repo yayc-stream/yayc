@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "תצא/י מ-YouTube ומ-Google, וכל נתוני האתרים בפרופיל זה יימחקו. הסימניות וההיסטוריה יישארו. YAYC יופעל מחדש.",
   "Sign in": "התחברות",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "ההתחברות ל-YouTube אינה שלמה: ההפעלה עלולה להיכשל. יש להתחבר שוב.",
-  "Your YouTube sign-in expires soon.": "ההתחברות שלך ל-YouTube פוקעת בקרוב."
+  "Your YouTube sign-in expires soon.": "ההתחברות שלך ל-YouTube פוקעת בקרוב.",
+  "Add a comment...": "הוסף תגובה...",
+  "Comment": "תגובה",
+  "Comment failed": "שליחת התגובה נכשלה",
+  "Comment posted": "התגובה פורסמה",
+  "Comment...": "תגובה...",
+  "Comments are turned off": "התגובות כבויות",
+  "No answer from YouTube. Check the video before you post again.": "לא התקבלה תשובה מ-YouTube. בדוק את הסרטון לפני שתפרסם שוב.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "אחרים לא יכולים לראות את התגובה שלך: ייתכן ש-YouTube הסתיר אותה. העתק אותה כדי לפרסם אותה שוב ידנית:",
+  "Post": "פרסם",
+  "Show in the context menu": "הצג בתפריט ההקשר"
 }

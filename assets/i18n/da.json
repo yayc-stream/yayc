@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Du bliver logget ud af YouTube og Google, og alle webstedsdata i denne profil slettes. Bogmærker og historik bevares. YAYC genstarter.",
   "Sign in": "Log ind",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube-login er ufuldstændigt: afspilning kan mislykkes. Log ind igen.",
-  "Your YouTube sign-in expires soon.": "Dit YouTube-login udløber snart."
+  "Your YouTube sign-in expires soon.": "Dit YouTube-login udløber snart.",
+  "Add a comment...": "Skriv en kommentar...",
+  "Comment": "Kommentar",
+  "Comment failed": "Kommentaren kunne ikke sendes",
+  "Comment posted": "Kommentaren er sendt",
+  "Comment...": "Kommentar...",
+  "Comments are turned off": "Kommentarer er slået fra",
+  "No answer from YouTube. Check the video before you post again.": "Intet svar fra YouTube. Tjek videoen, før du sender igen.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Andre kan ikke se din kommentar: YouTube har muligvis skjult den. Kopiér den for at sende den igen manuelt:",
+  "Post": "Send",
+  "Show in the context menu": "Vis i genvejsmenuen"
 }

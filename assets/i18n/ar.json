@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "سيتم تسجيل خروجك من YouTube وGoogle، وسيتم حذف جميع بيانات المواقع في هذا الملف الشخصي. ستبقى الإشارات المرجعية والسجل. سيُعاد تشغيل YAYC.",
   "Sign in": "تسجيل الدخول",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "تسجيل الدخول إلى YouTube غير مكتمل: قد يفشل التشغيل. يُرجى تسجيل الدخول مرة أخرى.",
-  "Your YouTube sign-in expires soon.": "ستنتهي صلاحية تسجيل الدخول إلى YouTube قريبًا."
+  "Your YouTube sign-in expires soon.": "ستنتهي صلاحية تسجيل الدخول إلى YouTube قريبًا.",
+  "Add a comment...": "أضف تعليقًا...",
+  "Comment": "تعليق",
+  "Comment failed": "فشل نشر التعليق",
+  "Comment posted": "تم نشر التعليق",
+  "Comment...": "تعليق...",
+  "Comments are turned off": "التعليقات متوقفة",
+  "No answer from YouTube. Check the video before you post again.": "لم يصل رد من YouTube. تحقق من الفيديو قبل إعادة النشر.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "لا يستطيع الآخرون رؤية تعليقك: ربما أخفاه YouTube. انسخه لتعيد نشره يدويًا:",
+  "Post": "نشر",
+  "Show in the context menu": "إظهار في قائمة السياق"
 }

@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "您将退出 YouTube 和 Google 账号，此配置文件中的所有网站数据将被清除。书签和历史记录会保留。YAYC 将重新启动。",
   "Sign in": "登录",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube 登录不完整：播放可能会失败。请重新登录。",
-  "Your YouTube sign-in expires soon.": "您的 YouTube 登录即将过期。"
+  "Your YouTube sign-in expires soon.": "您的 YouTube 登录即将过期。",
+  "Add a comment...": "添加评论...",
+  "Comment": "评论",
+  "Comment failed": "评论失败",
+  "Comment posted": "评论已发布",
+  "Comment...": "评论...",
+  "Comments are turned off": "评论功能已关闭",
+  "No answer from YouTube. Check the video before you post again.": "YouTube 无响应。再次发布前请检查视频。",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "其他人无法看到你的评论：YouTube 可能已将其隐藏。请复制内容以手动重新发布：",
+  "Post": "发布",
+  "Show in the context menu": "在右键菜单中显示"
 }

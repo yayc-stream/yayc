@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Kijelentkezik a YouTube-ból és a Google-ból, a profilban lévő összes webhelyadat törlődik. A könyvjelzők és az előzmények megmaradnak. A YAYC újraindul.",
   "Sign in": "Bejelentkezés",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "A YouTube-bejelentkezés hiányos: a lejátszás meghiúsulhat. Jelentkezzen be újra.",
-  "Your YouTube sign-in expires soon.": "A YouTube-bejelentkezése hamarosan lejár."
+  "Your YouTube sign-in expires soon.": "A YouTube-bejelentkezése hamarosan lejár.",
+  "Add a comment...": "Hozzászólás hozzáadása...",
+  "Comment": "Hozzászólás",
+  "Comment failed": "A hozzászólás elküldése sikertelen",
+  "Comment posted": "A hozzászólás közzétéve",
+  "Comment...": "Hozzászólás...",
+  "Comments are turned off": "A hozzászólások ki vannak kapcsolva",
+  "No answer from YouTube. Check the video before you post again.": "Nincs válasz a YouTube-tól. Ellenőrizd a videót, mielőtt újra közzéteszed.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Mások nem látják a hozzászólásodat: a YouTube elrejthette. Másold ki, hogy kézzel újra közzétehesd:",
+  "Post": "Közzététel",
+  "Show in the context menu": "Megjelenítés a helyi menüben"
 }

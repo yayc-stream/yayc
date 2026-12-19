@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Ще бъдете изведени от YouTube и Google, а всички данни за сайтове в този профил ще бъдат изтрити. Отметките и историята се запазват. YAYC ще се рестартира.",
   "Sign in": "Вход",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Входът в YouTube е непълен: възпроизвеждането може да не работи. Влезте отново.",
-  "Your YouTube sign-in expires soon.": "Входът ви в YouTube скоро ще изтече."
+  "Your YouTube sign-in expires soon.": "Входът ви в YouTube скоро ще изтече.",
+  "Add a comment...": "Добавете коментар...",
+  "Comment": "Коментар",
+  "Comment failed": "Неуспешно публикуване на коментар",
+  "Comment posted": "Коментарът е публикуван",
+  "Comment...": "Коментар...",
+  "Comments are turned off": "Коментарите са изключени",
+  "No answer from YouTube. Check the video before you post again.": "Няма отговор от YouTube. Проверете видеото, преди да публикувате отново.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Други потребители не могат да видят коментара ви: YouTube може да го е скрил. Копирайте го, за да го публикувате отново ръчно:",
+  "Post": "Публикуване",
+  "Show in the context menu": "Показване в контекстното меню"
 }

@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Jūs tiksiet izrakstīts no YouTube un Google, un visi vietņu dati šajā profilā tiks dzēsti. Grāmatzīmes un vēsture tiks saglabātas. YAYC tiks restartēts.",
   "Sign in": "Pierakstīties",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube pieteikšanās nav pabeigta: atskaņošana var neizdoties. Lūdzu, pierakstieties vēlreiz.",
-  "Your YouTube sign-in expires soon.": "Jūsu YouTube pieteikšanās drīz beigsies."
+  "Your YouTube sign-in expires soon.": "Jūsu YouTube pieteikšanās drīz beigsies.",
+  "Add a comment...": "Pievienot komentāru...",
+  "Comment": "Komentārs",
+  "Comment failed": "Komentāra publicēšana neizdevās",
+  "Comment posted": "Komentārs publicēts",
+  "Comment...": "Komentārs...",
+  "Comments are turned off": "Komentāri ir izslēgti",
+  "No answer from YouTube. Check the video before you post again.": "Nav atbildes no YouTube. Pārbaudiet video, pirms publicējat vēlreiz.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Citi nevar redzēt jūsu komentāru: YouTube, iespējams, to ir paslēpis. Nokopējiet to, lai publicētu vēlreiz manuāli:",
+  "Post": "Publicēt",
+  "Show in the context menu": "Rādīt kontekstizvēlnē"
 }

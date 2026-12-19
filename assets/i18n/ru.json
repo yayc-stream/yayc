@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Вы выйдете из YouTube и Google, а все данные сайтов в этом профиле будут удалены. Закладки и история сохранятся. YAYC перезапустится.",
   "Sign in": "Войти",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Вход в YouTube не завершён: воспроизведение может не работать. Войдите снова.",
-  "Your YouTube sign-in expires soon.": "Срок действия вашего входа в YouTube скоро истечёт."
+  "Your YouTube sign-in expires soon.": "Срок действия вашего входа в YouTube скоро истечёт.",
+  "Add a comment...": "Добавьте комментарий...",
+  "Comment": "Комментарий",
+  "Comment failed": "Не удалось отправить комментарий",
+  "Comment posted": "Комментарий опубликован",
+  "Comment...": "Комментарий...",
+  "Comments are turned off": "Комментарии отключены",
+  "No answer from YouTube. Check the video before you post again.": "YouTube не ответил. Проверьте видео, прежде чем отправлять комментарий снова.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Другие пользователи не видят ваш комментарий: YouTube мог скрыть его. Скопируйте текст, чтобы опубликовать его вручную:",
+  "Post": "Опубликовать",
+  "Show in the context menu": "Показывать в контекстном меню"
 }

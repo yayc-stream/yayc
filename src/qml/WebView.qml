@@ -89,50 +89,154 @@ Item {
     // with the page by pinLostPoll.
     property bool pinPaused: false
 
-    // --- YouTube login and rating ---------------------------------------------
+    // --- YouTube login, rating and comments --------------------------------------
     // Read at each page load: sign-in and sign-out are full loads.
     property bool youtubeLoggedIn: false
     property int youtubeRateSeq: 0
     property string youtubeRateAction: ""
+    property int youtubeCommentSeq: 0
+    property int commentCheckSeq: 0
 
-    // The id comes from a page link, so it is checked before it goes into the script.
-    function youtubeRateVideo(key, action) {
+    // A posted comment that others cannot see: MainYayc shows a toast with it
+    signal commentHidden(string text)
+
+    // The id comes from a page link, so it is checked before it goes into a script.
+    // "" = not valid.
+    function youtubeVideoId(key) {
         var id = key.replace(/^YTB[vs]_/, "")
-        if (!/^[A-Za-z0-9_-]{6,}$/.test(id))
+        return /^[A-Za-z0-9_-]{6,}$/.test(id) ? id : ""
+    }
+
+    function youtubeRateVideo(key, action) {
+        var id = youtubeVideoId(key)
+        if (id === "")
             return
         root.youtubeRateSeq += 1
         root.youtubeRateAction = action
         runScript(WebEngineInternals.getYoutubeRateVideoScript(id, action, root.youtubeRateSeq))
-        youtubeRatePoll.attempts = 0
-        youtubeRatePoll.restart()
+        youtubeRatePoll.begin(root.youtubeRateSeq)
     }
 
-    // runJavaScript cannot wait for the fetch, so its result is polled.
-    Timer {
-        id: youtubeRatePoll
+    function youtubePostComment(key, text) {
+        var id = youtubeVideoId(key)
+        if (id === "")
+            return false
+        root.youtubeCommentSeq += 1
+        runScript(WebEngineInternals.getYoutubeCommentScript(id, text, root.youtubeCommentSeq))
+        youtubeCommentPoll.begin(root.youtubeCommentSeq)
+        return true
+    }
+
+    // runJavaScript cannot wait for a fetch: the script leaves its result, with its
+    // seq, in a window variable that is read here.
+    component ScriptResultPoll: Timer {
+        id: poll
+        required property string resultExpr
+        property int maxAttempts: 40
+        property int seq: 0
         property int attempts: 0
+        signal done(var res)
+        signal timedOut()
+
+        function begin(newSeq) {
+            seq = newSeq
+            attempts = 0
+            restart()
+        }
+
         interval: 250
         repeat: true
         onTriggered: {
-            if (++attempts > 40) {
+            if (++attempts > maxAttempts) {
                 stop()
-                rateOverlay.show(uiTr("Rating failed"))
+                timedOut()
                 return
             }
-            webEngineView.runJavaScript("window.__yayc_youtubeRateResult || null", function(res) {
-                if (!youtubeRatePoll.running || !res || res.seq !== root.youtubeRateSeq)
+            webEngineView.runJavaScript("(" + resultExpr + ") || null", function(res) {
+                if (!poll.running || !res || res.seq !== poll.seq)
                     return
-                youtubeRatePoll.stop()
-                if (!res.ok)
-                    rateOverlay.show(uiTr("Rating failed") + " (" + res.status + ")")
-                else if (root.youtubeRateAction === "like")
-                    rateOverlay.show(uiTr("Liked"))
-                else if (root.youtubeRateAction === "dislike")
-                    rateOverlay.show(uiTr("Disliked"))
-                else
-                    rateOverlay.show(uiTr("Rating removed"))
+                poll.stop()
+                poll.done(res)
             })
         }
+    }
+
+    ScriptResultPoll {
+        id: youtubeRatePoll
+        resultExpr: "window.__yayc_youtubeRateResult"
+        onTimedOut: rateOverlay.show(uiTr("Rating failed"))
+        onDone: (res) => {
+            if (!res.ok)
+                rateOverlay.show(uiTr("Rating failed") + " (" + res.status + ")")
+            else if (root.youtubeRateAction === "like")
+                rateOverlay.show(uiTr("Liked"))
+            else if (root.youtubeRateAction === "dislike")
+                rateOverlay.show(uiTr("Disliked"))
+            else
+                rateOverlay.show(uiTr("Rating removed"))
+        }
+    }
+
+    ScriptResultPoll {
+        id: youtubeCommentPoll
+        resultExpr: "window.__yayc_youtubeCommentResult"
+        maxAttempts: 80 // three fetches in a row
+        onTimedOut: commentDialog.fail(
+                        uiTr("No answer from YouTube. Check the video before you post again."))
+        onDone: (res) => commentDialog.finish(res)
+    }
+
+    // Checks that others can see a posted comment. Several attempts: a new comment
+    // can take a while to show. Only a "not found" answer counts; an attempt that
+    // could not run (page off YouTube, no answer) does not.
+    component CommentCheck: Timer {
+        id: check
+        required property string newestToken
+        required property string commentId
+        required property string text
+        // Seconds after the post
+        readonly property var delays: [5, 20, 60]
+        property int step: 0
+        property bool notFound: false
+
+        function advance() {
+            if (++step < delays.length) {
+                interval = (delays[step] - delays[step - 1]) * 1000
+                restart()
+                return
+            }
+            if (notFound)
+                root.commentHidden(text)
+            destroy()
+        }
+
+        interval: delays[0] * 1000
+        running: true
+        onTriggered: {
+            root.commentCheckSeq += 1
+            root.runScript(WebEngineInternals.getYoutubeCommentCheckScript(
+                               newestToken, commentId, text, root.commentCheckSeq))
+            checkPoll.begin(root.commentCheckSeq)
+        }
+
+        property ScriptResultPoll checkPoll: ScriptResultPoll {
+            resultExpr: "(window.__yayc_commentChecks || {})[" + seq + "]"
+            onTimedOut: check.advance()
+            onDone: (res) => {
+                if (res.found) {
+                    check.destroy()
+                    return
+                }
+                if (res.found === false)
+                    check.notFound = true
+                check.advance()
+            }
+        }
+    }
+
+    Component {
+        id: commentCheckComponent
+        CommentCheck {}
     }
 
     onPreviewPinnedChanged: {
@@ -775,6 +879,7 @@ Item {
         component CtxYoutubeRateMenu: Menu {
             id: youtubeRateMenu
             required property string ctxKey
+            required property string ctxTitle
             title: uiTr("Feedback")
             icon.source: "/icons/thumb_up.svg"
             enabled: root.youtubeLoggedIn && webEngineView.isYoutubePage
@@ -792,6 +897,12 @@ Item {
                 text: uiTr("Remove rating")
                 icon.source: "/icons/cancel.svg"
                 onTriggered: root.youtubeRateVideo(youtubeRateMenu.ctxKey, "removelike")
+            }
+            MenuSeparator {}
+            MenuItem {
+                text: uiTr("Comment...")
+                icon.source: "/icons/comment.svg"
+                onTriggered: commentDialog.openFor(youtubeRateMenu.ctxKey, youtubeRateMenu.ctxTitle)
             }
         }
 
@@ -851,6 +962,7 @@ Item {
             }
             CtxYoutubeRateMenu {
                 ctxKey: webEngineView._ctxMenuAdded.requestedKey
+                ctxTitle: webEngineView._ctxMenuAdded.requestedLinkText
             }
             CtxClipboardActions { ctxLink: webEngineView._ctxMenuAdded.requestedLink }
             CtxExtAppsMenu {
@@ -935,6 +1047,7 @@ Item {
             }
             CtxYoutubeRateMenu {
                 ctxKey: webEngineView._ctxMenuNotAdded.requestedKey
+                ctxTitle: webEngineView._ctxMenuNotAdded.requestedLinkText
             }
             CtxClipboardActions { ctxLink: webEngineView._ctxMenuNotAdded.requestedLink }
             CtxExtAppsMenu {
@@ -1074,6 +1187,153 @@ Item {
     FlashOverlay {
         id: rateOverlay
         fontSize: 32
+    }
+
+    // Locked while posting: the user gets the outcome before the dialog can go.
+    // A failure keeps the text for a retry.
+    Dialog {
+        id: commentDialog
+        property string videoKey: ""
+        property string videoTitle: ""
+        property string postedText: ""
+        property bool posting: false
+        property string errorText: ""
+
+        function openFor(key, title) {
+            if (key !== videoKey) {
+                commentText.text = ""
+                errorText = ""
+            }
+            videoKey = key
+            // Link text of a thumbnail: title, channel, views on separate lines
+            videoTitle = title.trim().split("\n")[0]
+            open()
+        }
+
+        function post() {
+            var text = commentText.text.trim()
+            if (text === "" || posting)
+                return
+            errorText = ""
+            postedText = text
+            if (!root.youtubePostComment(videoKey, text)) {
+                errorText = uiTr("Comment failed")
+                return
+            }
+            posting = true
+        }
+
+        function fail(message) {
+            posting = false
+            errorText = message
+        }
+
+        function finish(res) {
+            if (!res.created) {
+                fail(res.status === "comments off"
+                     ? uiTr("Comments are turned off")
+                     : uiTr("Comment failed") + " (" + res.status + ")")
+                return
+            }
+            posting = false
+            commentText.text = ""
+            close()
+            rateOverlay.show(uiTr("Comment posted"))
+            // No sort menu, nothing to read: no check
+            if (res.newestToken)
+                commentCheckComponent.createObject(root, {
+                    newestToken: res.newestToken,
+                    commentId: res.commentId || "",
+                    text: postedText
+                })
+        }
+
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(640, parent.width - 32)
+        modal: true
+        closePolicy: posting ? Popup.NoAutoClose
+                             : Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        title: uiTr("Comment")
+        onOpened: commentText.forceActiveFocus()
+
+        ColumnLayout {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            spacing: 8
+
+            Label {
+                Layout.fillWidth: true
+                visible: commentDialog.videoTitle !== ""
+                text: commentDialog.videoTitle
+                elide: Text.ElideRight
+                font.pixelSize: YaycProperties.fsP1
+                color: YaycProperties.textColor
+            }
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 160
+                TextArea {
+                    id: commentText
+                    wrapMode: TextEdit.Wrap
+                    selectByMouse: true
+                    readOnly: commentDialog.posting
+                    font.pixelSize: YaycProperties.fsP1
+                    placeholderText: uiTr("Add a comment...")
+                    Keys.onPressed: (event) => {
+                        if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
+                                && (event.modifiers & Qt.ControlModifier)) {
+                            commentDialog.post()
+                            event.accepted = true
+                        }
+                    }
+                }
+            }
+            Label {
+                Layout.fillWidth: true
+                visible: commentDialog.errorText !== ""
+                text: commentDialog.errorText
+                wrapMode: Text.WordWrap
+                font.pixelSize: YaycProperties.fsP1
+                color: "firebrick"
+            }
+        }
+
+        // Cancel left of Post, as in the other dialogs. The spinner takes the
+        // place of Post while posting.
+        footer: Item {
+            implicitHeight: commentButtons.implicitHeight + 16
+            RowLayout {
+                id: commentButtons
+                anchors.fill: parent
+                anchors.margins: 8
+                Item { Layout.fillWidth: true }
+                Button {
+                    text: uiTr("Cancel")
+                    enabled: !commentDialog.posting
+                    onClicked: commentDialog.close()
+                }
+                Item {
+                    implicitWidth: postButton.implicitWidth
+                    implicitHeight: postButton.implicitHeight
+                    Button {
+                        id: postButton
+                        anchors.fill: parent
+                        text: uiTr("Post")
+                        visible: !commentDialog.posting
+                        enabled: commentText.text.trim() !== ""
+                        onClicked: commentDialog.post()
+                    }
+                    BusyIndicator {
+                        anchors.centerIn: parent
+                        height: parent.height
+                        width: height
+                        running: commentDialog.posting
+                        visible: running
+                    }
+                }
+            }
+        }
     }
 
     property RowLayout webViewTools: RowLayout {

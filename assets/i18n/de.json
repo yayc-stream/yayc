@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Sie werden von YouTube und Google abgemeldet, und alle Website-Daten in diesem Profil werden gelöscht. Lesezeichen und Verlauf bleiben erhalten. YAYC wird neu gestartet.",
   "Sign in": "Anmelden",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Die YouTube-Anmeldung ist unvollständig: Die Wiedergabe kann fehlschlagen. Bitte melden Sie sich erneut an.",
-  "Your YouTube sign-in expires soon.": "Ihre YouTube-Anmeldung läuft bald ab."
+  "Your YouTube sign-in expires soon.": "Ihre YouTube-Anmeldung läuft bald ab.",
+  "Add a comment...": "Kommentar hinzufügen ...",
+  "Comment": "Kommentar",
+  "Comment failed": "Kommentar fehlgeschlagen",
+  "Comment posted": "Kommentar veröffentlicht",
+  "Comment...": "Kommentar ...",
+  "Comments are turned off": "Kommentare sind deaktiviert",
+  "No answer from YouTube. Check the video before you post again.": "Keine Antwort von YouTube. Überprüfe das Video, bevor du erneut postest.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Andere können deinen Kommentar nicht sehen: YouTube hat ihn möglicherweise ausgeblendet. Kopiere ihn, um ihn manuell erneut zu veröffentlichen:",
+  "Post": "Veröffentlichen",
+  "Show in the context menu": "Im Kontextmenü anzeigen"
 }

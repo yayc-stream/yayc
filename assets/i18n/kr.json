@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "YouTube 및 Google에서 로그아웃되며, 이 프로필의 모든 사이트 데이터가 삭제됩니다. 북마크와 방문 기록은 유지됩니다. YAYC가 다시 시작됩니다.",
   "Sign in": "로그인",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube 로그인이 완료되지 않았습니다. 재생이 실패할 수 있습니다. 다시 로그인하세요.",
-  "Your YouTube sign-in expires soon.": "YouTube 로그인이 곧 만료됩니다."
+  "Your YouTube sign-in expires soon.": "YouTube 로그인이 곧 만료됩니다.",
+  "Add a comment...": "댓글 추가...",
+  "Comment": "댓글",
+  "Comment failed": "댓글 게시 실패",
+  "Comment posted": "댓글이 게시되었습니다",
+  "Comment...": "댓글...",
+  "Comments are turned off": "댓글이 꺼져 있습니다",
+  "No answer from YouTube. Check the video before you post again.": "YouTube에서 응답이 없습니다. 다시 게시하기 전에 동영상을 확인하세요.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "다른 사용자에게 댓글이 보이지 않습니다. YouTube에서 댓글을 숨겼을 수 있습니다. 직접 다시 게시하려면 댓글을 복사하세요:",
+  "Post": "게시",
+  "Show in the context menu": "컨텍스트 메뉴에 표시"
 }

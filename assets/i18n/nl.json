@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "U wordt afgemeld bij YouTube en Google, en alle sitegegevens in dit profiel worden gewist. Bladwijzers en geschiedenis blijven behouden. YAYC wordt opnieuw gestart.",
   "Sign in": "Aanmelden",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Aanmelding bij YouTube is onvolledig: afspelen kan mislukken. Meld je opnieuw aan.",
-  "Your YouTube sign-in expires soon.": "Je aanmelding bij YouTube verloopt binnenkort."
+  "Your YouTube sign-in expires soon.": "Je aanmelding bij YouTube verloopt binnenkort.",
+  "Add a comment...": "Een reactie toevoegen...",
+  "Comment": "Reactie",
+  "Comment failed": "Reactie plaatsen mislukt",
+  "Comment posted": "Reactie geplaatst",
+  "Comment...": "Reactie...",
+  "Comments are turned off": "Reacties zijn uitgeschakeld",
+  "No answer from YouTube. Check the video before you post again.": "Geen reactie van YouTube. Controleer de video voordat je opnieuw plaatst.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Anderen kunnen je reactie niet zien: YouTube heeft deze mogelijk verborgen. Kopieer hem om hem handmatig opnieuw te plaatsen:",
+  "Post": "Plaatsen",
+  "Show in the context menu": "Weergeven in het contextmenu"
 }

@@ -572,18 +572,10 @@ var ytplayer = activeShort.querySelector('ytd-player[id=\"player\"]').getPlayer(
         })();
     "
 
-    // The like button's web API. Each action sets a state; none toggles.
-    // Same-origin fetch: youtube.com pages only. runJavaScript does not await,
-    // so the result goes to window.__yayc_youtubeRateResult.
-    function getYoutubeRateVideoScript(videoId, action, seq) {
-        return "
-        (function() {
-            var seq = " + seq + ";
-            var videoId = '" + videoId + "';
-            var action = '" + action + "';
-            function done(ok, status) {
-                window.__yayc_youtubeRateResult = { seq: seq, ok: ok, status: status };
-            }
+    // InnerTube calls as YouTube's own web client makes them, for the scripts below.
+    // Same-origin fetch: youtube.com pages only. runJavaScript does not await, so
+    // each script leaves its result in a window variable.
+    property string js_innertube: "
             function cookie(name) {
                 var parts = document.cookie.split('; ');
                 for (var i = 0; i < parts.length; i++)
@@ -598,13 +590,10 @@ var ytplayer = activeShort.querySelector('ytd-player[id=\"player\"]').getPlayer(
                                      function(b) { return b.toString(16).padStart(2, '0'); }).join('');
                 return scheme + ' ' + ts + '_' + hex;
             }
-            async function run() {
-                var cfg = window.ytcfg;
+            async function authHeaders(cfg) {
                 var sapisid = cookie('SAPISID') || cookie('__Secure-3PAPISID');
-                if (!cfg || !cfg.get || !sapisid) {
-                    done(false, 'no login');
-                    return;
-                }
+                if (!sapisid)
+                    throw new Error('no login');
                 var ts = Math.floor(Date.now() / 1000);
                 var auth = [await sidHash('SAPISIDHASH', sapisid, ts)];
                 var p1 = cookie('__Secure-1PAPISID');
@@ -612,28 +601,197 @@ var ytplayer = activeShort.querySelector('ytd-player[id=\"player\"]').getPlayer(
                 if (p1) auth.push(await sidHash('SAPISID1PHASH', p1, ts));
                 if (p3) auth.push(await sidHash('SAPISID3PHASH', p3, ts));
                 var headers = {
-                    'Content-Type': 'application/json',
                     'Authorization': auth.join(' '),
                     'X-Origin': location.origin,
-                    'X-Goog-AuthUser': String(cfg.get('SESSION_INDEX') || 0),
-                    'X-Youtube-Client-Name': String(cfg.get('INNERTUBE_CONTEXT_CLIENT_NAME') || 1),
-                    'X-Youtube-Client-Version': String(cfg.get('INNERTUBE_CLIENT_VERSION') || '')
+                    'X-Goog-AuthUser': String(cfg.get('SESSION_INDEX') || 0)
                 };
                 var visitor = cfg.get('VISITOR_DATA');
                 if (visitor) headers['X-Goog-Visitor-Id'] = visitor;
                 // Brand accounts
                 var pageId = cfg.get('DELEGATED_SESSION_ID');
                 if (pageId) headers['X-Goog-PageId'] = pageId;
-                var res = await fetch('/youtubei/v1/like/' + action + '?prettyPrint=false', {
+                return headers;
+            }
+            // anonymous: no cookies, no visitor id - what a logged-out viewer gets
+            async function innertubePost(path, body, anonymous) {
+                var cfg = window.ytcfg;
+                if (!cfg || !cfg.get)
+                    throw new Error('no ytcfg');
+                var headers = anonymous ? {} : await authHeaders(cfg);
+                headers['Content-Type'] = 'application/json';
+                headers['X-Youtube-Client-Name'] = String(cfg.get('INNERTUBE_CONTEXT_CLIENT_NAME') || 1);
+                headers['X-Youtube-Client-Version'] = String(cfg.get('INNERTUBE_CLIENT_VERSION') || '');
+                var context = JSON.parse(JSON.stringify(cfg.get('INNERTUBE_CONTEXT') || {}));
+                if (anonymous && context.client)
+                    delete context.client.visitorData;
+                body.context = context;
+                return fetch('/youtubei/v1/' + path + '?prettyPrint=false', {
                     method: 'POST',
-                    credentials: 'include',
+                    credentials: anonymous ? 'omit' : 'include',
                     headers: headers,
-                    body: JSON.stringify({ context: cfg.get('INNERTUBE_CONTEXT'),
-                                           target: { videoId: videoId } })
+                    body: JSON.stringify(body)
                 });
+            }
+            // Search by key, not by path: YouTube changes its JSON layout often
+            function deepFind(node, pred) {
+                if (!node || typeof node !== 'object')
+                    return null;
+                if (pred(node))
+                    return node;
+                for (var k in node) {
+                    var hit = deepFind(node[k], pred);
+                    if (hit)
+                        return hit;
+                }
+                return null;
+            }
+            function errorText(e) {
+                return String((e && e.message) || e);
+            }
+    "
+
+    // The like button's web API. Each action sets a state; none toggles.
+    function getYoutubeRateVideoScript(videoId, action, seq) {
+        return "
+        (function() {
+            var seq = " + seq + ";
+            var videoId = '" + videoId + "';
+            var action = '" + action + "';
+            function done(ok, status) {
+                window.__yayc_youtubeRateResult = { seq: seq, ok: ok, status: status };
+            }
+" + js_innertube + "
+            async function run() {
+                var res = await innertubePost('like/' + action, { target: { videoId: videoId } });
                 done(res.ok, res.status);
             }
-            run().catch(function(e) { done(false, String((e && e.message) || e)); });
+            run().catch(function(e) { done(false, errorText(e)); });
+        })();
+        "
+    }
+
+    // Posts a top-level comment the way the comment box does: the watch data gives the
+    // comments section, its first page gives the box's createCommentParams.
+    // Result: created, or why not (status). Not created means nothing was posted.
+    function getYoutubeCommentScript(videoId, text, seq) {
+        return "
+        (function() {
+            var seq = " + seq + ";
+            var videoId = '" + videoId + "';
+            var text = " + JSON.stringify(text) + ";
+            function done(r) {
+                r.seq = seq;
+                window.__yayc_youtubeCommentResult = r;
+            }
+" + js_innertube + "
+            async function postJson(path, body) {
+                var res = await innertubePost(path, body);
+                if (!res.ok) {
+                    var msg = '';
+                    try { msg = ((await res.json()).error || {}).message || ''; } catch (e) {}
+                    throw new Error('HTTP ' + res.status + (msg ? ': ' + msg.substring(0, 120) : ''));
+                }
+                return res.json();
+            }
+            function token(node) {
+                var hit = deepFind(node, function(n) {
+                    return n.continuationCommand && n.continuationCommand.token;
+                });
+                return hit ? hit.continuationCommand.token : '';
+            }
+            async function run() {
+                var watch = await postJson('next', { videoId: videoId });
+                var section = deepFind(watch, function(n) {
+                    return n.sectionIdentifier === 'comment-item-section';
+                }) || deepFind(watch, function(n) {
+                    return n.panelIdentifier === 'engagement-panel-comments-section';
+                });
+                if (!section) {
+                    done({ created: false, status: 'no comments section' });
+                    return;
+                }
+                // Comments off: the section holds a message, no continuation
+                var first = token(section);
+                if (!first) {
+                    done({ created: false, status: 'comments off' });
+                    return;
+                }
+                var page = await postJson('next', { continuation: first });
+                var box = deepFind(page, function(n) {
+                    return n.createCommentEndpoint && n.createCommentEndpoint.createCommentParams;
+                });
+                if (!box) {
+                    done({ created: false, status: 'no comment box' });
+                    return;
+                }
+                // Sort menu: Top, then Newest first. The check reads the newest
+                var sort = deepFind(page, function(n) {
+                    return n.sortFilterSubMenuRenderer;
+                });
+                var items = sort ? (sort.sortFilterSubMenuRenderer.subMenuItems || []) : [];
+                var newestToken = items.length > 1 ? token(items[1]) : '';
+                var reply = await postJson('comment/create_comment', {
+                    createCommentParams: box.createCommentEndpoint.createCommentParams,
+                    commentText: text
+                });
+                var status = reply.actionResult && reply.actionResult.status;
+                if (status && status !== 'STATUS_SUCCEEDED') {
+                    done({ created: false, status: status });
+                    return;
+                }
+                var id = deepFind(reply, function(n) {
+                    return typeof n.commentId === 'string';
+                });
+                done({ created: true, status: status || '',
+                       commentId: id ? id.commentId : '', newestToken: newestToken });
+            }
+            run().catch(function(e) { done({ created: false, status: errorText(e) }); });
+        })();
+        "
+    }
+
+    // A posted comment can still be hidden from others (e.g. a failed bot check).
+    // Reads the newest comments as a logged-out viewer: found, or not.
+    // The author's own session would always show it.
+    function getYoutubeCommentCheckScript(newestToken, commentId, text, seq) {
+        return "
+        (function() {
+            var seq = " + seq + ";
+            var newestToken = " + JSON.stringify(newestToken) + ";
+            var commentId = " + JSON.stringify(commentId) + ";
+            var text = " + JSON.stringify(text) + ";
+            window.__yayc_commentChecks = window.__yayc_commentChecks || {};
+            function done(r) {
+                r.seq = seq;
+                window.__yayc_commentChecks[seq] = r;
+            }
+" + js_innertube + "
+            // Old layout: runs of text; new layout: content
+            function hasText(n) {
+                if (n.content === text)
+                    return true;
+                return Array.isArray(n.runs) && n.runs.map(function(r) {
+                    return r.text;
+                }).join('') === text;
+            }
+            async function run() {
+                var h = location.hostname;
+                if (h !== 'youtube.com' && !h.endsWith('.youtube.com')) {
+                    done({ error: 'not youtube' });
+                    return;
+                }
+                var res = await innertubePost('next', { continuation: newestToken }, true);
+                if (!res.ok) {
+                    done({ error: 'HTTP ' + res.status });
+                    return;
+                }
+                var page = await res.json();
+                var hit = commentId
+                        ? deepFind(page, function(n) { return n.commentId === commentId; })
+                        : deepFind(page, hasText);
+                done({ found: !!hit });
+            }
+            run().catch(function(e) { done({ error: errorText(e) }); });
         })();
         "
     }

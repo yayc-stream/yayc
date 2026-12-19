@@ -243,5 +243,15 @@
   "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Anda akan keluar dari YouTube dan Google, dan semua data situs di profil ini akan dihapus. Bookmark dan riwayat tetap tersimpan. YAYC akan dimulai ulang.",
   "Sign in": "Masuk",
   "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Proses masuk ke YouTube belum selesai: pemutaran mungkin gagal. Silakan masuk lagi.",
-  "Your YouTube sign-in expires soon.": "Sesi masuk YouTube Anda akan segera berakhir."
+  "Your YouTube sign-in expires soon.": "Sesi masuk YouTube Anda akan segera berakhir.",
+  "Add a comment...": "Tambahkan komentar...",
+  "Comment": "Komentar",
+  "Comment failed": "Komentar gagal",
+  "Comment posted": "Komentar telah dikirim",
+  "Comment...": "Komentar...",
+  "Comments are turned off": "Komentar dinonaktifkan",
+  "No answer from YouTube. Check the video before you post again.": "Tidak ada respons dari YouTube. Periksa videonya sebelum Anda mengirim lagi.",
+  "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "Orang lain tidak dapat melihat komentar Anda: YouTube mungkin telah menyembunyikannya. Salin komentar ini untuk mengirimnya lagi secara manual:",
+  "Post": "Kirim",
+  "Show in the context menu": "Tampilkan di menu konteks"
 }
