@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube je ustavil predvajanje.",
   "Repair playback": "Popravi predvajanje",
   "Comments": "Komentarji",
-  "Open your YouTube comments on Google": "Odprite svoje komentarje na YouTubu v Googlu"
+  "Open your YouTube comments on Google": "Odprite svoje komentarje na YouTubu v Googlu",
+  "Add unopened videos to history": "Dodaj nepredvajane videoposnetke v zgodovino",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Dodaj tudi videoposnetke, ki jih dodate, pripnete ali za katere zaženete zunanji ukaz, brez njihovega odpiranja",
+  "Erase": "Izbriši",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Vse nastavitve bodo izbrisane: poti do map, zunanji ukazi in možnosti. Zaznamki, zgodovina in podatki profilov ostanejo na disku. YAYC se bo znova zagnal."
 }

@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube peatas esituse.",
   "Repair playback": "Paranda esitus",
   "Comments": "Kommentaarid",
-  "Open your YouTube comments on Google": "Ava oma YouTube'i kommentaarid Google'is"
+  "Open your YouTube comments on Google": "Ava oma YouTube'i kommentaarid Google'is",
+  "Add unopened videos to history": "Lisa avamata videod ajalukku",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Lisa ajalukku ka videod, mida lisad, kinnitad või millele käivitad välise käsu, ilma neid avamata",
+  "Erase": "Kustuta",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Kõik seaded kustutatakse: kataloogiteed, välised käsud ja valikud. Järjehoidjad, ajalugu ja profiiliandmed jäävad kettale. YAYC käivitub uuesti."
 }

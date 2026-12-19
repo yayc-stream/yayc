@@ -179,6 +179,7 @@ Item {
     property bool blankWhenHidden: false
     property bool autoSkipAd: false
     property bool keepForegroundIllusion: false
+    property bool historyIncludeUnopened: false
     property bool showCategoryBar: true
     property int homeGridColumns: 4
     property int maxRecentDestinations: 5
@@ -311,6 +312,7 @@ Item {
         property alias blankWhenHidden: root.blankWhenHidden
         property alias autoSkipAd: root.autoSkipAd
         property alias keepForegroundIllusion: root.keepForegroundIllusion
+        property alias historyIncludeUnopened: root.historyIncludeUnopened
         property alias youtubeLoggedIn: root.youtubeLoggedIn
         property alias showCategoryBar: root.showCategoryBar
         property alias homeGridColumns: root.homeGridColumns
@@ -488,6 +490,20 @@ Item {
         function onVideoSelected(url_) {
             root.openUrl(url_)
         }
+    }
+
+    // Added, pinned or run through an external command, but maybe never opened.
+    // Missing entries only: history sorts by creation, so an existing one keeps its place.
+    function addUnopenedToHistory(key) {
+        if (!root.historyIncludeUnopened || key === "" || historyModel.isVideoBookmarked(key))
+            return
+        historyModel.addEntry(key, fileSystemModel.title(key), "", "", "", 0, 0)
+    }
+
+    Connections {
+        target: fileSystemModel
+        function onEntryAdded(key) { root.addUnopenedToHistory(key) }
+        function onExtAppStarted(key) { root.addUnopenedToHistory(key) }
     }
 
     // zoomFactorSyncer timer removed: syncZoomFactor is now called
@@ -785,6 +801,11 @@ Item {
                         }
                         function onYoutubeLoggedInChanged() {
                             root.youtubeLoggedIn = webEngineViewLoader.item.youtubeLoggedIn
+                        }
+                        function onPinnedLinkChanged() {
+                            var link = webEngineViewLoader.item.pinnedLink
+                            if (link != "")
+                                root.addUnopenedToHistory(utilities.getVideoID(link))
                         }
                         function onHomeReviewRequested(cmd) {
                             if (homeReview.unsupported !== "")
@@ -1404,7 +1425,7 @@ Item {
         onOpenHelpDialog: helpContainer.visible = true
         onOpenProxyDialog: proxyMenu.open()
         onOpenCustomScriptDialog: customScriptDialog.open()
-        onClearSettingsRequested: utilities.clearSettings(configFileUrl)
+        onClearSettingsRequested: clearSettingsDialog.open()
         onQuitRequested: root.quit()
     }
 
@@ -1467,6 +1488,30 @@ Item {
             utilities.scheduleProfileReset(WebBrowsingProfiles.profilePath)
             win.restart()
         }
+    }
+    Dialog {
+        id: clearSettingsDialog
+        title: uiTr("Clear settings")
+        modal: true
+        width: 600
+        anchors.centerIn: parent
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        Label {
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: uiTr("All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.")
+        }
+        footer: DialogButtonBox {
+            Button {
+                text: uiTr("Erase")
+                DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
+            }
+            Button {
+                text: uiTr("Cancel")
+                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+            }
+        }
+        onAccepted: utilities.clearSettings(configFileUrl)
     }
     PathEditDialog {
         id: extWorkDirEditDialog

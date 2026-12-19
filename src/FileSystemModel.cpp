@@ -614,6 +614,7 @@ void FileSystemModel::processNextExtAppRequest() {
     m_extAppProcess->setStandardOutputFile(QProcess::nullDevice());
     m_extAppProcess->setStandardErrorFile(QProcess::nullDevice());
     m_extAppProcess->start(job.command, {url});
+    emit extAppStarted(job.key);
 }
 
 void FileSystemModel::onExtAppFinished(int exitCode, QProcess::ExitStatus status) {
@@ -1107,6 +1108,7 @@ bool FileSystemModel::addEntry(const QString &key,
     }
 
     emit structureChanged();
+    emit entryAdded(key);
     return true;
 }
 

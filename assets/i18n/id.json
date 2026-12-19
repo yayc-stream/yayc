@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube menghentikan pemutaran.",
   "Repair playback": "Perbaiki pemutaran",
   "Comments": "Komentar",
-  "Open your YouTube comments on Google": "Buka komentar YouTube Anda di Google"
+  "Open your YouTube comments on Google": "Buka komentar YouTube Anda di Google",
+  "Add unopened videos to history": "Tambahkan video yang belum dibuka ke riwayat",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Tambahkan juga video yang Anda tambahkan, sematkan, atau jalankan perintah eksternal padanya, tanpa membukanya",
+  "Erase": "Hapus",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Semua pengaturan akan dihapus: jalur direktori, perintah dan opsi eksternal. Bookmark, riwayat, dan data profil tetap tersimpan di disk. YAYC akan dimulai ulang."
 }

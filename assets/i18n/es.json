@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube detuvo la reproducción.",
   "Repair playback": "Reparar la reproducción",
   "Comments": "Comentarios",
-  "Open your YouTube comments on Google": "Abre tus comentarios de YouTube en Google"
+  "Open your YouTube comments on Google": "Abre tus comentarios de YouTube en Google",
+  "Add unopened videos to history": "Añadir vídeos no abiertos al historial",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Añadir también los vídeos que agregues, fijes o a los que ejecutes un comando externo, sin abrirlos",
+  "Erase": "Borrar",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Se borrarán todos los ajustes: rutas de directorios, comandos externos y opciones. Los marcadores, el historial y los datos de perfil seguirán en el disco. YAYC se reiniciará."
 }

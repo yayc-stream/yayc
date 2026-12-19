@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube đã dừng phát.",
   "Repair playback": "Sửa lỗi phát lại",
   "Comments": "Bình luận",
-  "Open your YouTube comments on Google": "Mở bình luận YouTube của bạn trên Google"
+  "Open your YouTube comments on Google": "Mở bình luận YouTube của bạn trên Google",
+  "Add unopened videos to history": "Thêm video chưa mở vào lịch sử",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Cũng thêm các video bạn thêm, ghim hoặc chạy lệnh bên ngoài trên đó, mà không cần mở chúng",
+  "Erase": "Xóa",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Tất cả cài đặt sẽ bị xóa: đường dẫn thư mục, lệnh bên ngoài và tùy chọn. Dấu trang, lịch sử và dữ liệu hồ sơ vẫn được giữ lại trên đĩa. YAYC sẽ khởi động lại."
 }

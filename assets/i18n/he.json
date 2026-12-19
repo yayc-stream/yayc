@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "יוטיוב עצר את הניגון.",
   "Repair playback": "תיקון ההשמעה",
   "Comments": "תגובות",
-  "Open your YouTube comments on Google": "פתח את התגובות שלך ב-YouTube ב-Google"
+  "Open your YouTube comments on Google": "פתח את התגובות שלך ב-YouTube ב-Google",
+  "Add unopened videos to history": "הוסף סרטונים שלא נפתחו להיסטוריה",
+  "Also add videos you add, pin, or run an external command on, without opening them": "הוסף גם סרטונים שאתה מוסיף, מצמיד או מפעיל עליהם פקודה חיצונית, מבלי לפתוח אותם",
+  "Erase": "מחק",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "כל ההגדרות יימחקו: נתיבי תיקיות, פקודות חיצוניות ואפשרויות. סימניות, היסטוריה ונתוני פרופיל יישארו בדיסק. YAYC יופעל מחדש."
 }

@@ -215,6 +215,8 @@ signals:
     void versionBumped(const QString &key);
     void structureChanged();
     void categoryReloadRequested(const QString &path);
+    void entryAdded(const QString &key);
+    void extAppStarted(const QString &key);
 
 private:
     void addThumbnail(const QString &key, const QByteArray &thumbnailData);

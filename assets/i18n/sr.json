@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube је зауставио репродукцију.",
   "Repair playback": "Поправи репродукцију",
   "Comments": "Коментари",
-  "Open your YouTube comments on Google": "Отворите своје YouTube коментаре на Google-у"
+  "Open your YouTube comments on Google": "Отворите своје YouTube коментаре на Google-у",
+  "Add unopened videos to history": "Додај необрађене видео снимке у историју",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Такође додај видео снимке које додајеш, закачиш или на којима покрећеш спољну команду, без њиховог отварања",
+  "Erase": "Обриши",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Сва подешавања ће бити обрисана: путање до директоријума, спољне команде и опције. Обележивачи, историја и подаци о профилу остају на диску. YAYC се поново покреће."
 }

@@ -754,6 +754,17 @@ Popup {
                     onActivated: if (smenu.host) smenu.host.keepForegroundIllusion = !smenu.host.keepForegroundIllusion
                 }
                 MenuRow {
+                    label: uiTr("Add unopened videos to history")
+                    iconSource: "/icons/history.svg"
+                    rowTooltip: uiTr("Also add videos you add, pin, or run an external command on, without opening them")
+                    rightItem: Switch {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: smenu.host ? smenu.host.historyIncludeUnopened : false
+                        onToggled: if (smenu.host) smenu.host.historyIncludeUnopened = checked
+                    }
+                    onActivated: if (smenu.host) smenu.host.historyIncludeUnopened = !smenu.host.historyIncludeUnopened
+                }
+                MenuRow {
                     objectName: "autoUpdateRow"
                     label: uiTr("Automatic updates")
                     iconSource: "/icons/download_for_offline.svg"

@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube apturēja atskaņošanu.",
   "Repair playback": "Labot atskaņošanu",
   "Comments": "Komentāri",
-  "Open your YouTube comments on Google": "Atvērt jūsu YouTube komentārus Google"
+  "Open your YouTube comments on Google": "Atvērt jūsu YouTube komentārus Google",
+  "Add unopened videos to history": "Pievienot neatvērtos videoklipus vēsturei",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Pievienot vēsturei arī videoklipus, kurus pievienojat, piespraužat vai kuriem palaižat ārējo komandu, neatverot tos",
+  "Erase": "Dzēst",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Visi iestatījumi tiks dzēsti: direktoriju ceļi, ārējās komandas un opcijas. Grāmatzīmes, vēsture un profila dati paliks diskā. YAYC tiks restartēts."
 }

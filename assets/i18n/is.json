@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube stöðvaði spilunina.",
   "Repair playback": "Gera við spilun",
   "Comments": "Athugasemdir",
-  "Open your YouTube comments on Google": "Opna YouTube athugasemdirnar þínar á Google"
+  "Open your YouTube comments on Google": "Opna YouTube athugasemdirnar þínar á Google",
+  "Add unopened videos to history": "Bæta ósóttum myndböndum við ferilskrá",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Bæta einnig við myndböndum sem þú bætir við, festir eða keyrir ytri skipun á, án þess að opna þau",
+  "Erase": "Eyða",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Allar stillingar verða þurrkaðar út: slóðir möppa, ytri skipanir og valkostir. Bókamerki, ferill og prófílgögn haldast áfram á diski. YAYC endurræsist."
 }

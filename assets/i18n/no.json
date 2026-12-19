@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube stoppet avspillingen.",
   "Repair playback": "Reparer avspilling",
   "Comments": "Kommentarer",
-  "Open your YouTube comments on Google": "Åpne YouTube-kommentarene dine på Google"
+  "Open your YouTube comments on Google": "Åpne YouTube-kommentarene dine på Google",
+  "Add unopened videos to history": "Legg til uåpnede videoer i historikk",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Legg også til videoer du legger til, fester eller kjører en ekstern kommando på, uten å åpne dem",
+  "Erase": "Slett",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Alle innstillinger vil bli slettet: mappestier, eksterne kommandoer og alternativer. Bokmerker, historikk og profildata blir værende på disken. YAYC starter på nytt."
 }

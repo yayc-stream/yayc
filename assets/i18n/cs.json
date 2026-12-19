@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube zastavilo přehrávání.",
   "Repair playback": "Opravit přehrávání",
   "Comments": "Komentáře",
-  "Open your YouTube comments on Google": "Otevřete své komentáře na YouTube na Googlu"
+  "Open your YouTube comments on Google": "Otevřete své komentáře na YouTube na Googlu",
+  "Add unopened videos to history": "Přidat nepřehraná videa do historie",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Přidat také videa, která přidáte, připnete nebo na nich spustíte externí příkaz, aniž byste je otevřeli",
+  "Erase": "Vymazat",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Všechna nastavení budou smazána: cesty k adresářům, externí příkazy a volby. Záložky, historie a data profilu zůstanou na disku. YAYC se restartuje."
 }

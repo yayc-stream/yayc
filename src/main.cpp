@@ -224,12 +224,9 @@ int main(int argc, char *argv[])
             configFileUrl = QUrl::fromLocalFile(configFile);
             settings.reset(new QSettings(configFile, QSettings::IniFormat));
             relaunchArgs << QStringLiteral("-c") << configFile;
-        }
-#ifndef Q_OS_LINUX
-        else {
+        } else {
             configFileUrl = QUrl::fromLocalFile(settings->fileName());
         }
-#endif
         QColor iconTint;
         if (parser.isSet(iconTintOption)) {
             const QString tintName = parser.value(iconTintOption);

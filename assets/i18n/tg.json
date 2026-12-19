@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "Itinigil ng YouTube ang pag-playback.",
   "Repair playback": "Ayusin ang pag-playback",
   "Comments": "Mga Komento",
-  "Open your YouTube comments on Google": "Buksan ang iyong mga komento sa YouTube sa Google"
+  "Open your YouTube comments on Google": "Buksan ang iyong mga komento sa YouTube sa Google",
+  "Add unopened videos to history": "Idagdag ang mga hindi binuksang video sa kasaysayan",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Idagdag din ang mga video na idinagdag, pinned, o pinatakbuhan ng external command, kahit hindi mo binuksan ang mga ito",
+  "Erase": "Burahin",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Mabubura ang lahat ng settings: mga directory path, external command, at options. Mananatili sa disk ang mga bookmark, history, at profile data. Magre-restart ang YAYC."
 }

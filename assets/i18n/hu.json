@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "A YouTube leállította a lejátszást.",
   "Repair playback": "Lejátszás javítása",
   "Comments": "Hozzászólások",
-  "Open your YouTube comments on Google": "Nyisd meg a YouTube-hozzászólásaidat a Google-on"
+  "Open your YouTube comments on Google": "Nyisd meg a YouTube-hozzászólásaidat a Google-on",
+  "Add unopened videos to history": "Megnyitatlan videók hozzáadása az előzményekhez",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Hozzáadja azokat a videókat is, amelyeket hozzáad, kitűz vagy külső paranccsal futtat, megnyitásuk nélkül",
+  "Erase": "Törlés",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Minden beállítás törlődik: könyvtárútvonalak, külső parancsok és opciók. A könyvjelzők, az előzmények és a profiladatok megmaradnak a lemezen. A YAYC újraindul."
 }

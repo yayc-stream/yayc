@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube тоглуулгыг зогсоосон.",
   "Repair playback": "Тоглуулгыг засах",
   "Comments": "Сэтгэгдлүүд",
-  "Open your YouTube comments on Google": "Google дээр YouTube сэтгэгдлүүдээ нээх"
+  "Open your YouTube comments on Google": "Google дээр YouTube сэтгэгдлүүдээ нээх",
+  "Add unopened videos to history": "Нээгдээгүй видеонуудыг түүхэнд нэмэх",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Нээхгүйгээр нэмсэн, бэхэлсэн эсвэл гадаад команд ажиллуулсан видеонуудыг мөн түүхэнд нэмэх",
+  "Erase": "Устгах",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Бүх тохиргоо устгагдана: директорын зам, гадаад команд болон сонголтууд. Хадгалсан тэмдэглэгээнүүд, түүх болон профайлын мэдээлэл дискэнд хадгалагдсаар үлдэнэ. YAYC дахин эхлэх болно."
 }

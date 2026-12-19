@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube a oprit redarea.",
   "Repair playback": "Repară redarea",
   "Comments": "Comentarii",
-  "Open your YouTube comments on Google": "Deschide comentariile tale de pe YouTube în Google"
+  "Open your YouTube comments on Google": "Deschide comentariile tale de pe YouTube în Google",
+  "Add unopened videos to history": "Adaugă videoclipurile nedeschise în istoric",
+  "Also add videos you add, pin, or run an external command on, without opening them": "Adaugă și videoclipurile pe care le adaugi, fixezi sau pentru care rulezi o comandă externă, fără să le deschizi",
+  "Erase": "Șterge",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Toate setările vor fi șterse: căile către directoare, comenzile externe și opțiunile. Marcajele, istoricul și datele de profil rămân pe disc. YAYC se va reporni."
 }

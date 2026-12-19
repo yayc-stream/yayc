@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube ने प्लेबैक रोक दिया।",
   "Repair playback": "प्लेबैक की मरम्मत करें",
   "Comments": "टिप्पणियाँ",
-  "Open your YouTube comments on Google": "Google पर अपनी YouTube टिप्पणियाँ खोलें"
+  "Open your YouTube comments on Google": "Google पर अपनी YouTube टिप्पणियाँ खोलें",
+  "Add unopened videos to history": "बिना खोले वीडियो इतिहास में जोड़ें",
+  "Also add videos you add, pin, or run an external command on, without opening them": "जिन वीडियो को आप जोड़ते हैं, पिन करते हैं, या जिन पर बाहरी कमांड चलाते हैं, उन्हें बिना खोले इतिहास में भी जोड़ें",
+  "Erase": "मिटाएँ",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "सभी सेटिंग्स मिटा दी जाएँगी: डायरेक्टरी पथ, बाहरी कमांड और विकल्प। बुकमार्क, इतिहास और प्रोफ़ाइल डेटा डिस्क पर बने रहेंगे। YAYC पुनः प्रारंभ होगा।"
 }

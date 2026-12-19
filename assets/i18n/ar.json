@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "أوقف YouTube التشغيل.",
   "Repair playback": "إصلاح التشغيل",
   "Comments": "التعليقات",
-  "Open your YouTube comments on Google": "افتح تعليقات يوتيوب الخاصة بك على Google"
+  "Open your YouTube comments on Google": "افتح تعليقات يوتيوب الخاصة بك على Google",
+  "Add unopened videos to history": "إضافة مقاطع الفيديو غير المفتوحة إلى السجل",
+  "Also add videos you add, pin, or run an external command on, without opening them": "أضف أيضًا مقاطع الفيديو التي تضيفها أو تثبّتها أو تشغّل عليها أمرًا خارجيًا، دون فتحها",
+  "Erase": "مسح",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "سيتم مسح جميع الإعدادات: مسارات الأدلة والأوامر الخارجية والخيارات. تبقى الإشارات المرجعية والسجل وبيانات الملف الشخصي محفوظة على القرص. سيُعاد تشغيل YAYC."
 }

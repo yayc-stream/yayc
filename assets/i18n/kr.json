@@ -287,5 +287,9 @@
   "YouTube stopped the playback.": "YouTube에서 재생을 중지했습니다.",
   "Repair playback": "재생 복구",
   "Comments": "댓글",
-  "Open your YouTube comments on Google": "Google에서 YouTube 댓글 열기"
+  "Open your YouTube comments on Google": "Google에서 YouTube 댓글 열기",
+  "Add unopened videos to history": "열지 않은 동영상을 기록에 추가",
+  "Also add videos you add, pin, or run an external command on, without opening them": "추가, 고정, 또는 외부 명령을 실행한 동영상도 열지 않고 기록에 추가",
+  "Erase": "지우기",
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "모든 설정이 삭제됩니다: 디렉터리 경로, 외부 명령 및 옵션. 북마크, 기록, 프로필 데이터는 디스크에 그대로 유지됩니다. YAYC가 재시작됩니다."
 }
