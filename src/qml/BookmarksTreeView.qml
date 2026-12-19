@@ -56,6 +56,13 @@ Rectangle {
                                 historyModel : fileSystemModel)
     signal videoSelected(url: string)
 
+    // Bookmarks live in another model: no dataChanged reaches this view.
+    property int bookmarksRevision: 0
+    Connections {
+        target: viewContainer.historyView ? fileSystemModel : null
+        function onStructureChanged() { viewContainer.bookmarksRevision++ }
+    }
+
     // for ctx menu
     required property string extWorkingDirPath
     required property bool extWorkingDirExists
@@ -677,6 +684,13 @@ Rectangle {
                 }
                 return false
             }
+            property bool bookmarked: {
+                if (viewContainer.historyView && !treeViewDelegate.isDirectory) {
+                    viewContainer.bookmarksRevision // re-evaluate on bookmark add/remove
+                    return fileSystemModel.isVideoBookmarked(key)
+                }
+                return false
+            }
             property int hasWorkingDir: {
                 if (!treeViewDelegate.isDirectory && viewContainer.extWorkingDirExists) {
                     version // force re-evaluation on metadata change
@@ -769,6 +783,12 @@ Rectangle {
                             visible: treeViewDelegate.starred
                             anchors.fill: parent
                             source: "qrc:/images/starred.png"
+                        }
+                        Image {
+                            id: iconBookmarked
+                            visible: treeViewDelegate.bookmarked
+                            anchors.fill: parent
+                            source: "qrc:/images/bookmarked.png"
                         }
                         Image {
                             id: iconDataPresent

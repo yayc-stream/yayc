@@ -1223,6 +1223,9 @@ Item {
             property string requestedLinkText: ""
             property string requestedKey: utilities.getVideoID(requestedLink)
             property bool linkIsVideo: requestedKey !== ""
+            // Read at each popup: the folder on disk can change between two menus
+            property int workingDir: 0
+            onAboutToShow: workingDir = root.isWorkingDirPresent(requestedKey, root.extWorkingDirPath)
 
             // Always clear it. previewPinned keeps freezeHover true by itself. Checking
             // it here would leave ctxMenuOpen true forever, so hover would never wake.
@@ -1248,9 +1251,22 @@ Item {
                 onTriggered: root.unpinPreview()
             }
             MenuItem {
+                id: ctxAddedItem
                 text: uiTr("Added") + " (" + fileSystemModel.categoryName(webEngineView._ctxMenuAdded.requestedKey) + ")"
                 icon.source: "/icons/add.svg"
                 enabled: false
+                // External working dir, full or empty: the badge of the toolbar Add button
+                Image {
+                    readonly property int workingDir: webEngineView._ctxMenuAdded.workingDir
+                    visible: workingDir > 0
+                    x: ctxAddedItem.leftPadding
+                    y: (ctxAddedItem.height - height) / 2
+                    width: ctxAddedItem.icon.width
+                    height: ctxAddedItem.icon.height
+                    source: workingDir == 2 ? "qrc:/images/workingdirpresent.png"
+                                            : "qrc:/images/workingdirpresentempty.png"
+                    opacity: .5
+                }
             }
             CtxYoutubeRateMenu {
                 ctxKey: webEngineView._ctxMenuAdded.requestedKey

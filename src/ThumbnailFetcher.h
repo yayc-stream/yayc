@@ -22,6 +22,8 @@ In addition to the above,
 #include <QNetworkAccessManager>
 #include <QNetworkCookieJar>
 #include <QSet>
+#include <QStringList>
+#include <QTimer>
 
 class FileSystemModel;
 
@@ -45,11 +47,12 @@ private slots:
     void onVideoPageRequestFinished();
     void onFetchAvatarRequestFinished();
     void fetchMissingThumbnails();
+    void requestNextVideoPage();
 
 private:
     explicit ThumbnailFetcher(QObject *parent = nullptr);
     void fetchThumbnail(const QString &key);
-    void fetchChannelInternal(const QString &key);
+    void fetchChannelInternal(const QString &key, bool front = false);
     void fetchChannelAvatarInternal(const QString &channelKey, QString url);
     FileSystemModel *bookmarksModel();
 
@@ -58,6 +61,11 @@ private:
     QSet<FileSystemModel *> m_models;
     int m_failures = 0;
     int m_channelIdFailures = 0;
+    // Video pages, one at a time: a burst gets HTTP 429 from YouTube
+    QStringList m_pageQueue;
+    QTimer m_pageTimer;
+    bool m_pageBusy = false;
+    QSet<QString> m_pageTried; // this session: Ctrl+F moves on to other keys
 };
 
 #endif // THUMBNAILFETCHER_H

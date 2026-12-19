@@ -28,8 +28,17 @@ In addition to the above,
 #include <QQmlApplicationEngine>
 #include <QTextDocument>
 
+namespace {
+// More got the IP flagged by Google (429, then placeholder PO tokens in the app).
+constexpr int kVideoPageIntervalMs = 10000;
+constexpr int kVideoPagesPerRefetch = 50;
+}
+
 ThumbnailFetcher::ThumbnailFetcher(QObject *parent) : QObject(parent) {
     m_nam.setCookieJar(new QNetworkCookieJar);
+    m_pageTimer.setSingleShot(true);
+    m_pageTimer.setInterval(kVideoPageIntervalMs);
+    connect(&m_pageTimer, &QTimer::timeout, this, &ThumbnailFetcher::requestNextVideoPage);
 }
 
 ThumbnailFetcher &ThumbnailFetcher::GetInstance() {
@@ -54,7 +63,7 @@ void ThumbnailFetcher::fetch(const QString &key) {
 
 void ThumbnailFetcher::fetchChannel(const QString &key) {
     auto &instance = GetInstance();
-    instance.fetchChannelInternal(key);
+    instance.fetchChannelInternal(key, true);
 }
 
 void ThumbnailFetcher::fetchChannelAvatar(const QString &channelKey, const QString &url) {
@@ -89,9 +98,25 @@ void ThumbnailFetcher::fetchThumbnail(const QString &key) {
     reply->setProperty("key", key);
 }
 
-void ThumbnailFetcher::fetchChannelInternal(const QString &key) {
-    const QString sUrl = Platform::toUrl(key, 0);
-    const QUrl url = sUrl;
+// Front: a video just added must not wait behind a Ctrl+F refetch.
+void ThumbnailFetcher::fetchChannelInternal(const QString &key, bool front) {
+    if (m_pageQueue.contains(key))
+        return;
+    if (front)
+        m_pageQueue.prepend(key);
+    else
+        m_pageQueue.append(key);
+    if (!m_pageBusy && !m_pageTimer.isActive())
+        requestNextVideoPage();
+}
+
+void ThumbnailFetcher::requestNextVideoPage() {
+    if (m_pageQueue.isEmpty())
+        return;
+    const QString key = m_pageQueue.takeFirst();
+    m_pageTried.insert(key);
+    // The watch page, also for Shorts: /shorts/ redirects to the consent page.
+    const QUrl url = standardVideoPattern + videoID(key);
 
     QNetworkRequest req(url);
     req.setRawHeader("User-Agent",
@@ -104,8 +129,10 @@ void ThumbnailFetcher::fetchChannelInternal(const QString &key) {
     auto *reply = m_nam.get(req);
     if (!reply) {
         qWarning("NULL QNetworkReply while retrieving thumbnails");
+        m_pageTimer.start();
         return;
     }
+    m_pageBusy = true;
     QObject::connect(reply, &QNetworkReply::finished, this,
                      &ThumbnailFetcher::onVideoPageRequestFinished);
     QObject::connect(reply, &QNetworkReply::redirected, reply, &QNetworkReply::redirectAllowed);
@@ -183,6 +210,19 @@ void ThumbnailFetcher::onVideoPageRequestFinished() {
         qFatal("NULL QNetworkReply while retrieving thumbnails");
         return;
     }
+    m_pageBusy = false;
+    if (reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 429) {
+        // Rate limited (redirect to google.com/sorry): every next request fails too.
+        qWarning() << "Video pages: rate limited (HTTP 429), dropped" << m_pageQueue.size()
+                   << "queued requests";
+        m_pageQueue.clear();
+        m_pageTried.remove(reply->property("key").toString()); // not an answer: retry later
+        ++m_channelIdFailures;
+        reply->deleteLater();
+        return;
+    }
+    if (!m_pageQueue.isEmpty())
+        m_pageTimer.start();
     if (reply->error() == QNetworkReply::NoError) {
         const QString key = reply->property("key").toString();
 
@@ -198,15 +238,8 @@ void ThumbnailFetcher::onVideoPageRequestFinished() {
                 const QString channelId = match.captured(1);
                 const QString channelName = match.captured(2);
 
-                QRegularExpression re2;
-                if (!isShorts(key)) {
-                    re2 = QRegularExpression(
-                        "channelAvatar\":\\{\"thumbnails\":\\[\\{\"url\":\"(https://.*?)\"");
-                } else {
-                    re2 = QRegularExpression("canonicalBaseUrl\":\"/" + channelId +
-                                             "\"\\}\\}\\}\\]\\},\"channelThumbnail\":\\{"
-                                             "\"thumbnails\":\\[\\{\"url\":\"(https://.*?)\"");
-                }
+                const QRegularExpression re2(
+                    "channelAvatar\":\\{\"thumbnails\":\\[\\{\"url\":\"(https://.*?)\"");
 
                 QRegularExpressionMatch match2 = re2.match(sData);
 
@@ -280,19 +313,30 @@ void ThumbnailFetcher::fetchMissingThumbnails() {
     for (const auto &k : missingKeys) {
         fetchThumbnail(k);
     }
-    missingKeys.clear();
+    // Video pages: titles first (few), then channels; at most kVideoPagesPerRefetch.
+    int budget = kVideoPagesPerRefetch;
+    auto enqueuePage = [this, &budget](const QString &key) {
+        if (budget <= 0 || m_pageTried.contains(key) || m_pageQueue.contains(key))
+            return;
+        qDebug() << key;
+        fetchChannelInternal(key);
+        --budget;
+    };
+    qDebug() << "Missing title:";
+    // All models, history included: no other path refetches a title.
+    for (auto &m : std::as_const(m_models)) {
+        for (auto i = m->m_cache.begin(); i != m->m_cache.end(); ++i) {
+            if (i.value().title.isEmpty())
+                enqueuePage(i.key());
+        }
+    }
     qDebug() << "Missing channel:";
     if (auto m = bookmarksModel()) {
         for (auto i = m->m_cache.begin(); i != m->m_cache.end(); ++i) {
-            if (i.value().channelID.isEmpty()) {
-                missingKeys.insert(i.key());
-                qDebug() << i.key() << " " << i.value().title;
-            }
+            if (i.value().channelID.isEmpty())
+                enqueuePage(i.key());
         }
     } else {
         qFatal("m_bookmarksModel is NULL!");
-    }
-    for (const auto &k : missingKeys) {
-        fetchChannelInternal(k);
     }
 }
