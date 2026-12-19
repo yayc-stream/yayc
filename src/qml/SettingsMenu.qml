@@ -480,12 +480,14 @@ Popup {
                     onActivated: stack.push(accountsPage)
                 }
                 MenuRow {
+                    objectName: "extWorkingDirRow"
                     label: uiTr("Ext working dir")
-                    iconSource: "/icons/exit_to_app.svg"
+                    iconSource: smenu.extWorkingDirPath !== "" ? "/icons/exit_to_app.svg" : "/icons/warning.svg"
+                    iconTint: smenu.extWorkingDirPath !== "" ? YaycProperties.iconColor : YaycProperties.checkedButtonColor
                     chevron: true
                     visible: smenu.host && smenu.host.debugMode
-                    rowTooltip: uiTr("Working directory for external executable")
-                        + (smenu.extWorkingDirPath !== "" ? "\n" + smenu.extWorkingDirPath : "")
+                    rowTooltip: uiTr("Working directory for external executable") + "\n"
+                        + (smenu.extWorkingDirPath !== "" ? smenu.extWorkingDirPath : uiTr("Not set"))
                     onActivated: smenu.openExtWorkDirEdit()
                 }
                 MenuRow {
