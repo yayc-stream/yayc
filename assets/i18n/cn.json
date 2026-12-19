@@ -283,5 +283,7 @@
   "Takes a prompt": "需要提示词",
   "The command picked no video": "该命令未选中任何视频",
   "What you do not want on your home, e.g. clickbait, gaming": "你不希望出现在首页上的内容，例如标题党、游戏",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube 页面已更改：在 YAYC 更新之前，首页审查功能已关闭。"
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube 页面已更改：在 YAYC 更新之前，首页审查功能已关闭。",
+  "YouTube stopped the playback.": "YouTube 已停止播放。",
+  "Repair playback": "修复播放"
 }

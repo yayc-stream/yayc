@@ -283,5 +283,7 @@
   "Takes a prompt": "Priima užklausą",
   "The command picked no video": "Komanda nepasirinko jokio vaizdo įrašo",
   "What you do not want on your home, e.g. clickbait, gaming": "Ko nenorite matyti pagrindiniame puslapyje, pvz., clickbait, žaidimai",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube puslapis pakeistas: pagrindinio puslapio peržiūra išjungta, kol nebus atnaujintas YAYC."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube puslapis pakeistas: pagrindinio puslapio peržiūra išjungta, kol nebus atnaujintas YAYC.",
+  "YouTube stopped the playback.": "YouTube sustabdė atkūrimą.",
+  "Repair playback": "Taisyti atkūrimą"
 }

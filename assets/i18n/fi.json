@@ -283,5 +283,7 @@
   "Takes a prompt": "Ottaa kehotteen",
   "The command picked no video": "Komento ei valinnut yhtään videota",
   "What you do not want on your home, e.g. clickbait, gaming": "Mitä et halua kotisivullesi, esim. clickbait, pelaaminen",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTuben sivu on muuttunut: kotisivun arvio on pois käytöstä, kunnes YAYC päivitetään."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTuben sivu on muuttunut: kotisivun arvio on pois käytöstä, kunnes YAYC päivitetään.",
+  "YouTube stopped the playback.": "YouTube pysäytti toiston.",
+  "Repair playback": "Korjaa toisto"
 }

@@ -283,5 +283,7 @@
   "Takes a prompt": "Δέχεται prompt",
   "The command picked no video": "Η εντολή δεν επέλεξε κανένα βίντεο",
   "What you do not want on your home, e.g. clickbait, gaming": "Τι δεν θέλετε στην αρχική σελίδα σας, π.χ. clickbait, gaming",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "Η σελίδα του YouTube άλλαξε: ο έλεγχος αρχικής σελίδας είναι απενεργοποιημένος έως ότου ενημερωθεί το YAYC."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "Η σελίδα του YouTube άλλαξε: ο έλεγχος αρχικής σελίδας είναι απενεργοποιημένος έως ότου ενημερωθεί το YAYC.",
+  "YouTube stopped the playback.": "Το YouTube διέκοψε την αναπαραγωγή.",
+  "Repair playback": "Επιδιόρθωση αναπαραγωγής"
 }

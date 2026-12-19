@@ -283,5 +283,7 @@
   "Takes a prompt": "İstem alır",
   "The command picked no video": "Komut hiçbir video seçmedi",
   "What you do not want on your home, e.g. clickbait, gaming": "Ana sayfanızda istemediğiniz şeyler, ör. tıklama tuzakları, oyun",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube'un sayfası değişti: YAYC güncellenene kadar ana sayfa incelemesi kapalı."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube'un sayfası değişti: YAYC güncellenene kadar ana sayfa incelemesi kapalı.",
+  "YouTube stopped the playback.": "YouTube oynatmayı durdurdu.",
+  "Repair playback": "Oynatmayı onar"
 }

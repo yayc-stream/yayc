@@ -41,10 +41,10 @@ Item {
 
     // root.url only mirrors the view (pull, lastUrl). Loading on its changes turned every SPA
     // navigation into a full reload (it killed the miniplayer), so navigation goes through here.
-    function openUrl(u) {
+    function openUrl(u, fullLoad) {
         root.url = u // first: an unloaded view opens it in onLoaded
         if (webEngineView && webEngineView.url !== root.url)
-            webEngineView.url = root.url
+            webEngineView.openUrl(root.url, fullLoad)
     }
 
     function prepareQuit() {
@@ -403,11 +403,32 @@ Item {
                           } })
         }
     }
+    // A video that a failed attestation stopped. Closed by hand: not again for that video.
+    QtObject {
+        id: repairToast
+        readonly property string blockedVideo: root.webEngineView ? root.webEngineView.blockedVideo : ""
+        property string dismissedVideo: ""
+        onBlockedVideoChanged: {
+            if (blockedVideo === "" || blockedVideo === dismissedVideo) {
+                toasts.hide("repair")
+                return
+            }
+            toasts.show("repair", uiTr("YouTube stopped the playback."),
+                        { level: "warning",
+                          actionText: uiTr("Repair playback"),
+                          action: function() {
+                              if (root.webEngineView)
+                                  root.webEngineView.repairPlayback()
+                          } })
+        }
+    }
     Connections {
         target: toasts
         function onClosed(key) {
             if (key === "login")
                 loginToast.dismissedState = loginToast.loginState
+            else if (key === "repair")
+                repairToast.dismissedVideo = repairToast.blockedVideo
         }
     }
 
@@ -716,7 +737,7 @@ Item {
                     active: false // initial; managed imperatively above
 
                     onLoaded: {
-                        item.url = root.url // once, not bound: see openUrl()
+                        item.openUrl(root.url) // once, not bound: see openUrl()
                         item.webViewTools.parent = webViewToolsContainer
                     }
                     onItemChanged: if (!item) webViewWrapper.videoPlaying = false
@@ -1150,7 +1171,7 @@ Item {
 
                     ToolButton {
                         id: buttonHome
-                        onClicked: root.openUrl("https://www.youtube.com")
+                        onClicked: root.openUrl("https://www.youtube.com", true)
                         icon.source: "/icons/home.svg"
                         display: AbstractButton.IconOnly
                         hoverEnabled: true

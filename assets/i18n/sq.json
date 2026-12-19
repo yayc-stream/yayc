@@ -283,5 +283,7 @@
   "Takes a prompt": "Merr një kërkesë",
   "The command picked no video": "Komanda nuk zgjodhi asnjë video",
   "What you do not want on your home, e.g. clickbait, gaming": "Çfarë nuk dëshiron në fillimin tënd, p.sh. clickbait, lojëra",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "Faqja e YouTube ka ndryshuar: rishikimi i fillimit është i çaktivizuar derisa të përditësohet YAYC."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "Faqja e YouTube ka ndryshuar: rishikimi i fillimit është i çaktivizuar derisa të përditësohet YAYC.",
+  "YouTube stopped the playback.": "YouTube ndaloi riprodhimin.",
+  "Repair playback": "Rregullo riprodhimin"
 }

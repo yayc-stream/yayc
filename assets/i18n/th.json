@@ -283,5 +283,7 @@
   "Takes a prompt": "รับพรอมต์",
   "The command picked no video": "คำสั่งไม่ได้เลือกวิดีโอใดเลย",
   "What you do not want on your home, e.g. clickbait, gaming": "สิ่งที่คุณไม่ต้องการให้ปรากฏในหน้าแรก เช่น คลิกเบต เกม",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "หน้าของ YouTube มีการเปลี่ยนแปลง: การตรวจสอบหน้าแรกถูกปิดไว้จนกว่าจะอัปเดต YAYC"
+  "YouTube's page has changed: home review is off until YAYC is updated.": "หน้าของ YouTube มีการเปลี่ยนแปลง: การตรวจสอบหน้าแรกถูกปิดไว้จนกว่าจะอัปเดต YAYC",
+  "YouTube stopped the playback.": "YouTube หยุดการเล่นวิดีโอ",
+  "Repair playback": "ซ่อมแซมการเล่นวิดีโอ"
 }

@@ -283,5 +283,7 @@
   "Takes a prompt": "Nhận prompt",
   "The command picked no video": "Lệnh không chọn video nào",
   "What you do not want on your home, e.g. clickbait, gaming": "Những nội dung bạn không muốn trên trang chủ, ví dụ: clickbait, game",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "Trang YouTube đã thay đổi: tính năng rà soát trang chủ bị tắt cho đến khi YAYC được cập nhật."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "Trang YouTube đã thay đổi: tính năng rà soát trang chủ bị tắt cho đến khi YAYC được cập nhật.",
+  "YouTube stopped the playback.": "YouTube đã dừng phát.",
+  "Repair playback": "Sửa lỗi phát lại"
 }

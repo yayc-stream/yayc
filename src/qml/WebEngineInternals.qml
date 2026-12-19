@@ -561,6 +561,112 @@ var ytplayer = activeShort.querySelector('ytd-player[id=\"player\"]').getPlayer(
         return res;
     }
 
+    // The first yt-navigate-finish: YouTube's app takes yt-navigate from now on. The other
+    // scripts run Deferred and can miss it.
+    property string script_ytReady: "
+        window.addEventListener('yt-navigate-finish', function() {
+            window.__yayc_ytReady = true;
+        }, true);
+    "
+
+    // Same document as a click inside the page: the page's PO token minter stays. Result
+    // 'full' means nothing was dispatched: the caller loads the URL itself.
+    function getSpaOpenScript(url, seq) {
+        return "
+        (function() {
+            var seq = " + seq + ";
+            var url = " + JSON.stringify(url) + ";
+            window.__yayc_spaOpenSeq = seq;
+            function done(mode, status) {
+                window.__yayc_spaOpenResult = { seq: seq, mode: mode, status: status };
+            }
+            function sleep(ms) {
+                return new Promise(function(resolve) { setTimeout(resolve, ms); });
+            }
+            function waitEvent(names, ms) {
+                return new Promise(function(resolve) {
+                    var timer = setTimeout(function() { finish(false); }, ms);
+                    function hit() { finish(true); }
+                    function finish(v) {
+                        clearTimeout(timer);
+                        names.forEach(function(n) { window.removeEventListener(n, hit, true); });
+                        resolve(v);
+                    }
+                    names.forEach(function(n) { window.addEventListener(n, hit, true); });
+                });
+            }
+            async function resolveUrl(u) {
+                var res = await fetch('/youtubei/v1/navigation/resolve_url?prettyPrint=false&key='
+                                      + ytcfg.get('INNERTUBE_API_KEY'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ context: ytcfg.get('INNERTUBE_CONTEXT'), url: u }),
+                    signal: AbortSignal.timeout(10000)
+                });
+                if (!res.ok)
+                    throw new Error('resolve_url HTTP ' + res.status);
+                return (await res.json()).endpoint || null;
+            }
+            function isYoutubeHost(u) {
+                var h = new URL(u).hostname;
+                return h === 'youtube.com' || h === 'www.youtube.com' || h === 'm.youtube.com';
+            }
+            async function run() {
+                for (var i = 0; i < 100 && !(window.__yayc_ytReady && window.ytcfg
+                                              && document.querySelector('ytd-app')); i++)
+                    await sleep(100);
+                var app = document.querySelector('ytd-app');
+                if (!window.__yayc_ytReady || !window.ytcfg || !app)
+                    return done('full', 'page not ready');
+                var ep = await resolveUrl(url);
+                // youtu.be links resolve to a youtube.com URL first
+                if (ep && ep.urlEndpoint && isYoutubeHost(ep.urlEndpoint.url))
+                    ep = await resolveUrl(ep.urlEndpoint.url);
+                var meta = ep && ep.commandMetadata && ep.commandMetadata.webCommandMetadata;
+                var type = (meta && meta.webPageType) || 'none';
+                if (type === 'none' || type === 'WEB_PAGE_TYPE_UNKNOWN')
+                    return done('full', 'page type ' + type);
+                if (window.__yayc_spaOpenSeq !== seq)
+                    return;
+                var started = waitEvent(['yt-navigate-start', 'yt-navigate-finish',
+                                         'yt-page-data-updated'], 8000);
+                var finished = waitEvent(['yt-navigate-finish'], 18000);
+                app.dispatchEvent(new CustomEvent('yt-navigate',
+                    { bubbles: true, composed: true, detail: { endpoint: ep } }));
+                if (!(await started))
+                    return done('full', 'yt-navigate ignored');
+                done('spa', (await finished) ? 'ok' : 'no yt-navigate-finish');
+            }
+            run().catch(function(e) { done('full', String((e && e.message) || e)); });
+        })();
+        "
+    }
+
+    // Error screen of the main or Shorts player: { videoId, errorCode }, else null.
+    // The code tells a failed attestation from a private or removed video.
+    property string script_playbackError: "
+        (function() {
+            var els = document.querySelectorAll('.ytp-error');
+            for (var i = 0; i < els.length; i++) {
+                var el = els[i];
+                if (!el.getClientRects().length || !(el.innerText || '').trim()
+                        || el.closest('ytd-video-preview'))
+                    continue;
+                var res = { videoId: '', errorCode: '' };
+                try {
+                    var p = el.closest('ytd-player').getPlayer();
+                    res.videoId = p.getVideoData().video_id || '';
+                    var de = JSON.parse(p.getDebugText(true)).debug_error;
+                    if (typeof de === 'string')
+                        de = JSON.parse(de);
+                    res.errorCode = (de && de.errorCode) || '';
+                } catch (e) {}
+                return res;
+            }
+            return null;
+        })();
+    "
+
     // YouTube's own login flag. null off YouTube, so the caller keeps its last value.
     property string script_youtubeLoggedIn: "
         (function() {

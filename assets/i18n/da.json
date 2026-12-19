@@ -283,5 +283,7 @@
   "Takes a prompt": "Tager en prompt",
   "The command picked no video": "Kommandoen valgte ingen video",
   "What you do not want on your home, e.g. clickbait, gaming": "Hvad du ikke vil have på din startside, f.eks. clickbait, gaming",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTubes side er ændret: gennemgang af startsiden er slået fra, indtil YAYC opdateres."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTubes side er ændret: gennemgang af startsiden er slået fra, indtil YAYC opdateres.",
+  "YouTube stopped the playback.": "YouTube stoppede afspilningen.",
+  "Repair playback": "Reparer afspilning"
 }

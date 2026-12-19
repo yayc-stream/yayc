@@ -283,5 +283,7 @@
   "Takes a prompt": "מקבל פרומפט",
   "The command picked no video": "הפקודה לא בחרה אף וידאו",
   "What you do not want on your home, e.g. clickbait, gaming": "מה you לא רוצה בדף הבית שלך, למשל clickbait, גיימינג",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "דף YouTube השתנה: סקירת דף הבית כבויה עד שיעודכן YAYC."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "דף YouTube השתנה: סקירת דף הבית כבויה עד שיעודכן YAYC.",
+  "YouTube stopped the playback.": "יוטיוב עצר את הניגון.",
+  "Repair playback": "תיקון ההשמעה"
 }

@@ -54,8 +54,14 @@ QtObject {
         previewPinScript.worldId = WebEngineScript.MainWorld
         previewPinScript.sourceCode = WebEngineInternals.script_previewPin
 
+        let ytReadyScript = WebEngine.script()
+        ytReadyScript.name = "YtReady"
+        ytReadyScript.injectionPoint = WebEngineScript.DocumentCreation
+        ytReadyScript.worldId = WebEngineScript.MainWorld
+        ytReadyScript.sourceCode = WebEngineInternals.script_ytReady
+
         return [ webChannelScript, userScript, cssScript, adSkipScript,
-                 playerCtlScript, previewPinScript ]
+                 playerCtlScript, previewPinScript, ytReadyScript ]
     }
 
     function recreateProfiles() {

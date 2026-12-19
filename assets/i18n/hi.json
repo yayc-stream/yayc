@@ -283,5 +283,7 @@
   "Takes a prompt": "प्रॉम्प्ट लेता है",
   "The command picked no video": "कमांड ने कोई वीडियो नहीं चुना",
   "What you do not want on your home, e.g. clickbait, gaming": "आप अपने होम पर क्या नहीं चाहते, जैसे क्लिकबेट, गेमिंग",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube का पेज बदल गया है: YAYC अपडेट होने तक होम समीक्षा बंद है।"
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube का पेज बदल गया है: YAYC अपडेट होने तक होम समीक्षा बंद है।",
+  "YouTube stopped the playback.": "YouTube ने प्लेबैक रोक दिया।",
+  "Repair playback": "प्लेबैक की मरम्मत करें"
 }

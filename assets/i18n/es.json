@@ -283,5 +283,7 @@
   "Takes a prompt": "Acepta un prompt",
   "The command picked no video": "El comando no eligió ningún vídeo",
   "What you do not want on your home, e.g. clickbait, gaming": "Lo que no quieres en tu inicio, p. ej., clickbait, videojuegos",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "La página de YouTube ha cambiado: la revisión de inicio está desactivada hasta que se actualice YAYC."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "La página de YouTube ha cambiado: la revisión de inicio está desactivada hasta que se actualice YAYC.",
+  "YouTube stopped the playback.": "YouTube detuvo la reproducción.",
+  "Repair playback": "Reparar la reproducción"
 }

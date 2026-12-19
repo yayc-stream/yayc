@@ -283,5 +283,7 @@
   "Takes a prompt": "Tekur við fyrirmælum",
   "The command picked no video": "Skipunin valdi ekkert myndband",
   "What you do not want on your home, e.g. clickbait, gaming": "Það sem þú vilt ekki sjá á heimasíðunni, t.d. smellubeitu, tölvuleiki",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "Síða YouTube hefur breyst: yfirferð heimasíðu er óvirk þar til YAYC er uppfært."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "Síða YouTube hefur breyst: yfirferð heimasíðu er óvirk þar til YAYC er uppfært.",
+  "YouTube stopped the playback.": "YouTube stöðvaði spilunina.",
+  "Repair playback": "Gera við spilun"
 }

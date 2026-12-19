@@ -95,6 +95,12 @@ Item {
     property int youtubeRateSeq: 0
     property string youtubeRateAction: ""
     property int youtubeCommentSeq: 0
+    property int spaOpenSeq: 0
+    property string spaOpenUrl: ""    // target of the running SPA open
+    property string spaPendingUrl: "" // target waiting for its YouTube page to load
+    // Set while a failed attestation (ump.spsrejectfailure) stops this video: MainYayc offers
+    // repairPlayback(). Not for other errors: a private or removed video cannot be repaired.
+    property string blockedVideo: ""
     property int commentCheckSeq: 0
 
     // A posted comment that others cannot see: MainYayc shows a toast with it
@@ -184,6 +190,18 @@ Item {
         onTimedOut: commentDialog.fail(
                         uiTr("No answer from YouTube. Check the video before you post again."))
         onDone: (res) => commentDialog.finish(res)
+    }
+
+    ScriptResultPoll {
+        id: spaOpenPoll
+        resultExpr: "window.__yayc_spaOpenResult"
+        maxAttempts: 240 // above the script's worst case: a timeout means its page is gone
+        onDone: (res) => {
+            if (res.mode === "full")
+                webEngineView.url = root.spaOpenUrl
+            else
+                root.applyPageState()
+        }
     }
 
     // --- Home review (HomeReview.h): collect on the home, send the feedback ----------
@@ -551,6 +569,85 @@ Item {
 
     function reload() {
         webEngineView.reload()
+    }
+
+    function isYoutubeUrl(u) {
+        return /^https:\/\/(([a-z0-9-]+\.)?youtube\.com(\/|$)|youtu\.be\/)/.test(u)
+    }
+
+    // YouTube URLs open inside the loaded page, like a click there: full loads of watch
+    // pages often fail attestation. fullLoad (Home): a fresh page, the manual fix for a broken one.
+    function openUrl(u, fullLoad) {
+        u = u.toString()
+        prepareOpen()
+        if (fullLoad || !isYoutubeUrl(u)) {
+            webEngineView.url = u
+        } else if (webEngineView.isYoutubePage) {
+            if (webEngineView.loading)
+                spaPendingUrl = u
+            else
+                startSpaOpen(u)
+        } else if (utilities.isYoutubeVideoUrl(u)) {
+            openViaHome(u) // no YouTube page yet (start)
+        } else {
+            webEngineView.url = u
+        }
+    }
+
+    function prepareOpen() {
+        unpinPreview() // a pinned preview keeps playing through an SPA navigation
+        spaPendingUrl = ""
+        spaOpenSeq += 1
+        spaOpenPoll.stop()
+    }
+
+    // A new page, then u by SPA: home loads fail far less often than watch page loads.
+    function openViaHome(u) {
+        spaPendingUrl = u
+        webEngineView.url = "https://www.youtube.com/"
+    }
+
+    // A failed attestation stays with the page: an SPA navigation inside it does not help.
+    function repairPlayback() {
+        let u = timePuller.getCurrentVideoURLWithPosition().toString()
+        prepareOpen()
+        openViaHome(u)
+    }
+
+    // The error screen comes ~50 s after the failed check: 3 s more do not matter.
+    Timer {
+        id: playbackErrorCheck
+        interval: 3000
+        repeat: true
+        running: webEngineView.isYoutubeVideo
+        onRunningChanged: if (!running) root.blockedVideo = ""
+        onTriggered: webEngineView.runJavaScript(WebEngineInternals.script_playbackError, function(res) {
+            root.blockedVideo = (res && res.errorCode === "ump.spsrejectfailure")
+                    ? (res.videoId || webEngineView.url.toString()) : ""
+        })
+    }
+
+    function startSpaOpen(u) {
+        spaOpenUrl = u
+        runScript(WebEngineInternals.getSpaOpenScript(u, spaOpenSeq))
+        spaOpenPoll.begin(spaOpenSeq)
+    }
+
+    // Also after an SPA open: YouTube re-renders parts the category bar and grid settings touch.
+    function applyPageState() {
+        // TODO: add check that this is youtube home
+        applyCategoryBarVisibility()
+        applyHomeGridColumns()
+        if (root.autoSkipAd)
+            runScript("window.__yayc_autoSkipAdEnabled = true")
+        unpinPreview()
+        applyKeepPreview()
+        applyPlayerSettings()
+        webEngineView.runJavaScript(WebEngineInternals.script_youtubeLoggedIn, function(v) {
+            // null: not a YouTube page, keep the last value
+            if (typeof v === "boolean")
+                root.youtubeLoggedIn = v
+        })
     }
 
     Component.onCompleted: {
@@ -937,20 +1034,18 @@ Item {
         // It should be combined at least with detecting yt specific events
         // such as yt-navigate-finish or yt-page-data-updated
         onLoadingChanged: (loadingInfo) => {
-            // TODO: add check that this is youtube home
-            if (loadingInfo.status === WebEngineView.LoadSucceededStatus) {
-                root.applyCategoryBarVisibility()
-                root.applyHomeGridColumns()
-                if (root.autoSkipAd)
-                    runScript("window.__yayc_autoSkipAdEnabled = true")
-                root.unpinPreview()
-                root.applyKeepPreview()
-                root.applyPlayerSettings()
-                runJavaScript(WebEngineInternals.script_youtubeLoggedIn, function(v) {
-                    // null: not a YouTube page, keep the last value
-                    if (typeof v === "boolean")
-                        root.youtubeLoggedIn = v
-                })
+            let pending = root.spaPendingUrl
+            if (loadingInfo.status === WebEngineView.LoadStartedStatus) {
+                spaOpenPoll.stop() // its page is going away
+            } else if (loadingInfo.status === WebEngineView.LoadSucceededStatus) {
+                root.applyPageState()
+                if (pending !== "") {
+                    root.spaPendingUrl = ""
+                    root.startSpaOpen(pending)
+                }
+            } else if (loadingInfo.status === WebEngineView.LoadFailedStatus && pending !== "") {
+                root.spaPendingUrl = ""
+                webEngineView.url = pending // its YouTube page failed: load it directly, as before
             }
         }
 
@@ -1528,7 +1623,7 @@ Item {
             onAccepted: {
                 if (text == root.url)
                     return
-                root.url = text
+                root.openUrl(text)
             }
 
             ToolButton {

@@ -283,5 +283,7 @@
   "Takes a prompt": "يتطلب مطالبة",
   "The command picked no video": "لم يختر الأمر أي فيديو",
   "What you do not want on your home, e.g. clickbait, gaming": "ما لا تريد رؤيته في صفحتك الرئيسية، مثل الطُعم والألعاب",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "تغيّرت صفحة يوتيوب: مراجعة الصفحة الرئيسية متوقفة حتى يتم تحديث YAYC."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "تغيّرت صفحة يوتيوب: مراجعة الصفحة الرئيسية متوقفة حتى يتم تحديث YAYC.",
+  "YouTube stopped the playback.": "أوقف YouTube التشغيل.",
+  "Repair playback": "إصلاح التشغيل"
 }

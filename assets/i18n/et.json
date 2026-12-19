@@ -283,5 +283,7 @@
   "Takes a prompt": "Võtab prompti",
   "The command picked no video": "Käsk ei valinud ühtegi videot",
   "What you do not want on your home, e.g. clickbait, gaming": "Mida sa oma avalehel ei soovi, nt clickbait, mängimine",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube'i leht on muutunud: avalehe ülevaatus on välja lülitatud, kuni YAYC-d uuendatakse."
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube'i leht on muutunud: avalehe ülevaatus on välja lülitatud, kuni YAYC-d uuendatakse.",
+  "YouTube stopped the playback.": "YouTube peatas esituse.",
+  "Repair playback": "Paranda esitus"
 }

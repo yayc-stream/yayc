@@ -283,5 +283,7 @@
   "Takes a prompt": "プロンプトを受け取る",
   "The command picked no video": "コマンドが動画を選択しませんでした",
   "What you do not want on your home, e.g. clickbait, gaming": "ホームに表示したくないもの（例: クリックベイト、ゲーム）",
-  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube のページが変更されました: YAYC が更新されるまでホームレビューは無効です。"
+  "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube のページが変更されました: YAYC が更新されるまでホームレビューは無効です。",
+  "YouTube stopped the playback.": "YouTubeが再生を停止しました。",
+  "Repair playback": "再生を修復"
 }
