@@ -31,6 +31,7 @@ In addition to the above,
 #include "UpdateManager.h"
 #include "SingleInstance.h"
 #include "AppIconProvider.h"
+#include "HomeReview.h"
 #include "Extension.h"
 #ifdef YAYC_TEST_BUILD
 #include "TestControl.h"
@@ -294,10 +295,15 @@ int main(int argc, char *argv[])
         // for the State enum
         qmlRegisterUncreatableType<LoginHealth>("yayc", 1, 0,
                                                 "LoginHealth", "Cannot create a LoginHealth instance.");
+        qmlRegisterUncreatableType<HomeReview>("yayc", 1, 0,
+                                               "HomeReview", "Cannot create a HomeReview instance.");
 
         QQmlApplicationEngine engine;
         ThumbnailImageProvider *imageProvider = new ThumbnailImageProvider();
         engine.addImageProvider(QLatin1String("videothumbnail"), imageProvider);
+        // The review's thumbnails, grabbed from the view: in memory for one run
+        ThumbnailImageProvider *reviewImages = new ThumbnailImageProvider();
+        engine.addImageProvider(QLatin1String("homereview"), reviewImages);
         AppIconProvider *appIconProvider = new AppIconProvider(iconTint);
         engine.addImageProvider(QLatin1String("appicon"), appIconProvider);
 #ifndef Q_OS_MACOS
@@ -350,6 +356,7 @@ int main(int argc, char *argv[])
 
         engine.rootContext()->setContextProperty("utilities", utilities);
         engine.rootContext()->setContextProperty("updateManager", updateManager);
+        engine.rootContext()->setContextProperty("homeReview", new HomeReview(reviewImages, &engine));
         engine.rootContext()->setContextProperty("keyInterceptor", keyInterceptor);
         engine.rootContext()->setContextProperty("appVersion", QString(appVersion()) );
         engine.rootContext()->setContextProperty("repositoryURL", repositoryURL );

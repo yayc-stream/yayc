@@ -796,6 +796,162 @@ var ytplayer = activeShort.querySelector('ytd-player[id=\"player\"]').getPlayer(
         "
     }
 
+    // --- Home review (HomeReview.h) ------------------------------------------------
+    // Page world: an item's data is a signal of its element (componentProps.data()),
+    // set by YouTube's own scripts, so only that world sees it. Reads only.
+    // Rich grid items from fromIndex: the video ones, as HomeReview::addItem wants them.
+    // Menu entries by icon name: their text is in the UI language.
+    function getHomeReviewItemsScript(fromIndex) {
+        return "
+        (function() {
+            var rich = document.querySelectorAll('ytd-rich-grid-renderer #contents > ytd-rich-item-renderer');
+            var out = { rich: rich.length, items: [] };
+            function get(o, path) {
+                for (var i = 0; i < path.length && o; i++)
+                    o = o[path[i]];
+                return o;
+            }
+            function channelOf(part) {
+                var runs = get(part, ['text', 'commandRuns']) || [];
+                for (var i = 0; i < runs.length; i++) {
+                    var b = get(runs[i], ['onTap', 'innertubeCommand', 'browseEndpoint', 'browseId']);
+                    if (b)
+                        return b;
+                }
+                return '';
+            }
+            function token(items, iconName) {
+                for (var i = 0; i < items.length; i++) {
+                    var v = items[i][Object.keys(items[i])[0]];
+                    if (get(v, ['leadingImage', 'sources', 0, 'clientResource', 'imageName']) === iconName)
+                        return get(v, ['rendererContext', 'commandContext', 'onTap', 'innertubeCommand',
+                                       'feedbackEndpoint', 'feedbackToken']) || '';
+                }
+                return '';
+            }
+            for (var i = " + Number(fromIndex) + "; i < rich.length; i++) {
+                var props = rich[i].componentProps;
+                var data = props && typeof props.data === 'function' ? props.data() : null;
+                var l = get(data, ['content', 'lockupViewModel']);
+                if (!l || l.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO')
+                    continue;
+                var m = get(l, ['metadata', 'lockupMetadataViewModel']) || {};
+                var parts = [];
+                (get(m, ['metadata', 'contentMetadataViewModel', 'metadataRows']) || []).forEach(function(r) {
+                    (r.metadataParts || []).forEach(function(p) { parts.push(p); });
+                });
+                var channelPart = parts.filter(function(p) { return channelOf(p) !== ''; })[0];
+                var others = parts.filter(function(p) { return p !== channelPart; });
+                var badges = [];
+                (get(l, ['contentImage', 'thumbnailViewModel', 'overlays']) || []).forEach(function(o) {
+                    (get(o, ['thumbnailBottomOverlayViewModel', 'badges']) || []).forEach(function(b) { badges.push(b); });
+                });
+                var duration = badges.map(function(b) { return get(b, ['thumbnailBadgeViewModel', 'text']); })
+                                     .filter(Boolean)[0] || '';
+                var menu = get(m, ['menuButton', 'buttonViewModel', 'onTap', 'innertubeCommand', 'showSheetCommand',
+                                   'panelLoadingStrategy', 'inlineContent', 'sheetViewModel', 'content',
+                                   'listViewModel', 'listItems']) || [];
+                out.items.push({
+                    index: i,
+                    id: l.contentId || '',
+                    title: get(m, ['title', 'content']) || '',
+                    channel: channelPart ? get(channelPart, ['text', 'content']) : get(parts[0], ['text', 'content']) || '',
+                    channelId: get(m, ['image', 'decoratedAvatarViewModel', 'rendererContext', 'commandContext', 'onTap',
+                                       'innertubeCommand', 'browseEndpoint', 'browseId'])
+                               || (channelPart ? channelOf(channelPart) : ''),
+                    duration: duration,
+                    // Views, then age; a live stream has only its viewers
+                    age: others.length >= 2 ? get(others[others.length - 1], ['text', 'content']) || '' : '',
+                    thumbnailUrl: get(l, ['contentImage', 'thumbnailViewModel', 'image', 'sources', 0, 'url']) || '',
+                    hideToken: token(menu, 'HIDE'),
+                    removeToken: token(menu, 'REMOVE')
+                });
+            }
+            return JSON.stringify(out);
+        })();
+        "
+    }
+
+    // Isolated world: scroll and geometry only, unseen by YouTube's scripts
+    function getHomeReviewScrollScript(index) {
+        return "
+        (function() {
+            var e = document.querySelectorAll('ytd-rich-grid-renderer #contents > ytd-rich-item-renderer')[" + Number(index) + "];
+            if (!e)
+                return false;
+            e.scrollIntoView({ block: 'center' });
+            return true;
+        })();
+        "
+    }
+
+    // A thumbnail counts once its image has loaded and it is wholly in view
+    function getHomeReviewRectsScript(indices) {
+        return "
+        (function() {
+            var rich = document.querySelectorAll('ytd-rich-grid-renderer #contents > ytd-rich-item-renderer');
+            var out = [];
+            " + JSON.stringify(indices.map(Number)) + ".forEach(function(i) {
+                var img = rich[i] && rich[i].querySelector('yt-thumbnail-view-model img');
+                if (!img)
+                    return;
+                var r = img.getBoundingClientRect();
+                out.push({ index: i, x: r.left, y: r.top, w: r.width, h: r.height,
+                           loaded: img.complete && img.naturalWidth > 0,
+                           inView: r.width > 0 && r.top >= 0 && r.left >= 0
+                                   && r.bottom <= window.innerHeight && r.right <= window.innerWidth });
+            });
+            return JSON.stringify(out);
+        })();
+        "
+    }
+
+    // Bring the continuation into view: YouTube then adds items
+    property string script_homeReviewMore: "
+        (function() {
+            var rich = document.querySelectorAll('ytd-rich-grid-renderer #contents > ytd-rich-item-renderer').length;
+            var cont = document.querySelector('ytd-rich-grid-renderer #contents > ytd-continuation-item-renderer');
+            if (cont)
+                cont.scrollIntoView({ block: 'end' });
+            return JSON.stringify({ rich: rich, cont: !!cont });
+        })();
+    "
+    property string script_homeReviewCount: "
+        document.querySelectorAll('ytd-rich-grid-renderer #contents > ytd-rich-item-renderer').length;
+    "
+
+    // Page world: the request YouTube's own menu sends. Result: isProcessed, or why not
+    // ("page: …" when the page cannot send it at all)
+    function getHomeReviewFeedbackScript(token, seq) {
+        return "
+        (function() {
+            var seq = " + Number(seq) + ";
+            var token = " + JSON.stringify(token) + ";
+            function done(ok, detail) {
+                window.__yayc_homeReviewFeedbackResult = { seq: seq, ok: ok, detail: detail };
+            }
+            if (!window.ytcfg || !window.ytcfg.get) {
+                done(false, 'page: not a YouTube page');
+                return;
+            }
+" + js_innertube + "
+            async function run() {
+                var res = await innertubePost('feedback', { feedbackTokens: [token],
+                                                            isFeedbackTokenUnencrypted: false,
+                                                            shouldMerge: false });
+                if (!res.ok) {
+                    done(false, 'HTTP ' + res.status);
+                    return;
+                }
+                var json = await res.json();
+                var r = json && json.feedbackResponses && json.feedbackResponses[0];
+                done(!!r && r.isProcessed === true, r ? 'isProcessed ' + r.isProcessed : 'no feedbackResponses');
+            }
+            run().catch(function(e) { done(false, 'page: ' + errorText(e)); });
+        })();
+        "
+    }
+
     function formatQualityLabel(quality, pad) {
         var labels = {
             "highres": "4320p",

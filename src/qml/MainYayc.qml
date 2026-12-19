@@ -184,6 +184,31 @@ Item {
     property bool guideToggled: false
 
     property var externalCommands: []
+    // Home review (HomeReview.h): commands that pick home suggestions to remove
+    property var homeFilterCommands: []
+    property int homeReviewTarget: 40
+    readonly property var homeFilterRunnable: root.homeFilterCommands.filter(
+                                                  c => c.enabled !== false && c.command !== "")
+    readonly property string homeReviewOffText:
+        uiTr("YouTube's page has changed: home review is off until YAYC is updated.")
+    // The prompt is kept per command for the next run. Found by value: each read of a
+    // settings array gives new objects
+    function startHomeReview(cmd, prompt) {
+        if (cmd.takesPrompt === true) {
+            const i = root.homeFilterCommands.findIndex(c => c.name === cmd.name
+                                                           && c.command === cmd.command)
+            if (i >= 0) {
+                const cmds = root.homeFilterCommands.slice()
+                cmds[i] = Object.assign({}, cmds[i], { lastPrompt: prompt })
+                root.homeFilterCommands = cmds
+            }
+        }
+        if (!root.webEngineView || !root.webEngineView.isYoutubeHome)
+            return
+        if (homeReview.start(cmd.command, cmd.takesPrompt === true, prompt, root.homeReviewTarget,
+                             WebBrowsingProfiles.profilePath))
+            root.webEngineView.homeReviewCollect()
+    }
     // Commands of the "Launch in" menus. No "enabled" key (older settings) = shown.
     readonly property var menuCommands: root.externalCommands.filter(
                                             c => c.enabled !== false && c.command !== "")
@@ -260,6 +285,8 @@ Item {
         property alias easyListPath: root.easyListPath
         property alias extWorkingDirPath: root.extWorkingDirPath
         property alias externalCommands: root.externalCommands
+        property alias homeFilterCommands: root.homeFilterCommands
+        property alias homeReviewTarget: root.homeReviewTarget
         property alias lastUrl: root.url
         property alias lastestRemoteVersion: root.lastestRemoteVersion
         property alias lastVersionCheckDate: root.lastVersionCheckDate
@@ -752,6 +779,87 @@ Item {
                     }
                 }
 
+                // Home review, collecting: the page scrolls by itself and is grabbed.
+                // Holds the pointer: no clicks, no hover previews meanwhile
+                Rectangle {
+                    id: homeReviewVeil
+                    anchors.fill: parent
+                    visible: homeReview.state === HomeReview.Collecting
+                    color: Qt.rgba(0, 0, 0, 0.35)
+                    MouseArea {
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        acceptedButtons: Qt.AllButtons
+                        onWheel: (wheel) => wheel.accepted = true
+                    }
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: veilColumn.implicitWidth + 48
+                        height: veilColumn.implicitHeight + 32
+                        radius: 8
+                        color: YaycProperties.paneBackgroundColor
+                        ColumnLayout {
+                            id: veilColumn
+                            anchors.centerIn: parent
+                            spacing: 12
+                            BusyIndicator {
+                                Layout.alignment: Qt.AlignHCenter
+                                running: homeReviewVeil.visible
+                            }
+                            Label {
+                                Layout.alignment: Qt.AlignHCenter
+                                text: uiTr("Collecting suggestions") + ": " + homeReview.collected
+                                      + " / " + homeReview.target
+                                color: YaycProperties.textColor
+                                font.pixelSize: YaycProperties.fsH4
+                            }
+                            Button {
+                                objectName: "homeReviewCollectCancel"
+                                Layout.alignment: Qt.AlignHCenter
+                                text: uiTr("Cancel")
+                                onClicked: homeReview.cancel()
+                            }
+                        }
+                    }
+                }
+                // Classifying and sending: the page stays usable
+                Rectangle {
+                    id: homeReviewBar
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    height: 44
+                    visible: homeReview.state === HomeReview.Classifying
+                             || homeReview.state === HomeReview.Removing
+                    color: YaycProperties.paneBackgroundColor
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 12
+                        anchors.rightMargin: 8
+                        spacing: 10
+                        Label {
+                            text: homeReview.state === HomeReview.Classifying
+                                  ? uiTr("Classifying suggestions…")
+                                  : uiTr("Sending feedback") + ": " + homeReview.done + " / " + homeReview.total
+                            color: YaycProperties.textColor
+                            font.pixelSize: YaycProperties.fsP1
+                        }
+                        ProgressBar {
+                            Layout.fillWidth: true
+                            indeterminate: homeReview.state === HomeReview.Classifying
+                            from: 0
+                            to: Math.max(1, homeReview.total)
+                            value: homeReview.done
+                        }
+                        Button {
+                            objectName: "homeReviewBarCancel"
+                            flat: true
+                            text: uiTr("Cancel")
+                            onClicked: homeReview.cancel()
+                        }
+                    }
+                }
+
                 ToastArea {
                     id: toasts
                     anchors.fill: parent
@@ -1055,6 +1163,45 @@ Item {
                     id: rightStaticTools
 
                     ToolButton {
+                        id: buttonHomeReview
+                        objectName: "homeReviewButton"
+                        text: uiTr("Review home suggestions")
+                        visible: root.debugMode && root.homeFilterRunnable.length > 0
+                                 && !!root.webEngineView && root.webEngineView.isYoutubeHome
+                        enabled: homeReview.state === HomeReview.Idle
+                        icon.source: "/icons/scan_delete.svg"
+                        display: AbstractButton.IconOnly
+
+                        hoverEnabled: true
+                        ToolTip.visible: hovered
+                        ToolTip.text: homeReview.unsupported !== ""
+                                      ? root.homeReviewOffText + "\n" + homeReview.unsupported
+                                      : uiTr("Review home suggestions")
+                        ToolTip.delay: 300
+                        ToolTip.toolTip.font.pixelSize: YaycProperties.fsP2
+                        onClicked: {
+                            if (homeReview.unsupported !== "")
+                                toasts.show("homeReview", root.homeReviewOffText + "\n" + homeReview.unsupported,
+                                            { level: "warning" })
+                            else if (root.homeFilterRunnable.length === 1)
+                                homeReviewPromptDialog.ask(root.homeFilterRunnable[0])
+                            else
+                                homeReviewMenu.popup(buttonHomeReview, 0, buttonHomeReview.height)
+                        }
+                        Menu {
+                            id: homeReviewMenu
+                            Repeater {
+                                model: root.homeFilterRunnable
+                                MenuItem {
+                                    required property var modelData
+                                    text: modelData.name !== "" ? modelData.name : modelData.command
+                                    onTriggered: homeReviewPromptDialog.ask(modelData)
+                                }
+                            }
+                        }
+                    }
+
+                    ToolButton {
                         id: buttonToggleJS
                         text: uiTr("Activate/Deactivate custom script")
                         enabled: settings.customScript !== ""
@@ -1255,6 +1402,7 @@ Item {
         onOpenYoutubeActivity: root.url = "https://myactivity.google.com/myactivity?otzr=1"
         onOpenExtWorkDirEdit: extWorkDirEditDialog.open()
         onOpenExtCommandsPopup: extCommandsDialog.open()
+        onOpenHomeFilterCommands: homeFilterCommandsDialog.open()
         onOpenAboutDialog: aboutContainer.visible = true
         onOpenHelpDialog: helpContainer.visible = true
         onOpenProxyDialog: proxyMenu.open()
@@ -1334,6 +1482,35 @@ Item {
         id: extCommandsDialog
         parent: root
         host: root
+    }
+    HomeFilterCommandsDialog {
+        id: homeFilterCommandsDialog
+        parent: root
+        host: root
+    }
+    HomeReviewPromptDialog {
+        id: homeReviewPromptDialog
+        onRunRequested: (command, prompt) => root.startHomeReview(command, prompt)
+    }
+    HomeReviewDialog {
+        id: homeReviewDialog
+    }
+    Connections {
+        target: homeReview
+        function onReviewReady() { homeReviewDialog.openReview() }
+        function onFinished(outcome, detail) {
+            if (outcome === "done")
+                toasts.show("homeReview", uiTr("Feedback sent") + ": " + detail, { timeout: 8000 })
+            else if (outcome === "empty")
+                toasts.show("homeReview", uiTr("No video suggestions on this page"), { timeout: 8000 })
+            else if (outcome === "noPicks")
+                toasts.show("homeReview", uiTr("The command picked no video"), { timeout: 8000 })
+            else if (outcome === "failed")
+                toasts.show("homeReview", uiTr("Home review failed") + ": " + detail.substring(0, 600),
+                            { level: "warning" })
+            else if (outcome === "unsupported")
+                toasts.show("homeReview", root.homeReviewOffText + "\n" + detail, { level: "warning" })
+        }
     }
 
     Dialog {

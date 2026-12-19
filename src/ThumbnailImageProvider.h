@@ -45,6 +45,20 @@ public:
         m_images[key] = std::move(img);
     }
 
+    void insertImage(const QString &key, const QImage &image)
+    {
+        if (image.isNull() || key.isEmpty())
+            return;
+        QMutexLocker locker(&m_mutex);
+        m_images[key] = image;
+    }
+
+    void clear()
+    {
+        QMutexLocker locker(&m_mutex);
+        m_images.clear();
+    }
+
     QImage requestImage(const QString &id,
                         QSize */*size*/,
                         const QSize &/*requestedSize*/) override

@@ -13,6 +13,8 @@
 #include "UpdateWindows.h"
 #include "SingleInstance.h"
 #include "AppIconProvider.h"
+#include "HomeReview.h"
+#include "ThumbnailImageProvider.h"
 #include "TestControl.h"
 #include "TestHttpServer.h"
 
@@ -87,6 +89,12 @@ private slots:
     void testControl();
     void loginHealth_data();
     void loginHealth();
+    void homeReviewCheckItem();
+    void homeReviewManifest();
+    void homeReviewParseReply();
+    void homeReviewDiscardedFile();
+    void homeReviewReplyServer();
+    void homeReviewCollect();
 
     // End to end: tarball method, local server, temp dirs
     void e2e_checkForUpdates();
@@ -3216,6 +3224,170 @@ void TestYayc::loginHealth()
     QFETCH(int, state);
     const QDateTime now = QDateTime::currentDateTimeUtc();
     QCOMPARE(int(LoginHealth::evaluate(parseCookies(cookies, now), now)), state);
+}
+
+namespace {
+QVariantMap reviewItem(const QString &id)
+{
+    return {{"id", id}, {"title", "Title " + id}, {"channel", "Channel"}, {"channelId", "UC" + id},
+            {"duration", "12:34"}, {"age", "3 days ago"}, {"thumbnailUrl", "https://i.ytimg.com/vi/" + id + "/x.avif"},
+            {"hideToken", "hide-" + id}, {"removeToken", "remove-" + id}};
+}
+} // namespace
+
+void TestYayc::homeReviewCheckItem()
+{
+    HomeReviewData::Item item;
+    QVERIFY(HomeReviewData::checkItem(reviewItem("abcdefghijk"), &item).isEmpty());
+    QCOMPARE(item.url, QString("https://www.youtube.com/watch?v=abcdefghijk"));
+    QCOMPARE(item.hideToken, QString("hide-abcdefghijk"));
+
+    QVariantMap noToken = reviewItem("abcdefghijk");
+    noToken.remove("removeToken");
+    QVERIFY(!HomeReviewData::checkItem(noToken, nullptr).isEmpty());
+    QVariantMap badId = reviewItem("abc");
+    QVERIFY(!HomeReviewData::checkItem(badId, nullptr).isEmpty());
+    QVariantMap noTitle = reviewItem("abcdefghijk");
+    noTitle["title"] = "  ";
+    QVERIFY(!HomeReviewData::checkItem(noTitle, nullptr).isEmpty());
+}
+
+void TestYayc::homeReviewManifest()
+{
+    HomeReviewData::Item item;
+    QVERIFY(HomeReviewData::checkItem(reviewItem("abcdefghijk"), &item).isEmpty());
+    const QByteArray json = HomeReviewData::manifest({item});
+    // The command never gets the feedback tokens
+    QVERIFY(!json.contains("hide-") && !json.contains("remove-"));
+    const QJsonObject doc = QJsonDocument::fromJson(json).object();
+    QCOMPARE(doc.value("version").toInt(), 1);
+    const QJsonObject first = doc.value("items").toArray().first().toObject();
+    QCOMPARE(first.value("id").toString(), QString("abcdefghijk"));
+    QCOMPARE(first.value("channelId").toString(), QString("UCabcdefghijk"));
+    QCOMPARE(first.value("age").toString(), QString("3 days ago"));
+    QCOMPARE(first.value("url").toString(), QString("https://www.youtube.com/watch?v=abcdefghijk"));
+}
+
+void TestYayc::homeReviewParseReply()
+{
+    const QSet<QString> ids{"aaaaaaaaaaa", "bbbbbbbbbbb"};
+    QList<HomeReviewData::Pick> picks;
+    const QByteArray ok = R"({"version":1,"token":"t0k","select":[{"id":"aaaaaaaaaaa","reason":"r"},{"id":"aaaaaaaaaaa"}]})";
+    QVERIFY(HomeReviewData::parseReply(ok, "t0k", ids, &picks).isEmpty());
+    QCOMPARE(picks.size(), 1); // a repeated ID counts once
+    QCOMPARE(picks.first().reason, QString("r"));
+    QVERIFY(!HomeReviewData::parseReply(ok, "other", ids, &picks).isEmpty());
+    QVERIFY(!HomeReviewData::parseReply(ok, "", ids, &picks).isEmpty());
+    QVERIFY(!HomeReviewData::parseReply(R"({"version":1,"token":"t0k","select":[{"id":"ccccccccccc"}]})",
+                                        "t0k", ids, &picks).isEmpty());
+    QVERIFY(!HomeReviewData::parseReply(R"({"version":2,"token":"t0k","select":[]})", "t0k", ids, &picks).isEmpty());
+    QVERIFY(!HomeReviewData::parseReply("not json", "t0k", ids, &picks).isEmpty());
+    QVERIFY(HomeReviewData::parseReply(R"({"version":1,"token":"t0k","select":[]})", "t0k", ids, &picks).isEmpty());
+    QVERIFY(picks.isEmpty());
+}
+
+void TestYayc::homeReviewDiscardedFile()
+{
+    const QList<HomeReviewData::Discarded> list{{"aaaaaaaaaaa", "UCa", 1, false},
+                                                {"bbbbbbbbbbb", "", 3, true}};
+    const QByteArray jsonl = HomeReviewData::writeDiscarded(list);
+    QCOMPARE(jsonl.count('\n'), 2);
+    QVERIFY(jsonl.contains(R"("nc":true)") && !jsonl.split('\n').first().contains("nc"));
+    const auto back = HomeReviewData::readDiscarded(jsonl + "garbage\n\n");
+    QCOMPARE(back.size(), 2);
+    QCOMPARE(back.at(1).videoId, QString("bbbbbbbbbbb"));
+    QCOMPARE(back.at(1).seen, 3);
+    QVERIFY(back.at(1).noChannel && !back.at(0).noChannel);
+}
+
+void TestYayc::homeReviewReplyServer()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    ReplyServer server("t0k", {"aaaaaaaaaaa"});
+#ifdef Q_OS_WIN
+    QVERIFY(server.listen("yayc-test-review-" + QString::number(QCoreApplication::applicationPid())));
+#else
+    QVERIFY(server.listen(dir.filePath("reply.sock")));
+#endif
+    QList<HomeReviewData::Pick> received;
+    int emitted = 0;
+    connect(&server, &ReplyServer::picksReceived, this,
+            [&](const QList<HomeReviewData::Pick> &p) { received = p; ++emitted; });
+
+    QLocalSocket client;
+    QByteArray answers;
+    connect(&client, &QLocalSocket::readyRead, &client, [&]() { answers += client.readAll(); });
+    client.connectToServer(server.fullServerName());
+    QVERIFY(client.waitForConnected(3000));
+    client.write(R"({"version":1,"token":"wrong","select":[]})" "\n");
+    QTRY_VERIFY(answers.contains("wrong token"));
+    QCOMPARE(emitted, 0);
+    client.write(R"({"version":1,"token":"t0k","select":[{"id":"aaaaaaaaaaa","reason":"x"}]})" "\n");
+    QTRY_VERIFY(answers.contains(R"({"ok":true})"));
+    QCOMPARE(emitted, 1);
+    QCOMPARE(received.size(), 1);
+    QVERIFY(server.accepted());
+    // One answer per run: a second one is refused, and nobody new gets in
+    client.write(R"({"version":1,"token":"t0k","select":[]})" "\n");
+    QTRY_VERIFY(answers.contains("already answered"));
+    QCOMPARE(emitted, 1);
+    QLocalSocket late;
+    late.connectToServer(server.fullServerName());
+    QVERIFY(!late.waitForConnected(500));
+}
+
+void TestYayc::homeReviewCollect()
+{
+    QTemporaryDir profile;
+    QVERIFY(profile.isValid());
+    // Discarded before; YouTube shows it again
+    QFile old(profile.filePath("home-review.jsonl"));
+    QVERIFY(old.open(QIODevice::WriteOnly));
+    old.write(HomeReviewData::writeDiscarded({{"aaaaaaaaaaa", "UCa", 1, false}}));
+    old.close();
+
+    ThumbnailImageProvider images;
+    HomeReview review(&images);
+    QVERIFY(review.start("/nonexistent/yayc-review-command", true, "no cats", 2, profile.path()));
+    QCOMPARE(review.state(), HomeReview::Collecting);
+    QVERIFY(review.addItem(reviewItem("aaaaaaaaaaa")));
+    QVERIFY(!review.addItem(reviewItem("aaaaaaaaaaa")));   // duplicate
+    QVERIFY(!review.addItem(reviewItem("bad")));           // rejected
+    QVERIFY(review.addItem(reviewItem("bbbbbbbbbbb")));
+    QVERIFY(!review.wantsMore());                          // target 2 reached
+    QVERIFY(!review.addItem(reviewItem("ccccccccccc")));
+    QCOMPARE(review.collected(), 2);
+
+    // A 400-wide view grabbed at 2x (800x600); the thumbnail at CSS (100,50) 200x100 is red
+    QImage frame(800, 600, QImage::Format_RGB32);
+    frame.fill(Qt::white);
+    for (int y = 100; y < 300; ++y)
+        for (int x = 200; x < 600; ++x)
+            frame.setPixelColor(x, y, Qt::red);
+    review.addThumbnail("bbbbbbbbbbb", frame, QRectF(100, 50, 200, 100), 1.0, 400);
+    QVERIFY(review.hasThumbnail("bbbbbbbbbbb"));
+    const QImage thumb = images.requestImage("bbbbbbbbbbb", nullptr, QSize());
+    QCOMPARE(thumb.width(), HomeReview::thumbnailWidth);
+    QCOMPARE(thumb.pixelColor(thumb.width() / 2, thumb.height() / 2), QColor(Qt::red));
+    // Half outside the frame: no thumbnail
+    review.addThumbnail("aaaaaaaaaaa", frame, QRectF(300, 250, 200, 100), 1.0, 400);
+    QVERIFY(!review.hasThumbnail("aaaaaaaaaaa"));
+
+    QString outcome, detail;
+    connect(&review, &HomeReview::finished, this,
+            [&](const QString &o, const QString &d) { outcome = o; detail = d; });
+    review.collectDone();
+    QTRY_COMPARE_WITH_TIMEOUT(outcome, QString("failed"), 5000);
+    QVERIFY(detail.contains("did not start"));
+    QCOMPARE(review.state(), HomeReview::Idle);
+    // Seen again: counted, saved; the images are gone with the run
+    QVERIFY(old.open(QIODevice::ReadOnly));
+    const auto list = HomeReviewData::readDiscarded(old.readAll());
+    QCOMPARE(list.size(), 1);
+    QCOMPARE(list.first().seen, 2);
+    QVERIFY(images.requestImage("bbbbbbbbbbb", nullptr, QSize()).isNull()
+            || images.requestImage("bbbbbbbbbbb", nullptr, QSize()).size() != thumb.size());
 }
 
 QTEST_MAIN(TestYayc)

@@ -33,6 +33,7 @@ Popup {
     signal openYoutubeActivity()
     signal openExtWorkDirEdit()
     signal openExtCommandsPopup()
+    signal openHomeFilterCommands()
     signal openAboutDialog()
     signal openHelpDialog()
     signal openProxyDialog()
@@ -500,6 +501,15 @@ Popup {
                                            : uiTr("To enable this menu, set “Ext working dir” to an existing directory")
                     rowEnabled: smenu.host && smenu.host.extWorkingDirExists
                     onActivated: smenu.openExtCommandsPopup()
+                }
+                MenuRow {
+                    objectName: "homeFilterCommandsRow"
+                    label: uiTr("Home filter commands")
+                    iconSource: "/icons/scan_delete.svg"
+                    chevron: true
+                    visible: smenu.host && smenu.host.debugMode
+                    rowTooltip: uiTr("Commands that pick home suggestions to remove")
+                    onActivated: smenu.openHomeFilterCommands()
                 }
 
                 MenuDivider {}

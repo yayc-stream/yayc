@@ -45,7 +45,8 @@ SOURCES += \
         src/UpdateLinux.cpp \
         src/SingleInstance.cpp \
         src/AppIconProvider.cpp \
-        src/Extension.cpp
+        src/Extension.cpp \
+        src/HomeReview.cpp
 
 HEADERS += \
         src/Platform.h \
@@ -71,7 +72,8 @@ HEADERS += \
         src/UpdateLinux.h \
         src/SingleInstance.h \
         src/AppIconProvider.h \
-        src/Extension.h
+        src/Extension.h \
+        src/HomeReview.h
 
 # Update test bench only (DEFINES+=YAYC_TEST_BUILD), never in release packaging:
 # local release server, external control socket

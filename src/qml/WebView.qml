@@ -186,6 +186,171 @@ Item {
         onDone: (res) => commentDialog.finish(res)
     }
 
+    // --- Home review (HomeReview.h): collect on the home, send the feedback ----------
+    // After homeReview.start(): read the items, bring each into view until its image has
+    // loaded, grab it from the view (no request, nothing in the page's world), let
+    // YouTube add items, until homeReview has enough or the page has no more.
+    function homeReviewCollect() {
+        homeReviewCollector.begin()
+    }
+
+    Timer {
+        id: homeReviewCollector
+        interval: 150
+        repeat: true
+        property string phase: ""
+        property bool busy: false
+        property int nextRich: 0
+        property var pending: [] // {index, id}: collected, no thumbnail yet
+        property int waited: 0
+        property int richBefore: 0
+        property real startY: 0
+
+        function isolated(script, callback) {
+            webEngineView.runJavaScript(script, WebEngineScript.ApplicationWorld, callback)
+        }
+        function parsed(json) {
+            try { return JSON.parse(json) } catch (e) { return null }
+        }
+        function begin() {
+            nextRich = 0
+            pending = []
+            busy = true
+            isolated("window.scrollY", function(y) {
+                startY = Number(y) || 0
+                phase = "read"
+                busy = false
+            })
+            start()
+        }
+        function end(done) {
+            stop()
+            phase = ""
+            busy = false
+            isolated("window.scrollTo(0, " + Number(startY) + ")")
+            if (done)
+                homeReview.collectDone()
+        }
+
+        onTriggered: {
+            if (homeReview.state !== HomeReview.Collecting) {
+                end(false) // cancelled
+                return
+            }
+            if (busy)
+                return
+            busy = true
+            const c = homeReviewCollector
+            switch (phase) {
+            case "read":
+                webEngineView.runJavaScript(WebEngineInternals.getHomeReviewItemsScript(nextRich), function(json) {
+                    const r = c.parsed(json)
+                    if (!r) {
+                        c.end(true)
+                        return
+                    }
+                    c.nextRich = r.rich
+                    const added = c.pending.slice()
+                    for (const item of r.items)
+                        if (homeReview.addItem(item))
+                            added.push({ index: item.index, id: item.id })
+                    c.pending = added
+                    c.phase = "capture"
+                    c.busy = false
+                })
+                break
+            case "capture":
+                if (pending.length === 0) {
+                    phase = homeReview.wantsMore() ? "more" : "done"
+                    busy = false
+                    break
+                }
+                isolated(WebEngineInternals.getHomeReviewScrollScript(pending[0].index), function() {
+                    c.waited = 0
+                    c.phase = "wait"
+                    c.busy = false
+                })
+                break
+            case "wait":
+                isolated(WebEngineInternals.getHomeReviewRectsScript(pending.map(p => p.index)), function(json) {
+                    const ready = (c.parsed(json) || []).filter(r => r.loaded && r.inView)
+                    const firstReady = ready.some(r => r.index === c.pending[0].index)
+                    c.waited += c.interval
+                    if (!firstReady && c.waited < 3000) {
+                        c.busy = false
+                        return
+                    }
+                    const firstIndex = c.pending[0].index
+                    // The first never loaded: it goes without an image
+                    const leave = rest => rest.filter(p => p.index !== firstIndex
+                                                      && !ready.some(r => r.index === p.index))
+                    if (ready.length === 0) {
+                        c.pending = leave(c.pending)
+                        c.phase = "capture"
+                        c.busy = false
+                        return
+                    }
+                    webEngineView.grabToImage(function(grab) {
+                        for (const r of ready) {
+                            const p = c.pending.find(q => q.index === r.index)
+                            if (p)
+                                homeReview.addThumbnail(p.id, grab.image, Qt.rect(r.x, r.y, r.w, r.h),
+                                                        webEngineView.zoomFactor, webEngineView.width)
+                        }
+                        c.pending = leave(c.pending)
+                        c.phase = "capture"
+                        c.busy = false
+                    })
+                })
+                break
+            case "more":
+                isolated(WebEngineInternals.script_homeReviewMore, function(json) {
+                    const r = c.parsed(json)
+                    if (!r || !r.cont) {
+                        c.phase = "done"
+                    } else {
+                        c.richBefore = r.rich
+                        c.waited = 0
+                        c.phase = "grow"
+                    }
+                    c.busy = false
+                })
+                break
+            case "grow":
+                isolated(WebEngineInternals.script_homeReviewCount, function(count) {
+                    c.waited += c.interval
+                    if (Number(count) > c.richBefore)
+                        c.phase = "read"
+                    else if (c.waited > 5000) // no more suggestions
+                        c.phase = "done"
+                    c.busy = false
+                })
+                break
+            case "done":
+                end(true)
+                break
+            default:
+                busy = false
+            }
+        }
+    }
+
+    property int homeReviewSeq: 0
+    Connections {
+        target: homeReview
+        function onFeedbackRequested(token) {
+            root.homeReviewSeq += 1
+            root.runScript(WebEngineInternals.getHomeReviewFeedbackScript(token, root.homeReviewSeq))
+            homeReviewFeedbackPoll.begin(root.homeReviewSeq)
+        }
+    }
+    ScriptResultPoll {
+        id: homeReviewFeedbackPoll
+        resultExpr: "window.__yayc_homeReviewFeedbackResult"
+        onTimedOut: homeReview.feedbackDone(false, "page: no answer")
+        onDone: (res) => homeReview.feedbackDone(res.ok === true, String(res.detail || ""))
+    }
+
     // Checks that others can see a posted comment. Several attempts: a new comment
     // can take a while to show. Only a "not found" answer counts; an attempt that
     // could not run (page off YouTube, no answer) does not.
