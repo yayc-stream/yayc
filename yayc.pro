@@ -43,7 +43,8 @@ SOURCES += \
         src/UpdateInstall.cpp \
         src/UpdateWindows.cpp \
         src/UpdateLinux.cpp \
-        src/SingleInstance.cpp
+        src/SingleInstance.cpp \
+        src/AppIconProvider.cpp
 
 HEADERS += \
         src/Platform.h \
@@ -67,7 +68,8 @@ HEADERS += \
         src/UpdateInstall.h \
         src/UpdateWindows.h \
         src/UpdateLinux.h \
-        src/SingleInstance.h
+        src/SingleInstance.h \
+        src/AppIconProvider.h
 
 # Update test bench only (DEFINES+=YAYC_TEST_BUILD), never in release packaging:
 # local release server, external control socket

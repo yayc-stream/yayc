@@ -98,13 +98,14 @@ Item {
 
     QLP.SystemTrayIcon {
         visible: true
+        // appicon: tinted by --icon-tint, if given
         icon.source: {
             if (!root.webEngineView)
-                return "qrc:/images/yayc-alt-grey.png"
+                return "image://appicon/yayc-alt-grey"
             if (root.webEngineView.isYoutubeVideo
                     && root.webEngineView.timePuller.playerState === 1)
-                return "qrc:/images/yayc-alt-red.png"
-            return "qrc:/images/yayc-alt.png"
+                return "image://appicon/yayc-alt-red"
+            return "image://appicon/yayc-alt"
         }
         tooltip: {
             if (!root.webEngineView)

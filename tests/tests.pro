@@ -34,7 +34,8 @@ SOURCES += tst_yayc.cpp \
            ../src/UpdateWindows.cpp \
            ../src/UpdateLinux.cpp \
            ../src/SingleInstance.cpp \
-           ../src/TestControl.cpp
+           ../src/TestControl.cpp \
+           ../src/AppIconProvider.cpp
 
 HEADERS += ../src/Platform.h \
            ../src/VideoMetadata.h \
@@ -56,4 +57,5 @@ HEADERS += ../src/Platform.h \
            ../src/UpdateLinux.h \
            ../src/SingleInstance.h \
            ../src/TestControl.h \
+           ../src/AppIconProvider.h \
            TestHttpServer.h

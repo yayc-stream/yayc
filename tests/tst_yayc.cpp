@@ -12,6 +12,7 @@
 #include "UpdateManager.h"
 #include "UpdateWindows.h"
 #include "SingleInstance.h"
+#include "AppIconProvider.h"
 #include "TestControl.h"
 #include "TestHttpServer.h"
 
@@ -114,6 +115,7 @@ private slots:
     void e2e_commitWaitsForOthers();
     void deferToHelper();
     void singleInstance();
+    void iconTint();
     void e2e_cancelRedownloadDropsApply();
     void e2e_verifyRefused();
     void e2e_retryAfterRefusedVerify();
@@ -1504,6 +1506,40 @@ void TestYayc::singleInstance()
     kept.reset();
     SingleInstance after;
     QVERIFY(after.claim(cfg3, 0));
+}
+
+void TestYayc::iconTint()
+{
+    const QColor src[] = {
+        QColor(0, 0, 0),         // body
+        QColor(255, 255, 255),   // glyph
+        QColor(255, 0, 0),       // glyph, playing
+        QColor(128, 128, 128),   // anti-aliased edge
+        QColor(0, 0, 0, 0),      // outside
+        QColor(0, 0, 0, 100),    // body, outer edge
+    };
+    QImage icon(6, 1, QImage::Format_ARGB32);
+    for (int x = 0; x < 6; ++x)
+        icon.setPixelColor(x, 0, src[x]);
+
+    QCOMPARE(AppIconProvider::tint(icon, QColor(), false), icon);
+
+    const QColor green(0, 128, 0);
+    const QImage tinted = AppIconProvider::tint(icon, green, false);
+    QCOMPARE(tinted.pixelColor(0, 0), green);
+    QCOMPARE(tinted.pixelColor(1, 0), src[1]);
+    QCOMPARE(tinted.pixelColor(2, 0), src[2]);
+    QCOMPARE(tinted.pixelColor(3, 0), QColor(64, 128, 64));
+    QCOMPARE(tinted.pixelColor(4, 0), src[4]);
+    QCOMPARE(tinted.pixelColor(5, 0), QColor(0, 128, 0, 100));
+
+    // The grey icon: its own range (25..127), the colour at half brightness
+    QImage grey(2, 1, QImage::Format_ARGB32);
+    grey.setPixelColor(0, 0, QColor(25, 25, 25));
+    grey.setPixelColor(1, 0, QColor(127, 127, 127));
+    const QImage dimmed = AppIconProvider::tint(grey, green, true);
+    QCOMPARE(dimmed.pixelColor(0, 0), QColor(0, 64, 0));
+    QCOMPARE(dimmed.pixelColor(1, 0), QColor(127, 127, 127));
 }
 
 void TestYayc::e2e_cancelRedownloadDropsApply()

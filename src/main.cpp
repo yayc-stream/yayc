@@ -30,6 +30,7 @@ In addition to the above,
 #include "YaycContext.h"
 #include "UpdateManager.h"
 #include "SingleInstance.h"
+#include "AppIconProvider.h"
 #ifdef YAYC_TEST_BUILD
 #include "TestControl.h"
 #endif
@@ -101,6 +102,7 @@ int main(int argc, char *argv[])
             parser.addVersionOption();
             parser.addOption({{"d", "debug"}, "Enable debug mode"});
             parser.addOption({{"c", "config"}, "Configuration file path", "file"});
+            parser.addOption({"icon-tint", "Taskbar and tray icon color (name or #rrggbb)", "color"});
             parser.addOption({"print-manifest", "Print the files of the release package"});
             parser.process(helpApp); // exits for help/version
             return 0;
@@ -171,9 +173,6 @@ int main(int argc, char *argv[])
 
         qSetMessagePattern("%{file}:%{line} - %{message}");
         QGuiApplication app(argc, argv);
-#ifndef Q_OS_MACOS
-        app.setWindowIcon(QIcon(":/images/yayc-alt.png"));
-#endif
         // What a restart runs. AppImage: the image file, not its mount, so an
         // applied update takes effect. Read while app exists: it needs it
         appFilePath = UpdateConfig::runningAppImage();
@@ -195,6 +194,11 @@ int main(int argc, char *argv[])
                                         "Configuration file path",
                                         "file");
         parser.addOption(configOption);
+
+        QCommandLineOption iconTintOption("icon-tint",
+                                          "Taskbar and tray icon color (name or #rrggbb)",
+                                          "color");
+        parser.addOption(iconTintOption);
         parser.process(app);
 
         if (parser.isSet(debugOption))
@@ -213,6 +217,15 @@ int main(int argc, char *argv[])
             configFileUrl = QUrl::fromLocalFile(settings->fileName());
         }
 #endif
+        QColor iconTint;
+        if (parser.isSet(iconTintOption)) {
+            const QString tintName = parser.value(iconTintOption);
+            iconTint = QColor::fromString(tintName);
+            if (iconTint.isValid())
+                relaunchArgs << QStringLiteral("--icon-tint") << tintName;
+            else
+                qWarning("Invalid --icon-tint color, ignored: %s", qPrintable(tintName));
+        }
         if (!parser.positionalArguments().isEmpty())
             relaunchArgs << QStringLiteral("--") << parser.positionalArguments();
 
@@ -271,6 +284,12 @@ int main(int argc, char *argv[])
         QQmlApplicationEngine engine;
         ThumbnailImageProvider *imageProvider = new ThumbnailImageProvider();
         engine.addImageProvider(QLatin1String("videothumbnail"), imageProvider);
+        AppIconProvider *appIconProvider = new AppIconProvider(iconTint);
+        engine.addImageProvider(QLatin1String("appicon"), appIconProvider);
+#ifndef Q_OS_MACOS
+        app.setWindowIcon(QIcon(QPixmap::fromImage(
+                appIconProvider->requestImage(QStringLiteral("yayc-alt"), nullptr, QSize()))));
+#endif
         const QUrl url(QStringLiteral("qrc:/main.qml"));
         QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
                          &app, [url](QObject *obj, const QUrl &objUrl) {
