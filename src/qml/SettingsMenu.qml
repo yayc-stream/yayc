@@ -856,6 +856,14 @@ Popup {
                     rowTooltip: uiTr("Edit proxy settings for network access")
                     onActivated: { smenu.openProxyDialog(); smenu.close() }
                 }
+                MenuRow {
+                    objectName: "extensionsRow"
+                    visible: smenu.extensionPages.length > 0
+                    label: uiTr("Extensions")
+                    iconSource: "/icons/extension.svg"
+                    chevron: true
+                    onActivated: stack.push(extensionsPage)
+                }
                 MenuDivider {}
                 MenuRow {
                     label: uiTr("Clear settings")
@@ -863,6 +871,68 @@ Popup {
                     destructive: true
                     rowTooltip: uiTr("Erase all settings and restart YAYC")
                     onActivated: smenu.clearSettingsRequested()
+                }
+            }
+        }
+    }
+
+    // -------- Extensions pages --------
+
+    // Built in at compile time (src/Extension.h); those with a settings page
+    readonly property var extensionPages: {
+        const pages = []
+        for (let i = 0; i < extensions.length; ++i)
+            if (extensions[i].settingsPage !== "")
+                pages.push(extensions[i])
+        return pages
+    }
+
+    Component {
+        id: extensionsPage
+        Item {
+            implicitHeight: extCol.implicitHeight + 8
+            ColumnLayout {
+                id: extCol
+                width: parent.width
+                spacing: 0
+                HeaderRow {
+                    title: uiTr("Extensions")
+                    onBack: stack.pop()
+                }
+                Repeater {
+                    model: smenu.extensionPages
+                    MenuRow {
+                        required property var modelData
+                        objectName: "extensionRow_" + modelData.name
+                        label: uiTr(modelData.displayName)
+                        iconSource: "/icons/extension.svg"
+                        chevron: true
+                        onActivated: stack.push(extensionPage, { extension: modelData })
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: extensionPage
+        Item {
+            id: extPage
+            property var extension: ({})
+            implicitHeight: extPageCol.implicitHeight + 8
+            ColumnLayout {
+                id: extPageCol
+                width: parent.width
+                spacing: 0
+                HeaderRow {
+                    title: uiTr(extPage.extension.displayName)
+                    onBack: stack.pop()
+                }
+                // A source URL, not a component: the page then sees this file's
+                // ids (smenu, stack) and the context properties
+                Loader {
+                    Layout.fillWidth: true
+                    source: extPage.extension.settingsPage
                 }
             }
         }

@@ -31,6 +31,7 @@ In addition to the above,
 #include "UpdateManager.h"
 #include "SingleInstance.h"
 #include "AppIconProvider.h"
+#include "Extension.h"
 #ifdef YAYC_TEST_BUILD
 #include "TestControl.h"
 #endif
@@ -81,6 +82,9 @@ bool isPlasmaSession() {
 
 int main(int argc, char *argv[])
 {
+    // An extension's command line tool: no window, no WebEngine
+    if (const int code = Extensions::runCommand(argc, argv); code >= 0)
+        return code;
     // Handle --help/--version before heavy Qt/WebEngine initialization
     for (int i = 1; i < argc; ++i) {
         // The release scripts compare it with the package they build
@@ -104,6 +108,7 @@ int main(int argc, char *argv[])
             parser.addOption({{"c", "config"}, "Configuration file path", "file"});
             parser.addOption({"icon-tint", "Taskbar and tray icon color (name or #rrggbb)", "color"});
             parser.addOption({"print-manifest", "Print the files of the release package"});
+            Extensions::addOptions(parser);
             parser.process(helpApp); // exits for help/version
             return 0;
         }
@@ -132,14 +137,13 @@ int main(int argc, char *argv[])
         qputenv("YAYC_USER_CHROMIUM_FLAGS", qgetenv("QTWEBENGINE_CHROMIUM_FLAGS"));
     const QByteArray userChromiumFlags = ' ' + qgetenv("YAYC_USER_CHROMIUM_FLAGS");
 #ifdef QT_NO_DEBUG_OUTPUT
-    qputenv("QTWEBENGINE_CHROMIUM_FLAGS",
-            QByteArray("--disable-accessibility --log-level=3") + kBackgroundingFlags
-            + userChromiumFlags);
+    const QByteArray yaycChromiumFlags =
+            QByteArray("--disable-accessibility --log-level=3") + kBackgroundingFlags;
 #else
-    qputenv("QTWEBENGINE_CHROMIUM_FLAGS",
-            QByteArray("--disable-accessibility --log-level=0") + kBackgroundingFlags
-            + userChromiumFlags);
+    const QByteArray yaycChromiumFlags =
+            QByteArray("--disable-accessibility --log-level=0") + kBackgroundingFlags;
 #endif
+    qputenv("QTWEBENGINE_CHROMIUM_FLAGS", yaycChromiumFlags + userChromiumFlags);
 
 
     int currentExitCode = 0;
@@ -199,6 +203,7 @@ int main(int argc, char *argv[])
                                           "Taskbar and tray icon color (name or #rrggbb)",
                                           "color");
         parser.addOption(iconTintOption);
+        Extensions::addOptions(parser); // process() refuses unknown options
         parser.process(app);
 
         if (parser.isSet(debugOption))
@@ -243,6 +248,11 @@ int main(int argc, char *argv[])
         qputenv("QT_STYLE_OVERRIDE", QByteArrayLiteral("Material"));
 
         const bool darkMode = !settings->contains("darkMode") || settings->value("darkMode").toBool();
+        // After -c, since extensions read their settings; before the first profile
+        qputenv("QTWEBENGINE_CHROMIUM_FLAGS",
+                Extensions::chromiumFlags(*settings, yaycChromiumFlags, userChromiumFlags));
+        if (Extensions::showErrors())
+            return 1;
         // Superseded by Material.theme binding on ApplicationWindow in main.qml
         // if (darkMode) {
         //     qputenv("QT_QUICK_CONTROLS_MATERIAL_THEME", QByteArrayLiteral("Dark"));
@@ -341,6 +351,7 @@ int main(int argc, char *argv[])
         engine.rootContext()->setContextProperty("repositoryURL", repositoryURL );
         engine.rootContext()->setContextProperty("configFileUrl", configFileUrl);
         engine.rootContext()->setContextProperty("initialDarkMode", darkMode);
+        Extensions::engineReady(engine, *settings);
 
         YaycUtilities::isPlasma = isPlasmaSession();
 

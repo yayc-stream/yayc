@@ -253,5 +253,6 @@
   "No answer from YouTube. Check the video before you post again.": "ไม่ได้รับการตอบกลับจาก YouTube โปรดตรวจสอบวิดีโอก่อนโพสต์อีกครั้ง",
   "Others cannot see your comment: YouTube may have hidden it. Copy it to post it again by hand:": "ผู้อื่นไม่สามารถมองเห็นความคิดเห็นของคุณ YouTube อาจซ่อนไว้ คัดลอกข้อความเพื่อโพสต์อีกครั้งด้วยตนเอง:",
   "Post": "โพสต์",
-  "Show in the context menu": "แสดงในเมนูคลิกขวา"
+  "Show in the context menu": "แสดงในเมนูคลิกขวา",
+  "Extensions": "ส่วนขยาย"
 }

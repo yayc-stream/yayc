@@ -97,6 +97,7 @@ Item {
     }
 
     QLP.SystemTrayIcon {
+        id: trayIcon
         visible: true
         // appicon: tinted by --icon-tint, if given
         icon.source: {
@@ -1273,6 +1274,16 @@ Item {
         dialogTitle: uiTr("History directory")
         initialPath: root.historyPath
         onPathAccepted: function(p) { root.historyPath = p }
+    }
+    // Extensions' items over the window (src/Extension.h). A source URL: they
+    // see this file's ids (root, trayIcon) and the context properties
+    Repeater {
+        model: extensions
+        Loader {
+            required property var modelData
+            anchors.fill: parent
+            source: modelData.overlay
+        }
     }
     PathEditDialog {
         id: profileEditDialog

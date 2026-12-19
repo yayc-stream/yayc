@@ -44,7 +44,8 @@ SOURCES += \
         src/UpdateWindows.cpp \
         src/UpdateLinux.cpp \
         src/SingleInstance.cpp \
-        src/AppIconProvider.cpp
+        src/AppIconProvider.cpp \
+        src/Extension.cpp
 
 HEADERS += \
         src/Platform.h \
@@ -69,7 +70,8 @@ HEADERS += \
         src/UpdateWindows.h \
         src/UpdateLinux.h \
         src/SingleInstance.h \
-        src/AppIconProvider.h
+        src/AppIconProvider.h \
+        src/Extension.h
 
 # Update test bench only (DEFINES+=YAYC_TEST_BUILD), never in release packaging:
 # local release server, external control socket
@@ -149,6 +151,21 @@ OTHER_FILES += LICENSE APPVERSION DONATE\
 APPVERSION = "$$cat($$PWD/APPVERSION)"
 
 DEFINES += "APPVERSION=\"$$APPVERSION\""
+
+# Extensions (src/Extension.h): one folder link each in extensions/, kept out
+# of git, with one .pri. Link the folder, not the .pri: through a file link
+# $$PWD is extensions/ and the .pri's own paths break
+EXT_DIRS = $$files($$PWD/extensions/*)
+for(d, EXT_DIRS) {
+    EXT_PRI = $$files($$d/*.pri)
+    for(f, EXT_PRI): include($$f)
+}
+CI_ENV = $$(CI)
+!isEmpty(CI_ENV):!isEmpty(EXT_DIRS): error("Extensions are never built in CI: $$EXT_DIRS")
+# A .pri adds its name if it takes a QtWebEngine resource that has one owner
+# (a port, the request interceptor, the cookie filter, the web channel)
+count(YAYC_ENGINE_EXTENSIONS, 1, >): \
+    error("Only one extension may take an exclusive QtWebEngine resource: $$YAYC_ENGINE_EXTENSIONS")
 
 #SOURCES +=  src/third_party/ad-block/ad_block_client.cc \
 #            src/third_party/ad-block/no_fingerprint_domain.cc \
