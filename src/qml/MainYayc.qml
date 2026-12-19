@@ -467,7 +467,9 @@ Item {
                 return;
             }
         }
-        // Kick version checker
+        // Set on the attempt: a reply that never arrives would repeat the
+        // check (and DONATE) at every networkChecker tick, 10 min
+        root.lastVersionCheckDate = now
         updateManager.checkForUpdates()
         utilities.getDonateEtag()
     }
