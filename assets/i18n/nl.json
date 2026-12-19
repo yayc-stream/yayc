@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Ongeopende video's toevoegen aan geschiedenis",
   "Also add videos you add, pin, or run an external command on, without opening them": "Ook video's toevoegen aan geschiedenis die je toevoegt, vastzet of waarop je een externe opdracht uitvoert, zonder ze te openen",
   "Erase": "Wissen",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Alle instellingen worden gewist: mappaden, externe opdrachten en opties. Bladwijzers, geschiedenis en profielgegevens blijven op de schijf staan. YAYC wordt opnieuw gestart."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Alle instellingen worden gewist: mappaden, externe opdrachten en opties. Bladwijzers, geschiedenis en profielgegevens blijven op de schijf staan. YAYC wordt opnieuw gestart.",
+  "Open your YouTube settings": "Open je YouTube-instellingen"
 }

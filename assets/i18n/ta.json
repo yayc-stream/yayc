@@ -291,5 +291,6 @@
   "Add unopened videos to history": "திறக்கப்படாத வீடியோக்களை வரலாற்றில் சேர்",
   "Also add videos you add, pin, or run an external command on, without opening them": "நீங்கள் சேர்க்கும், பின் செய்யும் அல்லது வெளிப்புற கட்டளையை இயக்கும் வீடியோக்களையும் திறக்காமலேயே வரலாற்றில் சேர்",
   "Erase": "அழி",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "அனைத்து அமைப்புகளும் அழிக்கப்படும்: கோப்பகப் பாதைகள், வெளிப்புறக் கட்டளைகள் மற்றும் விருப்பத்தேர்வுகள். புத்தகக்குறிகள், வரலாறு மற்றும் சுயவிவரத் தரவுகள் வட்டில் இருக்கும். YAYC மறுதொடக்கம் செய்யப்படும்."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "அனைத்து அமைப்புகளும் அழிக்கப்படும்: கோப்பகப் பாதைகள், வெளிப்புறக் கட்டளைகள் மற்றும் விருப்பத்தேர்வுகள். புத்தகக்குறிகள், வரலாறு மற்றும் சுயவிவரத் தரவுகள் வட்டில் இருக்கும். YAYC மறுதொடக்கம் செய்யப்படும்.",
+  "Open your YouTube settings": "உங்கள் YouTube அமைப்புகளைத் திற"
 }

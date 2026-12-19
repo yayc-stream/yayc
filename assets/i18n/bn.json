@@ -291,5 +291,6 @@
   "Add unopened videos to history": "অনুলেখা ভিডিওগুলো ইতিহাসে যোগ করুন",
   "Also add videos you add, pin, or run an external command on, without opening them": "যেসব ভিডিও আপনি যোগ করেন, পিন করেন বা যাতে বাহ্যিক কমান্ড চালান, সেগুলোও না খুলে ইতিহাসে যোগ করুন",
   "Erase": "মুছে ফেলুন",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "সমস্ত সেটিংস মুছে ফেলা হবে: ডিরেক্টরি পথ, বাহ্যিক কমান্ড এবং বিকল্পসমূহ। বুকমার্ক, ইতিহাস ও প্রোফাইল ডেটা ডিস্কেই থেকে যাবে। YAYC পুনরায় চালু হবে।"
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "সমস্ত সেটিংস মুছে ফেলা হবে: ডিরেক্টরি পথ, বাহ্যিক কমান্ড এবং বিকল্পসমূহ। বুকমার্ক, ইতিহাস ও প্রোফাইল ডেটা ডিস্কেই থেকে যাবে। YAYC পুনরায় চালু হবে।",
+  "Open your YouTube settings": "আপনার ইউটিউব সেটিংস খুলুন"
 }

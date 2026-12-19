@@ -32,6 +32,7 @@ Popup {
     signal openProfileEdit()
     signal openYoutubeActivity()
     signal openYoutubeComments()
+    signal openYoutubeSettings()
     signal openExtWorkDirEdit()
     signal openExtCommandsPopup()
     signal openHomeFilterCommands()
@@ -689,6 +690,13 @@ Popup {
                     chevron: true
                     rowTooltip: uiTr("Open your YouTube comments on Google")
                     onActivated: { smenu.openYoutubeComments(); smenu.close() }
+                }
+                MenuRow {
+                    label: uiTr("Settings")
+                    iconSource: "/icons/settings.svg"
+                    chevron: true
+                    rowTooltip: uiTr("Open your YouTube settings")
+                    onActivated: { smenu.openYoutubeSettings(); smenu.close() }
                 }
             }
         }

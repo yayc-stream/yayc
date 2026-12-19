@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Legg til uåpnede videoer i historikk",
   "Also add videos you add, pin, or run an external command on, without opening them": "Legg også til videoer du legger til, fester eller kjører en ekstern kommando på, uten å åpne dem",
   "Erase": "Slett",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Alle innstillinger vil bli slettet: mappestier, eksterne kommandoer og alternativer. Bokmerker, historikk og profildata blir værende på disken. YAYC starter på nytt."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Alle innstillinger vil bli slettet: mappestier, eksterne kommandoer og alternativer. Bokmerker, historikk og profildata blir værende på disken. YAYC starter på nytt.",
+  "Open your YouTube settings": "Åpne YouTube-innstillingene dine"
 }

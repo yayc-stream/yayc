@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Προσθήκη μη ανοιγμένων βίντεο στο ιστορικό",
   "Also add videos you add, pin, or run an external command on, without opening them": "Προσθήκη και των βίντεο που προσθέτετε, καρφιτσώνετε ή για τα οποία εκτελείτε εξωτερική εντολή, χωρίς να τα ανοίξετε",
   "Erase": "Διαγραφή",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Όλες οι ρυθμίσεις θα διαγραφούν: διαδρομές καταλόγων, εξωτερικές εντολές και επιλογές. Οι σελιδοδείκτες, το ιστορικό και τα δεδομένα προφίλ θα παραμείνουν στον δίσκο. Το YAYC θα επανεκκινηθεί."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Όλες οι ρυθμίσεις θα διαγραφούν: διαδρομές καταλόγων, εξωτερικές εντολές και επιλογές. Οι σελιδοδείκτες, το ιστορικό και τα δεδομένα προφίλ θα παραμείνουν στον δίσκο. Το YAYC θα επανεκκινηθεί.",
+  "Open your YouTube settings": "Άνοιγμα των ρυθμίσεών σας στο YouTube"
 }

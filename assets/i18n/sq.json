@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Shto videot e pahapura në historik",
   "Also add videos you add, pin, or run an external command on, without opening them": "Shto gjithashtu videot që shton, fikson ose ekzekuton një komandë të jashtme mbi to, pa i hapur ato",
   "Erase": "Fshi",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Të gjitha cilësimet do të fshihen: shtegjet e direktorive, komandat dhe opsionet e jashtme. Shenjat e faqeshënuesve, historiku dhe të dhënat e profilit do të mbeten në disk. YAYC do të rifillojë."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Të gjitha cilësimet do të fshihen: shtegjet e direktorive, komandat dhe opsionet e jashtme. Shenjat e faqeshënuesve, historiku dhe të dhënat e profilit do të mbeten në disk. YAYC do të rifillojë.",
+  "Open your YouTube settings": "Hap cilësimet e tua të YouTube-it"
 }

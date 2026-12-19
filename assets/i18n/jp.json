@@ -291,5 +291,6 @@
   "Add unopened videos to history": "開いていない動画を履歴に追加",
   "Also add videos you add, pin, or run an external command on, without opening them": "追加、ピン留め、または外部コマンドを実行した動画も、開かずに履歴に追加します",
   "Erase": "消去",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "すべての設定が消去されます：ディレクトリパス、外部コマンド、およびオプション。ブックマーク、履歴、プロファイルデータはディスク上に残ります。YAYCが再起動します。"
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "すべての設定が消去されます：ディレクトリパス、外部コマンド、およびオプション。ブックマーク、履歴、プロファイルデータはディスク上に残ります。YAYCが再起動します。",
+  "Open your YouTube settings": "YouTubeの設定を開く"
 }

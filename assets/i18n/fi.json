@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Lisää avaamattomat videot historiaan",
   "Also add videos you add, pin, or run an external command on, without opening them": "Lisää myös videot, jotka lisäät, kiinnität tai joille suoritat ulkoisen komennon, historiaan avaamatta niitä",
   "Erase": "Poista asetukset",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Kaikki asetukset poistetaan: hakemistopolut, ulkoiset komennot ja valinnat. Kirjanmerkit, historia ja profiilitiedot säilyvät levyllä. YAYC käynnistyy uudelleen."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Kaikki asetukset poistetaan: hakemistopolut, ulkoiset komennot ja valinnat. Kirjanmerkit, historia ja profiilitiedot säilyvät levyllä. YAYC käynnistyy uudelleen.",
+  "Open your YouTube settings": "Avaa YouTube-asetuksesi"
 }

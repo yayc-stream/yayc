@@ -291,5 +291,6 @@
   "Add unopened videos to history": "เพิ่มวิดีโอที่ยังไม่ได้เปิดลงในประวัติ",
   "Also add videos you add, pin, or run an external command on, without opening them": "เพิ่มวิดีโอที่คุณเพิ่ม ปักหมุด หรือเรียกใช้คำสั่งภายนอกด้วย แม้จะไม่ได้เปิดดู",
   "Erase": "ลบ",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "การตั้งค่าทั้งหมดจะถูกลบ ได้แก่ พาธของไดเรกทอรี คำสั่งภายนอก และตัวเลือกต่าง ๆ บุ๊กมาร์ก ประวัติ และข้อมูลโปรไฟล์จะยังคงอยู่บนดิสก์ YAYC จะเริ่มต้นใหม่"
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "การตั้งค่าทั้งหมดจะถูกลบ ได้แก่ พาธของไดเรกทอรี คำสั่งภายนอก และตัวเลือกต่าง ๆ บุ๊กมาร์ก ประวัติ และข้อมูลโปรไฟล์จะยังคงอยู่บนดิสก์ YAYC จะเริ่มต้นใหม่",
+  "Open your YouTube settings": "เปิดการตั้งค่า YouTube ของคุณ"
 }

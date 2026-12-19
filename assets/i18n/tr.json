@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Açılmamış videoları geçmişe ekle",
   "Also add videos you add, pin, or run an external command on, without opening them": "Ayrıca ekleyip sabitlediğiniz veya üzerinde harici bir komut çalıştırdığınız videoları, açmadan geçmişe ekle",
   "Erase": "Sil",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Tüm ayarlar silinecek: dizin yolları, harici komutlar ve seçenekler. Yer imleri, geçmiş ve profil verileri diskte kalacak. YAYC yeniden başlatılacak."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Tüm ayarlar silinecek: dizin yolları, harici komutlar ve seçenekler. Yer imleri, geçmiş ve profil verileri diskte kalacak. YAYC yeniden başlatılacak.",
+  "Open your YouTube settings": "YouTube ayarlarınızı açın"
 }

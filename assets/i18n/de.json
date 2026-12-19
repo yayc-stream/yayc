@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Ungeöffnete Videos zum Verlauf hinzufügen",
   "Also add videos you add, pin, or run an external command on, without opening them": "Auch Videos zum Verlauf hinzufügen, die du hinzufügst, anheftest oder für die du einen externen Befehl ausführst, ohne sie zu öffnen",
   "Erase": "Löschen",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Alle Einstellungen werden gelöscht: Verzeichnispfade, externe Befehle und Optionen. Lesezeichen, Verlauf und Profildaten bleiben auf dem Datenträger erhalten. YAYC wird neu gestartet."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Alle Einstellungen werden gelöscht: Verzeichnispfade, externe Befehle und Optionen. Lesezeichen, Verlauf und Profildaten bleiben auf dem Datenträger erhalten. YAYC wird neu gestartet.",
+  "Open your YouTube settings": ""
 }

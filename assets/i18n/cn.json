@@ -291,5 +291,6 @@
   "Add unopened videos to history": "将未打开的视频添加到历史记录",
   "Also add videos you add, pin, or run an external command on, without opening them": "同时将添加、置顶或对其运行外部命令的视频（无需打开）也添加到历史记录",
   "Erase": "清除",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "所有设置将被清除：目录路径、外部命令和选项。书签、历史记录和配置文件数据将保留在磁盘上。YAYC 将重新启动。"
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "所有设置将被清除：目录路径、外部命令和选项。书签、历史记录和配置文件数据将保留在磁盘上。YAYC 将重新启动。",
+  "Open your YouTube settings": "打开您的 YouTube 设置"
 }

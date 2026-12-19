@@ -1418,6 +1418,8 @@ Item {
         // In the web view: same profile, so same Google account as YouTube
         onOpenYoutubeActivity: root.openUrl("https://myactivity.google.com/myactivity?otzr=1")
         onOpenYoutubeComments: root.openUrl("https://myactivity.google.com/page?page=youtube_comments")
+        // The settings page that holds Inline playback (hover previews)
+        onOpenYoutubeSettings: root.openUrl("https://www.youtube.com/account_playback")
         onOpenExtWorkDirEdit: extWorkDirEditDialog.open()
         onOpenExtCommandsPopup: extCommandsDialog.open()
         onOpenHomeFilterCommands: homeFilterCommandsDialog.open()

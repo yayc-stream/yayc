@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Įtraukti neatidarytus vaizdo įrašus į istoriją",
   "Also add videos you add, pin, or run an external command on, without opening them": "Taip pat įtraukti vaizdo įrašus, kuriuos pridedate, prisegate arba kuriems paleidžiate išorinę komandą, nors jų neatidarote",
   "Erase": "Ištrinti",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Visi nustatymai bus ištrinti: katalogų keliai, išorinės komandos ir parinktys. Žymės, istorija ir profilio duomenys liks diske. YAYC bus paleistas iš naujo."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Visi nustatymai bus ištrinti: katalogų keliai, išorinės komandos ir parinktys. Žymės, istorija ir profilio duomenys liks diske. YAYC bus paleistas iš naujo.",
+  "Open your YouTube settings": "Atidarykite savo YouTube nustatymus"
 }

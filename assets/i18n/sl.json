@@ -291,5 +291,6 @@
   "Add unopened videos to history": "Dodaj nepredvajane videoposnetke v zgodovino",
   "Also add videos you add, pin, or run an external command on, without opening them": "Dodaj tudi videoposnetke, ki jih dodate, pripnete ali za katere zaženete zunanji ukaz, brez njihovega odpiranja",
   "Erase": "Izbriši",
-  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Vse nastavitve bodo izbrisane: poti do map, zunanji ukazi in možnosti. Zaznamki, zgodovina in podatki profilov ostanejo na disku. YAYC se bo znova zagnal."
+  "All settings will be erased: directory paths, external commands and options. Bookmarks, history and profile data stay on disk. YAYC restarts.": "Vse nastavitve bodo izbrisane: poti do map, zunanji ukazi in možnosti. Zaznamki, zgodovina in podatki profilov ostanejo na disku. YAYC se bo znova zagnal.",
+  "Open your YouTube settings": "Odprite nastavitve YouTube"
 }
