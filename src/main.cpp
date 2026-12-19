@@ -119,6 +119,13 @@ int main(int argc, char *argv[])
     qputenv("QT_ACCESSIBILITY", "0");
     qputenv("QT_LINUX_ACCESSIBILITY_ALWAYS_ON", "0");
     qputenv("QTWEBENGINE_ENABLE_LINUX_ACCESSIBILITY", "0");
+#if defined(Q_OS_LINUX)
+    // Native file dialogs through the XDG portal (KDE's, GTK's). Our Qt has no
+    // KDE or GTK theme plugin: without this, QtQuick Dialogs shows its own.
+    // Qt picks the theme when the app object is made. A user's choice wins
+    if (!qEnvironmentVariableIsSet("QT_QPA_PLATFORMTHEME"))
+        qputenv("QT_QPA_PLATFORMTHEME", QByteArrayLiteral("xdgdesktopportal"));
+#endif
     // qunsetenv("AT_SPI_BUS_ADDRESS");  // Disable AT-SPI D-Bus connection
     // qputenv("NO_AT_BRIDGE", "1");     // Another way to disable AT-SPI
     // --disable-renderer-backgrounding / --disable-backgrounding-occluded-windows:
@@ -241,9 +248,6 @@ int main(int argc, char *argv[])
             return 0;
 
 
-#if defined(Q_OS_LINUX)
-        qputenv("QT_QPA_PLATFORMTHEME", QByteArrayLiteral("gtk3"));
-#endif
         qputenv("QT_QUICK_CONTROLS_STYLE", QByteArrayLiteral("Material"));
         qputenv("QT_STYLE_OVERRIDE", QByteArrayLiteral("Material"));
 
