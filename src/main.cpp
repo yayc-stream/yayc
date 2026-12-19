@@ -124,12 +124,19 @@ int main(int argc, char *argv[])
     static const char *kBackgroundingFlags =
             " --disable-renderer-backgrounding"
             " --disable-backgrounding-occluded-windows";
+    // User flags last (a repeated switch keeps its last value), saved apart:
+    // a restart inherits the variable with ours added
+    if (!qEnvironmentVariableIsSet("YAYC_USER_CHROMIUM_FLAGS"))
+        qputenv("YAYC_USER_CHROMIUM_FLAGS", qgetenv("QTWEBENGINE_CHROMIUM_FLAGS"));
+    const QByteArray userChromiumFlags = ' ' + qgetenv("YAYC_USER_CHROMIUM_FLAGS");
 #ifdef QT_NO_DEBUG_OUTPUT
     qputenv("QTWEBENGINE_CHROMIUM_FLAGS",
-            QByteArray("--disable-accessibility --log-level=3") + kBackgroundingFlags);
+            QByteArray("--disable-accessibility --log-level=3") + kBackgroundingFlags
+            + userChromiumFlags);
 #else
     qputenv("QTWEBENGINE_CHROMIUM_FLAGS",
-            QByteArray("--disable-accessibility --log-level=0") + kBackgroundingFlags);
+            QByteArray("--disable-accessibility --log-level=0") + kBackgroundingFlags
+            + userChromiumFlags);
 #endif
 
 
