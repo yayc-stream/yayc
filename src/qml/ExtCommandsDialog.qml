@@ -144,6 +144,19 @@ Dialog {
                         Layout.fillWidth: true
                         spacing: 10
 
+                        CheckBox {
+                            checked: modelData.enabled !== false
+                            onToggled: {
+                                if (!extDlg.host) return
+                                var cmds = extDlg.host.externalCommands.slice()
+                                cmds[index] = Object.assign({}, cmds[index], {enabled: checked})
+                                extDlg.host.externalCommands = cmds
+                            }
+                            hoverEnabled: true
+                            ToolTip.visible: hovered
+                            ToolTip.delay: 300
+                            ToolTip.text: uiTr("Show in the context menu")
+                        }
                         Button {
                             flat: true
                             display: Button.IconOnly

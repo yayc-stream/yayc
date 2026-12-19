@@ -152,8 +152,7 @@ Item {
     property string extWorkingDirPath
     property bool extWorkingDirExists: root.extWorkingDirPath !== ""
     property bool extCommandEnabled: (root.extWorkingDirExists
-                                      && root.externalCommands.length > 0
-                                      && root.externalCommands[0].command !== "")
+                                      && root.menuCommands.length > 0)
 
     property bool firstRun: true
     property bool limitationOfLiabilityAccepted: false
@@ -183,6 +182,9 @@ Item {
     property bool guideToggled: false
 
     property var externalCommands: []
+    // Commands of the "Launch in" menus. No "enabled" key (older settings) = shown.
+    readonly property var menuCommands: root.externalCommands.filter(
+                                            c => c.enabled !== false && c.command !== "")
     function pushEmptyCommand() {
         var empty = {name : "", command : ""}
         if (root.externalCommands.length !== 0
@@ -607,7 +609,7 @@ Item {
 
                 extWorkingDirExists: root.extWorkingDirExists
                 extWorkingDirPath: root.extWorkingDirPath
-                externalCommands: root.externalCommands
+                externalCommands: root.menuCommands
                 removeStorageOnDelete: root.removeStorageOnDelete
                 extCommandEnabled: root.extCommandEnabled
                 webEngineViewKey: webEngineView ? webEngineView.key : ""
@@ -622,7 +624,7 @@ Item {
 
                 extWorkingDirExists: root.extWorkingDirExists
                 extWorkingDirPath: root.extWorkingDirPath
-                externalCommands: root.externalCommands
+                externalCommands: root.menuCommands
                 removeStorageOnDelete: root.removeStorageOnDelete
                 extCommandEnabled: root.extCommandEnabled
                 webEngineViewKey: webEngineView ? webEngineView.key : ""
@@ -704,7 +706,7 @@ Item {
                         easyListPath: root.easyListPath
                         profilePath: root.profilePath
                         extWorkingDirExists: root.extWorkingDirExists
-                        externalCommands: root.externalCommands
+                        externalCommands: root.menuCommands
                         removeStorageOnDelete: root.removeStorageOnDelete
                         extCommandEnabled: root.extCommandEnabled
                         autoSkipAd: root.autoSkipAd
