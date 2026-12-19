@@ -773,6 +773,7 @@ Item {
                         playbackRate: root.playbackRate
                         keepForegroundIllusion: root.keepForegroundIllusion
                         youtubeLoggedIn: root.youtubeLoggedIn
+                        homeFilterCommands: root.debugMode ? root.homeFilterRunnable : []
                     }
 
                     // Keep videoPlaying in sync for Loader active condition
@@ -784,6 +785,13 @@ Item {
                         }
                         function onYoutubeLoggedInChanged() {
                             root.youtubeLoggedIn = webEngineViewLoader.item.youtubeLoggedIn
+                        }
+                        function onHomeReviewRequested(cmd) {
+                            if (homeReview.unsupported !== "")
+                                toasts.show("homeReview", root.homeReviewOffText + "\n" + homeReview.unsupported,
+                                            { level: "warning" })
+                            else
+                                homeReviewPromptDialog.ask(cmd)
                         }
                         // Full text on Copy; the toast shows the start
                         function onCommentHidden(text) {
@@ -1188,45 +1196,6 @@ Item {
                 }
                 RowLayout {
                     id: rightStaticTools
-
-                    ToolButton {
-                        id: buttonHomeReview
-                        objectName: "homeReviewButton"
-                        text: uiTr("Review home suggestions")
-                        visible: root.debugMode && root.homeFilterRunnable.length > 0
-                                 && !!root.webEngineView && root.webEngineView.isYoutubeHome
-                        enabled: homeReview.state === HomeReview.Idle
-                        icon.source: "/icons/scan_delete.svg"
-                        display: AbstractButton.IconOnly
-
-                        hoverEnabled: true
-                        ToolTip.visible: hovered
-                        ToolTip.text: homeReview.unsupported !== ""
-                                      ? root.homeReviewOffText + "\n" + homeReview.unsupported
-                                      : uiTr("Review home suggestions")
-                        ToolTip.delay: 300
-                        ToolTip.toolTip.font.pixelSize: YaycProperties.fsP2
-                        onClicked: {
-                            if (homeReview.unsupported !== "")
-                                toasts.show("homeReview", root.homeReviewOffText + "\n" + homeReview.unsupported,
-                                            { level: "warning" })
-                            else if (root.homeFilterRunnable.length === 1)
-                                homeReviewPromptDialog.ask(root.homeFilterRunnable[0])
-                            else
-                                homeReviewMenu.popup(buttonHomeReview, 0, buttonHomeReview.height)
-                        }
-                        Menu {
-                            id: homeReviewMenu
-                            Repeater {
-                                model: root.homeFilterRunnable
-                                MenuItem {
-                                    required property var modelData
-                                    text: modelData.name !== "" ? modelData.name : modelData.command
-                                    onTriggered: homeReviewPromptDialog.ask(modelData)
-                                }
-                            }
-                        }
-                    }
 
                     ToolButton {
                         id: buttonToggleJS

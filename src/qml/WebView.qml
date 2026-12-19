@@ -105,6 +105,9 @@ Item {
 
     // A posted comment that others cannot see: MainYayc shows a toast with it
     signal commentHidden(string text)
+    // Home review (HomeReview.h): the commands to offer, empty outside Developer mode
+    property var homeFilterCommands: []
+    signal homeReviewRequested(var cmd)
 
     // The id comes from a page link, so it is checked before it goes into a script.
     // "" = not valid.
@@ -1184,6 +1187,35 @@ Item {
                 onTriggered: root.unpinPreview()
             }
             CtxClipboardActions { ctxLink: webEngineView._ctxMenuPlain.requestedLink }
+
+            // Home review, in this menu only. Added and removed at run time: a submenu row
+            // cannot be hidden
+            MenuSeparator {
+                visible: homeReviewMenu.count > 0
+                height: visible ? implicitHeight : 0
+            }
+            Instantiator {
+                id: homeReviewMenu
+                objectName: "homeReviewMenu"
+                model: webEngineView.isYoutubeHome && root.homeFilterCommands.length > 0 ? 1 : 0
+                delegate: Menu {
+                    title: uiTr("Review home suggestions")
+                    icon.source: "/icons/scan_delete.svg"
+                    enabled: homeReview.state === HomeReview.Idle
+                    Repeater {
+                        model: root.homeFilterCommands
+                        MenuItem {
+                            required property var modelData
+                            text: modelData.name !== "" ? modelData.name : modelData.command
+                            icon.source: "/icons/extension.svg"
+                            display: MenuItem.TextBesideIcon
+                            onTriggered: root.homeReviewRequested(modelData)
+                        }
+                    }
+                }
+                onObjectAdded: (index, object) => webEngineView._ctxMenuPlain.addMenu(object)
+                onObjectRemoved: (index, object) => webEngineView._ctxMenuPlain.removeMenu(object)
+            }
         }
 
         property Menu _ctxMenuAdded: Menu {
