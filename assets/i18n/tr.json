@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Bu komutu bir video URL'si ile çalıştır",
   "Video URL": "Video URL'si",
   "Set volume": "Ses düzeyini ayarla",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Sıfırla",
+  "Reset profile": "Profili sıfırla",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "YouTube ve Google hesabınızdan çıkış yapılacak ve bu profildeki tüm site verileri silinecek. Yer imleri ve geçmiş korunacak. YAYC yeniden başlatılacak.",
+  "Sign in": "Oturum aç",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube oturum açma işlemi tamamlanmadı: oynatma başarısız olabilir. Lütfen yeniden oturum açın.",
+  "Your YouTube sign-in expires soon.": "YouTube oturum açmanızın süresi yakında dolacak."
 }

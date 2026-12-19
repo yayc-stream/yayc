@@ -238,7 +238,10 @@
   "Run this command with a video URL": "使用视频 URL 运行此命令",
   "Video URL": "视频 URL",
   "Set volume": "设置音量",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "重置",
+  "Reset profile": "重置配置文件",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "您将退出 YouTube 和 Google 账号，此配置文件中的所有网站数据将被清除。书签和历史记录会保留。YAYC 将重新启动。",
+  "Sign in": "登录",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube 登录不完整：播放可能会失败。请重新登录。",
+  "Your YouTube sign-in expires soon.": "您的 YouTube 登录即将过期。"
 }

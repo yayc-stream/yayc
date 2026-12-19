@@ -325,8 +325,50 @@ Item {
             WebBrowsingProfiles.recreateProfiles()
             utilities.installSiteQuirks(WebBrowsingProfiles.userProfile)
             utilities.installSiteQuirks(WebBrowsingProfiles.inkognitoProfile)
+            utilities.watchLoginHealth(WebBrowsingProfiles.profile === WebBrowsingProfiles.userProfile
+                                       ? WebBrowsingProfiles.userProfile : null)
             utilities.watchQuitSignals() // Chromium may have reset the handler
             // profile binding is handled by sourceComponent: profile: WebBrowsingProfiles.profile
+        }
+    }
+
+    // Sign-in and sign-out pass through Degraded: show only a state held for 30 s
+    Timer {
+        id: loginToast
+        readonly property int loginState: utilities.loginHealth.state
+        // Closed by hand: not again in this session
+        property int dismissedState: LoginHealth.Unknown
+
+        interval: 30 * 1000
+        onLoginStateChanged: {
+            toasts.hide("login")
+            if ((loginState === LoginHealth.Degraded || loginState === LoginHealth.Expiring)
+                    && loginState !== dismissedState)
+                restart()
+            else
+                stop()
+        }
+        onTriggered: {
+            const degraded = loginState === LoginHealth.Degraded
+            toasts.show("login",
+                        degraded
+                        ? uiTr("YouTube sign-in is incomplete: playback may fail. Sign in again.")
+                        : uiTr("Your YouTube sign-in expires soon."),
+                        { level: degraded ? "warning" : "info",
+                          timeout: degraded ? 0 : 30 * 1000,
+                          actionText: uiTr("Sign in"),
+                          action: function() {
+                              root.url = "https://accounts.google.com/ServiceLogin?service=youtube"
+                                      + "&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin"
+                                      + "%3Faction_handle_signin%3Dtrue%26next%3D%252F"
+                          } })
+        }
+    }
+    Connections {
+        target: toasts
+        function onClosed(key) {
+            if (key === "login")
+                loginToast.dismissedState = loginToast.loginState
         }
     }
 
@@ -693,6 +735,11 @@ Item {
                         color: YaycProperties.textColor
                         font.pixelSize: YaycProperties.fsH2
                     }
+                }
+
+                ToastArea {
+                    id: toasts
+                    anchors.fill: parent
                 }
             } // webViewWrapper
 

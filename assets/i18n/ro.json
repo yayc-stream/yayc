@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Rulează această comandă cu un URL video",
   "Video URL": "URL video",
   "Set volume": "Setează volumul",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Resetare",
+  "Reset profile": "Resetați profilul",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Veți fi deconectat de la YouTube și Google, iar toate datele site-urilor din acest profil vor fi șterse. Marcajele și istoricul rămân. YAYC va reporni.",
+  "Sign in": "Conectați-vă",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Conectarea la YouTube este incompletă: redarea poate eșua. Conectați-vă din nou.",
+  "Your YouTube sign-in expires soon.": "Conectarea dvs. la YouTube expiră în curând."
 }

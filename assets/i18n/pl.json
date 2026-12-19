@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Uruchom to polecenie z adresem URL wideo",
   "Video URL": "Adres URL wideo",
   "Set volume": "Ustaw głośność",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Resetuj",
+  "Reset profile": "Resetuj profil",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Zostaniesz wylogowany z YouTube i Google, a wszystkie dane witryn w tym profilu zostaną usunięte. Zakładki i historia pozostaną. YAYC zostanie uruchomiony ponownie.",
+  "Sign in": "Zaloguj się",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Logowanie do YouTube jest niekompletne: odtwarzanie może się nie powieść. Zaloguj się ponownie.",
+  "Your YouTube sign-in expires soon.": "Twoje logowanie do YouTube wkrótce wygaśnie."
 }

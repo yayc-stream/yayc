@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Keyra þessa skipun með vefslóð myndbands",
   "Video URL": "Vefslóð myndbands",
   "Set volume": "Stilla hljóðstyrk",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Endurstilla",
+  "Reset profile": "Endurstilla prófíl",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Þú verður skráð/ur út af YouTube og Google og öllum vefgögnum í þessum prófíl verður eytt. Bókamerki og ferill haldast. YAYC endurræsist.",
+  "Sign in": "Skrá inn",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Innskráningu á YouTube er ólokið: spilun gæti mistekist. Skráðu þig inn aftur.",
+  "Your YouTube sign-in expires soon.": "Innskráningin þín á YouTube rennur brátt út."
 }

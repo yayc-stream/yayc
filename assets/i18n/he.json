@@ -238,7 +238,10 @@
   "Run this command with a video URL": "הפעל פקודה זו עם כתובת URL של סרטון",
   "Video URL": "כתובת URL של סרטון",
   "Set volume": "הגדרת עוצמת הקול",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "איפוס",
+  "Reset profile": "איפוס פרופיל",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "תצא/י מ-YouTube ומ-Google, וכל נתוני האתרים בפרופיל זה יימחקו. הסימניות וההיסטוריה יישארו. YAYC יופעל מחדש.",
+  "Sign in": "התחברות",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "ההתחברות ל-YouTube אינה שלמה: ההפעלה עלולה להיכשל. יש להתחבר שוב.",
+  "Your YouTube sign-in expires soon.": "ההתחברות שלך ל-YouTube פוקעת בקרוב."
 }

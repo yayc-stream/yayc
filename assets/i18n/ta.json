@@ -238,7 +238,10 @@
   "Run this command with a video URL": "வீடியோ URL உடன் இந்தக் கட்டளையை இயக்கு",
   "Video URL": "வீடியோ URL",
   "Set volume": "ஒலி அளவை அமைக்கவும்",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "மீட்டமை",
+  "Reset profile": "சுயவிவரத்தை மீட்டமை",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "நீங்கள் YouTube மற்றும் Google இலிருந்து வெளியேற்றப்படுவீர்கள், இந்த சுயவிவரத்தின் அனைத்து தள தரவும் அழிக்கப்படும். புக்மார்க்குகளும் வரலாறும் அப்படியே இருக்கும். YAYC மறுதொடக்கம் செய்யப்படும்.",
+  "Sign in": "உள்நுழை",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube உள்நுழைவு முழுமையடையவில்லை: இயக்கம் தோல்வியடையலாம். மீண்டும் உள்நுழையவும்.",
+  "Your YouTube sign-in expires soon.": "உங்கள் YouTube உள்நுழைவு விரைவில் காலாவதியாகும்."
 }

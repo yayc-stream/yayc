@@ -238,7 +238,10 @@
   "Run this command with a video URL": "動画URLを指定してこのコマンドを実行",
   "Video URL": "動画URL",
   "Set volume": "音量を設定",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "リセット",
+  "Reset profile": "プロファイルをリセット",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "YouTube と Google からサインアウトされ、このプロファイルのサイトデータはすべて削除されます。ブックマークと履歴は残ります。YAYC が再起動します。",
+  "Sign in": "サインイン",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube のサインインが不完全です。再生に失敗する可能性があります。もう一度サインインしてください。",
+  "Your YouTube sign-in expires soon.": "YouTube のサインインはまもなく期限切れになります。"
 }

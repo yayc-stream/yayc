@@ -100,6 +100,7 @@ QString YaycUtilities::profileToReset;
 YaycUtilities::YaycUtilities(QObject *parent)
     : QObject(parent)
     , tcpSocket(new QTcpSocket(this))
+    , m_loginHealth(new LoginHealth(this))
 {
     connect(tcpSocket, &QAbstractSocket::connected, this, &YaycUtilities::onSocketConnected);
     connect(tcpSocket, &QAbstractSocket::errorOccurred, this, &YaycUtilities::onSocketError);
@@ -172,6 +173,12 @@ void YaycUtilities::installSiteQuirks(QObject *profile)
 {
     if (auto *p = qobject_cast<QQuickWebEngineProfile *>(profile))
         p->setUrlRequestInterceptor(&m_siteQuirks);
+}
+
+void YaycUtilities::watchLoginHealth(QObject *profile)
+{
+    auto *p = qobject_cast<QQuickWebEngineProfile *>(profile);
+    m_loginHealth->watch(p && !p->isOffTheRecord() ? p->cookieStore() : nullptr);
 }
 
 bool YaycUtilities::isYoutubeVideoUrl(QUrl url)

@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Patakbuhin ang command na ito gamit ang video URL",
   "Video URL": "Video URL",
   "Set volume": "Itakda ang volume",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "I-reset",
+  "Reset profile": "I-reset ang profile",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Made-sign out ka sa YouTube at Google, at made-delete ang lahat ng site data sa profile na ito. Mananatili ang mga bookmark at history. Mag-r-restart ang YAYC.",
+  "Sign in": "Mag-sign in",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Hindi kumpleto ang pag-sign in sa YouTube: maaaring mabigo ang playback. Mag-sign in muli.",
+  "Your YouTube sign-in expires soon.": "Malapit nang mag-expire ang iyong pag-sign in sa YouTube."
 }

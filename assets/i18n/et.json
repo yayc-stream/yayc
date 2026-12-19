@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Käivita see käsk video URL-iga",
   "Video URL": "Video URL",
   "Set volume": "Seadista helitugevus",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Lähtesta",
+  "Reset profile": "Lähtesta profiil",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Sind logitakse välja YouTube'ist ja Google'ist ning selle profiili kõik saidiandmed kustutatakse. Järjehoidjad ja ajalugu jäävad alles. YAYC käivitub uuesti.",
+  "Sign in": "Logi sisse",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube'i sisselogimine on poolik: esitamine võib ebaõnnestuda. Logi uuesti sisse.",
+  "Your YouTube sign-in expires soon.": "Sinu YouTube'i sisselogimine aegub varsti."
 }

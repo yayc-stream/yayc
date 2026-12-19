@@ -238,7 +238,10 @@
   "Run this command with a video URL": "একটি ভিডিও URL দিয়ে এই কমান্ডটি চালান",
   "Video URL": "ভিডিও URL",
   "Set volume": "ভলিউম সেট করুন",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "রিসেট",
+  "Reset profile": "প্রোফাইল রিসেট করুন",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "আপনি YouTube এবং Google থেকে সাইন আউট হয়ে যাবেন, এবং এই প্রোফাইলের সমস্ত সাইট ডেটা মুছে ফেলা হবে। বুকমার্ক এবং ইতিহাস থাকবে। YAYC পুনরায় চালু হবে।",
+  "Sign in": "সাইন ইন করুন",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube সাইন-ইন অসম্পূর্ণ: প্লেব্যাক ব্যর্থ হতে পারে। আবার সাইন ইন করুন।",
+  "Your YouTube sign-in expires soon.": "আপনার YouTube সাইন-ইনের মেয়াদ শীঘ্রই শেষ হবে।"
 }

@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Kjør denne kommandoen med en video-URL",
   "Video URL": "Video-URL",
   "Set volume": "Angi volum",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Tilbakestill",
+  "Reset profile": "Tilbakestill profil",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Du blir logget av YouTube og Google, og all nettstedsdata i denne profilen slettes. Bokmerker og historikk beholdes. YAYC starter på nytt.",
+  "Sign in": "Logg inn",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Innloggingen til YouTube er ufullstendig: avspilling kan mislykkes. Logg inn på nytt.",
+  "Your YouTube sign-in expires soon.": "Innloggingen din til YouTube utløper snart."
 }

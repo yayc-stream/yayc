@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Suorita tämä komento videon URL-osoitteella",
   "Video URL": "Videon URL-osoite",
   "Set volume": "Aseta äänenvoimakkuus",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Nollaa",
+  "Reset profile": "Nollaa profiili",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Sinut kirjataan ulos YouTubesta ja Googlesta, ja kaikki tämän profiilin sivustotiedot poistetaan. Kirjanmerkit ja historia säilyvät. YAYC käynnistyy uudelleen.",
+  "Sign in": "Kirjaudu sisään",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube-kirjautuminen on keskeneräinen: toisto saattaa epäonnistua. Kirjaudu uudelleen sisään.",
+  "Your YouTube sign-in expires soon.": "YouTube-kirjautumisesi vanhenee pian."
 }

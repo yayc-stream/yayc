@@ -238,7 +238,10 @@
   "Run this command with a video URL": "รันคำสั่งนี้ด้วย URL ของวิดีโอ",
   "Video URL": "URL ของวิดีโอ",
   "Set volume": "ตั้งค่าระดับเสียง",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "รีเซ็ต",
+  "Reset profile": "รีเซ็ตโปรไฟล์",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "คุณจะออกจากระบบ YouTube และ Google และข้อมูลเว็บไซต์ทั้งหมดในโปรไฟล์นี้จะถูกลบ บุ๊กมาร์กและประวัติจะยังคงอยู่ YAYC จะเริ่มต้นใหม่",
+  "Sign in": "เข้าสู่ระบบ",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "การเข้าสู่ระบบ YouTube ไม่สมบูรณ์ การเล่นวิดีโออาจล้มเหลว กรุณาเข้าสู่ระบบอีกครั้ง",
+  "Your YouTube sign-in expires soon.": "การเข้าสู่ระบบ YouTube ของคุณจะหมดอายุเร็ว ๆ นี้"
 }

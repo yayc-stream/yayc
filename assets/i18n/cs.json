@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Spustit tento příkaz s URL adresou videa",
   "Video URL": "URL adresa videa",
   "Set volume": "Nastavit hlasitost",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Obnovit",
+  "Reset profile": "Obnovit profil",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Budete odhlášeni z YouTube a Googlu a všechna data webu v tomto profilu budou vymazána. Záložky a historie zůstanou. YAYC se restartuje.",
+  "Sign in": "Přihlásit se",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Přihlášení k YouTube není úplné: přehrávání se může nezdařit. Přihlaste se znovu.",
+  "Your YouTube sign-in expires soon.": "Vaše přihlášení k YouTube brzy vyprší."
 }

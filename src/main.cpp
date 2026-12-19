@@ -264,6 +264,9 @@ int main(int argc, char *argv[])
                                                   "UpdateManager", "Cannot create an UpdateManager instance.");
         qmlRegisterUncreatableMetaObject(UpdateConfig::staticMetaObject, "yayc", 1, 0,
                                          "UpdateConfig", "Cannot create an UpdateConfig instance.");
+        // for the State enum
+        qmlRegisterUncreatableType<LoginHealth>("yayc", 1, 0,
+                                                "LoginHealth", "Cannot create a LoginHealth instance.");
 
         QQmlApplicationEngine engine;
         ThumbnailImageProvider *imageProvider = new ThumbnailImageProvider();

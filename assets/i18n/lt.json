@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Vykdyti šią komandą su vaizdo įrašo URL",
   "Video URL": "Vaizdo įrašo URL",
   "Set volume": "Nustatyti garsumą",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Atstatyti",
+  "Reset profile": "Atstatyti profilį",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Būsite atjungti nuo YouTube ir Google, o visi šio profilio svetainių duomenys bus ištrinti. Žymės ir istorija liks. YAYC bus paleistas iš naujo.",
+  "Sign in": "Prisijungti",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube prisijungimas neužbaigtas: atkūrimas gali nepavykti. Prisijunkite iš naujo.",
+  "Your YouTube sign-in expires soon.": "Jūsų YouTube prisijungimas netrukus baigsis."
 }

@@ -29,6 +29,7 @@ QtObject {
     property color tooltipBgColor:         isDarkMode ? "#a6191919" : "#e6f2f2f2"
     property color tooltipBorderColor:     isDarkMode ? "#26ffffff" : "#33000000"
     property color surfaceOverlayColor:    isDarkMode ? "#0dffffff" : "#0d000000"
+    property color warningColor:           isDarkMode ? "#ffb300" : "#ef6c00"
 
     // --- Typography ---
     readonly property string labelFontFamily: "Open Sans"

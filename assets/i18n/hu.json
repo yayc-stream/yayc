@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Futtasd ezt a parancsot videó URL-lel",
   "Video URL": "Videó URL",
   "Set volume": "Hangerő beállítása",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Visszaállítás",
+  "Reset profile": "Profil visszaállítása",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Kijelentkezik a YouTube-ból és a Google-ból, a profilban lévő összes webhelyadat törlődik. A könyvjelzők és az előzmények megmaradnak. A YAYC újraindul.",
+  "Sign in": "Bejelentkezés",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "A YouTube-bejelentkezés hiányos: a lejátszás meghiúsulhat. Jelentkezzen be újra.",
+  "Your YouTube sign-in expires soon.": "A YouTube-bejelentkezése hamarosan lejár."
 }

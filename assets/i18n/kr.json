@@ -238,7 +238,10 @@
   "Run this command with a video URL": "비디오 URL로 이 명령을 실행",
   "Video URL": "비디오 URL",
   "Set volume": "볼륨 설정",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "초기화",
+  "Reset profile": "프로필 초기화",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "YouTube 및 Google에서 로그아웃되며, 이 프로필의 모든 사이트 데이터가 삭제됩니다. 북마크와 방문 기록은 유지됩니다. YAYC가 다시 시작됩니다.",
+  "Sign in": "로그인",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube 로그인이 완료되지 않았습니다. 재생이 실패할 수 있습니다. 다시 로그인하세요.",
+  "Your YouTube sign-in expires soon.": "YouTube 로그인이 곧 만료됩니다."
 }

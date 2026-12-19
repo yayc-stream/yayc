@@ -238,7 +238,10 @@
   "Run this command with a video URL": "वीडियो URL के साथ यह कमांड चलाएं",
   "Video URL": "वीडियो URL",
   "Set volume": "वॉल्यूम सेट करें",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "रीसेट करें",
+  "Reset profile": "प्रोफ़ाइल रीसेट करें",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "आप YouTube और Google से साइन आउट हो जाएँगे, और इस प्रोफ़ाइल का सारा साइट डेटा मिट जाएगा। बुकमार्क और इतिहास बने रहेंगे। YAYC पुनः आरंभ होगा।",
+  "Sign in": "साइन इन करें",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube साइन-इन अधूरा है: प्लेबैक विफल हो सकता है। फिर से साइन इन करें।",
+  "Your YouTube sign-in expires soon.": "आपका YouTube साइन-इन जल्द ही समाप्त हो जाएगा।"
 }

@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Энэ командыг видео холбоосоор ажиллуулах",
   "Video URL": "Видеоны холбоос",
   "Set volume": "Дууны түвшинг тохируулах",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Дахин тохируулах",
+  "Reset profile": "Профайлыг дахин тохируулах",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Та YouTube болон Google-ээс гарах бөгөөд энэ профайл дахь вэбсайтын бүх өгөгдөл устгагдана. Хадгалсан хаягууд болон түүх хадгалагдана. YAYC дахин эхэлнэ.",
+  "Sign in": "Нэвтрэх",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "YouTube-д нэвтрэлт дутуу байна: тоглуулахад алдаа гарч магадгүй. Дахин нэвтэрнэ үү.",
+  "Your YouTube sign-in expires soon.": "Таны YouTube-д нэвтрэлт удахгүй дуусна."
 }

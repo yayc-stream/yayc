@@ -28,6 +28,7 @@ In addition to the above,
 #include <QPointF>
 
 #include "SiteQuirks.h"
+#include "LoginHealth.h"
 
 class QQuickItem;
 
@@ -40,6 +41,7 @@ class YaycUtilities : public QObject {
                WRITE setKeepForegroundIllusion NOTIFY keepForegroundIllusionChanged)
     Q_PROPERTY(bool freezeWebViewHover READ freezeWebViewHover
                WRITE setFreezeWebViewHover NOTIFY freezeWebViewHoverChanged)
+    Q_PROPERTY(LoginHealth *loginHealth READ loginHealth CONSTANT)
 
 public:
     // Exit codes
@@ -74,6 +76,9 @@ public:
     // Q_INVOKABLE void addRequestInterceptor(QObject *webEngineView);
     // Profile does not take ownership: the interceptor lives here.
     Q_INVOKABLE void installSiteQuirks(QObject *profile);
+    // nullptr or an off-the-record profile stops watching.
+    Q_INVOKABLE void watchLoginHealth(QObject *profile);
+    LoginHealth *loginHealth() const { return m_loginHealth; }
 
     Q_INVOKABLE static bool isYoutubeVideoUrl(QUrl url);
     Q_INVOKABLE static bool isYoutubeStandardUrl(QUrl url);
@@ -172,6 +177,7 @@ private:
     bool m_keepForegroundIllusion{false};
     bool m_freezeWebViewHover{false};
     SiteQuirksInterceptor m_siteQuirks;
+    LoginHealth *m_loginHealth;
 };
 
 #endif // YAYCUTILITIES_H

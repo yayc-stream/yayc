@@ -84,6 +84,8 @@ private slots:
     void updatesDirPerInstall();
     void processStartToken();
     void testControl();
+    void loginHealth_data();
+    void loginHealth();
 
     // End to end: tarball method, local server, temp dirs
     void e2e_checkForUpdates();
@@ -3107,6 +3109,77 @@ Window {
     const QJsonObject reply = QJsonDocument::fromJson(socket.readLine()).object();
     QVERIFY(reply.value("ok").toBool());
     QCOMPARE(reply.value("value").toInt(), 12);
+}
+
+namespace {
+// Name;domain;days to expiry;extra seconds. No expiry = session cookie.
+QList<QNetworkCookie> parseCookies(const QStringList &specs, const QDateTime &now)
+{
+    QList<QNetworkCookie> out;
+    for (const QString &spec : specs) {
+        const QStringList f = spec.split(u';');
+        QNetworkCookie c(f.at(0).toLatin1());
+        c.setDomain(f.at(1));
+        c.setPath(QStringLiteral("/"));
+        if (f.size() > 2)
+            c.setExpirationDate(now.addDays(f.at(2).toInt())
+                                    .addSecs(f.size() > 3 ? f.at(3).toInt() : 0));
+        out << c;
+    }
+    return out;
+}
+} // namespace
+
+void TestYayc::loginHealth_data()
+{
+    QTest::addColumn<QStringList>("cookies");
+    QTest::addColumn<int>("state");
+
+    const QStringList complete{"LOGIN_INFO;.youtube.com;400", "__Secure-3PSID;.youtube.com;400",
+                               "SAPISID;.youtube.com;400", "__Secure-1PSID;.youtube.com;400"};
+
+    QTest::newRow("no cookies") << QStringList{} << int(LoginHealth::LoggedOut);
+    QTest::newRow("anonymous") << QStringList{"YSC;.youtube.com", "PREF;.youtube.com;300"}
+                               << int(LoginHealth::LoggedOut);
+    // The full set on .google.com does not count
+    QTest::newRow("google.com only")
+        << QStringList{"LOGIN_INFO;.google.com;400", "SAPISID;.google.com;400",
+                       "__Secure-1PSID;.google.com;400"}
+        << int(LoginHealth::LoggedOut);
+    QTest::newRow("3P only, no 1P")
+        << QStringList{"LOGIN_INFO;.youtube.com;400", "__Secure-3PSID;.youtube.com;400",
+                       "__Secure-3PAPISID;.youtube.com;400"}
+        << int(LoginHealth::Degraded);
+    QTest::newRow("LOGIN_INFO only") << QStringList{"LOGIN_INFO;.youtube.com;400"}
+                                     << int(LoginHealth::Degraded);
+    QTest::newRow("SAPISID missing")
+        << QStringList{"__Secure-3PSID;.youtube.com;400", "__Secure-1PSID;.youtube.com;400"}
+        << int(LoginHealth::Degraded);
+    QTest::newRow("1PSID expired")
+        << QStringList{"LOGIN_INFO;.youtube.com;400", "SAPISID;.youtube.com;400",
+                       "__Secure-1PSID;.youtube.com;-1"}
+        << int(LoginHealth::Degraded);
+    QTest::newRow("complete") << complete << int(LoginHealth::Ok);
+    QTest::newRow("SAPISID at 30 days")
+        << QStringList{"LOGIN_INFO;.youtube.com;400", "SAPISID;.youtube.com;30",
+                       "__Secure-1PSID;.youtube.com;400"}
+        << int(LoginHealth::Expiring);
+    QTest::newRow("1PSID at 30 days + 1 s")
+        << QStringList{"LOGIN_INFO;.youtube.com;400", "SAPISID;.youtube.com;400",
+                       "__Secure-1PSID;.youtube.com;30;1"}
+        << int(LoginHealth::Ok);
+    QTest::newRow("1PSID in 2 days")
+        << QStringList{"__Secure-3PSID;.youtube.com;400", "SAPISID;.youtube.com;400",
+                       "__Secure-1PSID;.youtube.com;2"}
+        << int(LoginHealth::Expiring);
+}
+
+void TestYayc::loginHealth()
+{
+    QFETCH(QStringList, cookies);
+    QFETCH(int, state);
+    const QDateTime now = QDateTime::currentDateTimeUtc();
+    QCOMPARE(int(LoginHealth::evaluate(parseCookies(cookies, now), now)), state);
 }
 
 QTEST_MAIN(TestYayc)

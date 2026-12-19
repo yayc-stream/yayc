@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Изпълни тази команда с URL адрес на видео",
   "Video URL": "URL адрес на видео",
   "Set volume": "Задаване на силата на звука",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Нулиране",
+  "Reset profile": "Нулиране на профила",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Ще бъдете изведени от YouTube и Google, а всички данни за сайтове в този профил ще бъдат изтрити. Отметките и историята се запазват. YAYC ще се рестартира.",
+  "Sign in": "Вход",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Входът в YouTube е непълен: възпроизвеждането може да не работи. Влезте отново.",
+  "Your YouTube sign-in expires soon.": "Входът ви в YouTube скоро ще изтече."
 }

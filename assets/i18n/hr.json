@@ -238,7 +238,10 @@
   "Run this command with a video URL": "Pokreni ovu naredbu s URL-om videozapisa",
   "Video URL": "URL videozapisa",
   "Set volume": "Postavite glasnoću",
-  "Reset": "",
-  "Reset profile": "",
-  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": ""
+  "Reset": "Poništi",
+  "Reset profile": "Poništi profil",
+  "You will be signed out of YouTube and Google, and all site data in this profile will be erased. Bookmarks and history stay. YAYC restarts.": "Bit ćete odjavljeni iz YouTubea i Googlea, a svi podaci o web-mjestima u ovom profilu bit će izbrisani. Oznake i povijest ostaju. YAYC se ponovno pokreće.",
+  "Sign in": "Prijavi se",
+  "YouTube sign-in is incomplete: playback may fail. Sign in again.": "Prijava na YouTube nije dovršena: reprodukcija može ne uspjeti. Prijavite se ponovno.",
+  "Your YouTube sign-in expires soon.": "Vaša prijava na YouTube uskoro ističe."
 }

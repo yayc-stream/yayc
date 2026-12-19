@@ -33,6 +33,7 @@ SOURCES += \
         src/ThumbnailFetcher.cpp \
         src/RequestInterceptor.cpp \
         src/SiteQuirks.cpp \
+        src/LoginHealth.cpp \
         src/YaycUtilities.cpp \
         src/qqmlsettings.cpp \
         src/YaycContext.cpp \
@@ -55,6 +56,7 @@ HEADERS += \
         src/ThumbnailFetcher.h \
         src/RequestInterceptor.h \
         src/SiteQuirks.h \
+        src/LoginHealth.h \
         src/YaycUtilities.h \
         src/KeyInterceptor.h \
         src/qqmlsettings.h \
