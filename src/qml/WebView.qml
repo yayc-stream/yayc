@@ -719,6 +719,8 @@ Item {
         }
 
         component CtxClipboardActions: Repeater {
+            id: clipActions
+            required property url ctxLink
             model: [
                 WebEngineView.Copy,
                 WebEngineView.Paste,
@@ -728,7 +730,10 @@ Item {
             MenuItem {
                 text: webEngineView.action(modelData).text
                 enabled: webEngineView.action(modelData).enabled
-                onClicked: webEngineView.action(modelData).trigger()
+                // Plain text only: Qt's action adds text/uri-list, which Klipper lists as a file.
+                onClicked: modelData === WebEngineView.CopyLinkToClipboard
+                           ? utilities.copyText(clipActions.ctxLink.toString())
+                           : webEngineView.action(modelData).trigger()
                 icon.source: switch(modelData) {
                              case WebEngineView.Copy:"/icons/content_copy.svg";break;
                              case WebEngineView.Paste:"/icons/content_paste.svg";break;
@@ -807,7 +812,7 @@ Item {
                 height: visible ? implicitHeight : 0
                 onTriggered: root.unpinPreview()
             }
-            CtxClipboardActions {}
+            CtxClipboardActions { ctxLink: webEngineView._ctxMenuPlain.requestedLink }
         }
 
         property Menu _ctxMenuAdded: Menu {
@@ -847,7 +852,7 @@ Item {
             CtxYoutubeRateMenu {
                 ctxKey: webEngineView._ctxMenuAdded.requestedKey
             }
-            CtxClipboardActions {}
+            CtxClipboardActions { ctxLink: webEngineView._ctxMenuAdded.requestedLink }
             CtxExtAppsMenu {
                 ctxKey: webEngineView._ctxMenuAdded.requestedKey
                 ctxLink: webEngineView._ctxMenuAdded.requestedLink
@@ -931,7 +936,7 @@ Item {
             CtxYoutubeRateMenu {
                 ctxKey: webEngineView._ctxMenuNotAdded.requestedKey
             }
-            CtxClipboardActions {}
+            CtxClipboardActions { ctxLink: webEngineView._ctxMenuNotAdded.requestedLink }
             CtxExtAppsMenu {
                 ctxKey: webEngineView._ctxMenuNotAdded.requestedKey
                 ctxLink: webEngineView._ctxMenuNotAdded.requestedLink
