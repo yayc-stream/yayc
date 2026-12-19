@@ -285,5 +285,7 @@
   "What you do not want on your home, e.g. clickbait, gaming": "ホームに表示したくないもの（例: クリックベイト、ゲーム）",
   "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube のページが変更されました: YAYC が更新されるまでホームレビューは無効です。",
   "YouTube stopped the playback.": "YouTubeが再生を停止しました。",
-  "Repair playback": "再生を修復"
+  "Repair playback": "再生を修復",
+  "Comments": "コメント",
+  "Open your YouTube comments on Google": "Googleで YouTube のコメントを開く"
 }

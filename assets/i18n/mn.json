@@ -285,5 +285,7 @@
   "What you do not want on your home, e.g. clickbait, gaming": "Нүүр хуудсандаа харахыг хүсэхгүй зүйл, жишээ нь: clickbait, тоглоом",
   "YouTube's page has changed: home review is off until YAYC is updated.": "YouTube-ийн хуудас өөрчлөгдсөн: YAYC шинэчлэгдэх хүртэл нүүр хуудасны үнэлгээ идэвхгүй байна.",
   "YouTube stopped the playback.": "YouTube тоглуулгыг зогсоосон.",
-  "Repair playback": "Тоглуулгыг засах"
+  "Repair playback": "Тоглуулгыг засах",
+  "Comments": "Сэтгэгдлүүд",
+  "Open your YouTube comments on Google": "Google дээр YouTube сэтгэгдлүүдээ нээх"
 }

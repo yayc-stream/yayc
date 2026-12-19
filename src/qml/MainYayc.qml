@@ -1396,6 +1396,7 @@ Item {
         onOpenProfileEdit: profileEditDialog.open()
         // In the web view: same profile, so same Google account as YouTube
         onOpenYoutubeActivity: root.openUrl("https://myactivity.google.com/myactivity?otzr=1")
+        onOpenYoutubeComments: root.openUrl("https://myactivity.google.com/page?page=youtube_comments")
         onOpenExtWorkDirEdit: extWorkDirEditDialog.open()
         onOpenExtCommandsPopup: extCommandsDialog.open()
         onOpenHomeFilterCommands: homeFilterCommandsDialog.open()
