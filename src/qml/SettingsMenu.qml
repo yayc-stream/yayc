@@ -828,6 +828,18 @@ Popup {
                         interval: 3000
                         onTriggered: updateActionRow.message = ""
                     }
+                    ProgressBar {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.bottom: parent.bottom
+                        height: 3
+                        visible: updateActionRow.busy
+                        // Only a download knows how far it is
+                        indeterminate: updateActionRow.ustate !== UpdateManager.Downloading
+                        from: 0
+                        to: 1
+                        value: updateManager.downloadProgress
+                    }
                 }
                 MenuDivider {}
                 MenuRow {
