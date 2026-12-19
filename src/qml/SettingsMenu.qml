@@ -445,7 +445,7 @@ Popup {
                 MenuRow {
                     objectName: "bookmarksRow"
                     label: uiTr("Bookmarks")
-                    iconSource: smenu.youtubePath !== "" ? "qrc:/images/youtube-128.png" : "/icons/warning.svg"
+                    iconSource: smenu.youtubePath !== "" ? "/icons/youtube.svg" : "/icons/warning.svg"
                     iconTint: smenu.youtubePath !== "" ? YaycProperties.iconColor : YaycProperties.checkedButtonColor
                     chevron: true
                     rowTooltip: uiTr("Directory where bookmarks data is stored") + "\n"
@@ -465,7 +465,7 @@ Popup {
                 MenuRow {
                     objectName: "profileRow"
                     label: uiTr("Profile")
-                    iconSource: smenu.profilePath !== "" ? "qrc:/images/google-chrome-is.svg" : "/icons/warning.svg"
+                    iconSource: smenu.profilePath !== "" ? "/icons/google-chrome.svg" : "/icons/warning.svg"
                     iconTint: smenu.profilePath !== "" ? YaycProperties.iconColor : YaycProperties.checkedButtonColor
                     chevron: true
                     rowTooltip: uiTr("Chromium profile directory for login cookies") + "\n"
@@ -644,7 +644,7 @@ Popup {
                 }
                 MenuRow {
                     label: uiTr("YouTube")
-                    iconSource: "qrc:/images/youtube-128.png"
+                    iconSource: "/icons/youtube.svg"
                     chevron: true
                     visible: !!smenu.host && smenu.host.youtubeLoggedIn
                     onActivated: stack.push(youtubeAccountPage)
