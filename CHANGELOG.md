@@ -1,3 +1,36 @@
+## YAYC v2.3.0 (2026.12) -- Mila
+
+### ✨ New Features
+
+- Notice when the YouTube sign-in is incomplete or about to expire, with a "Sign in" button
+- Option to add videos to history without opening them (added, pinned or sent to an external command)
+- Bookmarked videos are marked in the history view
+- Shortcuts to your YouTube settings and your YouTube comments (Accounts > YouTube)
+- Native file dialogs on Linux (XDG desktop portal)
+- Checkbox to hide an external command from the "Launch in" menus
+- Reset profile button in the profile directory dialog
+- Confirmation before clearing settings
+- Comment on a video from the context menu (Feedback > Comment...)
+- Warning icon on settings rows whose directory is not set
+- Progress bar in Settings > Advanced while an update is in progress
+- Scrollbar in the settings menu
+- `--icon-tint` option: taskbar and tray icon in a colour, to tell instances apart
+- Developer mode: review home suggestions with a filter command and remove them with YouTube's "Not interested" / "Don't recommend channel"
+
+### 🐞 Bug fixes
+
+- Fixed videos not playing when YouTube authentication breaks (new "Repair playback" notice)
+- Fixed navigation reloading the whole page and closing the miniplayer
+- "Copy link address" copies plain text only (clipboard managers showed the link as a file)
+- Fewer failed thumbnail and title fetches (YouTube rate limit)
+- Fixed repeated update checks when the server reply was lost
+- Custom QTWEBENGINE_CHROMIUM_FLAGS are now kept
+- Monochrome YouTube and Chrome icons in settings
+
+### ⚠️ Known Issues
+
+- `--icon-tint`: the macOS Dock icon is not tinted, and the Windows taskbar may show one icon for all instances (the tray icon is tinted)
+
 ## YAYC v2.2.0 (2026.11) -- Cedric
 
 ### ✨ New Features
