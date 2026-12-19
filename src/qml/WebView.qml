@@ -856,7 +856,7 @@ Item {
 
     WebEngineView {
         id: webEngineView
-        url: "https://youtube.com"
+        // No default url: it would load before MainYayc's onLoaded sets the real one.
         property string key
 
         property string easyListPath: root.easyListPath

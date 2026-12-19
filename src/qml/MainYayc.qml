@@ -39,6 +39,14 @@ Item {
     // Each YouTube page load corrects it.
     property bool youtubeLoggedIn: false
 
+    // root.url only mirrors the view (pull, lastUrl). Loading on its changes turned every SPA
+    // navigation into a full reload (it killed the miniplayer), so navigation goes through here.
+    function openUrl(u) {
+        root.url = u // first: an unloaded view opens it in onLoaded
+        if (webEngineView && webEngineView.url !== root.url)
+            webEngineView.url = root.url
+    }
+
     function prepareQuit() {
         if (webEngineView) {
             settings.lastUrl = webEngineView.timePuller.getCurrentVideoURLWithPosition()
@@ -389,9 +397,9 @@ Item {
                           timeout: degraded ? 0 : 30 * 1000,
                           actionText: uiTr("Sign in"),
                           action: function() {
-                              root.url = "https://accounts.google.com/ServiceLogin?service=youtube"
+                              root.openUrl("https://accounts.google.com/ServiceLogin?service=youtube"
                                       + "&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin"
-                                      + "%3Faction_handle_signin%3Dtrue%26next%3D%252F"
+                                      + "%3Faction_handle_signin%3Dtrue%26next%3D%252F")
                           } })
         }
     }
@@ -450,14 +458,14 @@ Item {
     Connections {
         target: bookmarksContainer
         function onVideoSelected(url_) {
-            root.url = url_
+            root.openUrl(url_)
         }
     }
 
     Connections {
         target: historyContainer
         function onVideoSelected(url_) {
-            root.url = url_
+            root.openUrl(url_)
         }
     }
 
@@ -708,15 +716,15 @@ Item {
                     active: false // initial; managed imperatively above
 
                     onLoaded: {
+                        item.url = root.url // once, not bound: see openUrl()
                         item.webViewTools.parent = webViewToolsContainer
                     }
                     onItemChanged: if (!item) webViewWrapper.videoPlaying = false
 
                     sourceComponent: WebView {
-                        // Declarative bindings: re-applied on every Loader activation.
-                        // User navigation / slider changes break these bindings,
-                        // but webViewSync pull Connections keeps root in sync.
-                        url: root.url
+                        // Bindings, re-applied on every Loader activation. A JS assignment in
+                        // WebView (slider) breaks one; a change from the page does not.
+                        // webViewSync pulls changes back to root. url: see onLoaded.
                         profile: WebBrowsingProfiles.profile
                         volume: root.volume
                         userSpecifiedVolume: root.userSpecifiedVolume
@@ -867,20 +875,18 @@ Item {
             } // webViewWrapper
 
             // Bidirectional property sync between root and WebView (Loader item).
-            // 1. Initial: sourceComponent bindings set WebView props from root on each load.
+            // 1. Initial: sourceComponent bindings set WebView props from root on each load
+            //    (url: onLoaded).
             // 2. Child->parent: pull Connections copy WebView changes back to root.
             // 3. Parent->child: push aliases detect root changes, imperatively assign to WebView.
             //    (needed after WebView breaks the declarative binding via internal assignment)
+            //    url has no push: navigation goes through openUrl().
             // !== guards in both directions prevent infinite loops.
             // On unload root retains values; on reload sourceComponent re-applies them.
             QtObject {
                 id: webViewSync
 
                 // Push (parent -> child)
-                property alias url: root.url
-                onUrlChanged: if (webEngineView && webEngineView.url !== url)
-                                  webEngineView.url = url
-
                 property alias volume: root.volume
                 onVolumeChanged: if (webEngineView && webEngineView.volume !== volume)
                                      webEngineView.volume = volume
@@ -1144,7 +1150,7 @@ Item {
 
                     ToolButton {
                         id: buttonHome
-                        onClicked: root.url = "https://www.youtube.com"
+                        onClicked: root.openUrl("https://www.youtube.com")
                         icon.source: "/icons/home.svg"
                         display: AbstractButton.IconOnly
                         hoverEnabled: true
@@ -1399,7 +1405,7 @@ Item {
         onOpenHistoryEdit: historyEditDialog.open()
         onOpenProfileEdit: profileEditDialog.open()
         // In the web view: same profile, so same Google account as YouTube
-        onOpenYoutubeActivity: root.url = "https://myactivity.google.com/myactivity?otzr=1"
+        onOpenYoutubeActivity: root.openUrl("https://myactivity.google.com/myactivity?otzr=1")
         onOpenExtWorkDirEdit: extWorkDirEditDialog.open()
         onOpenExtCommandsPopup: extCommandsDialog.open()
         onOpenHomeFilterCommands: homeFilterCommandsDialog.open()
