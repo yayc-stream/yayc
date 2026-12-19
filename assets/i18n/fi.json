@@ -255,5 +255,6 @@
   "Post": "Julkaise",
   "Show in the context menu": "Näytä pikavalikossa",
   "Extensions": "Laajennukset",
-  "Not set": "Ei asetettu"
+  "Not set": "Ei asetettu",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Ota tämä valikko käyttöön asettamalla ”Ulk. työhakemisto” olemassa olevaan hakemistoon"
 }

@@ -255,5 +255,6 @@
   "Post": "Publiser",
   "Show in the context menu": "Vis i hurtigmenyen",
   "Extensions": "Utvidelser",
-  "Not set": "Ikke angitt"
+  "Not set": "Ikke angitt",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Sett «Ekst. arbeidsmappe» til en eksisterende mappe for å aktivere denne menyen"
 }

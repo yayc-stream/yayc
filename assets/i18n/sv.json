@@ -255,5 +255,6 @@
   "Post": "Publicera",
   "Show in the context menu": "Visa i snabbmenyn",
   "Extensions": "Tillägg",
-  "Not set": "Inte angiven"
+  "Not set": "Inte angiven",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Ange ”Ext arbetsmapp” till en befintlig mapp för att aktivera den här menyn"
 }

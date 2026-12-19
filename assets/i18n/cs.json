@@ -255,5 +255,6 @@
   "Post": "Odeslat",
   "Show in the context menu": "Zobrazit v kontextové nabídce",
   "Extensions": "Rozšíření",
-  "Not set": "Nenastaveno"
+  "Not set": "Nenastaveno",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Pro povolení této nabídky nastavte „Ext. pracovní adresář“ na existující adresář"
 }

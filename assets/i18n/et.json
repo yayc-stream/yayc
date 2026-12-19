@@ -255,5 +255,6 @@
   "Post": "Postita",
   "Show in the context menu": "Näita kontekstimenüüs",
   "Extensions": "Laiendused",
-  "Not set": "Määramata"
+  "Not set": "Määramata",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Selle menüü lubamiseks määra „Välis töökataloog“ olemasolevale kataloogile"
 }

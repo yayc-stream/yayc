@@ -255,5 +255,6 @@
   "Post": "Опубликовать",
   "Show in the context menu": "Показывать в контекстном меню",
   "Extensions": "Расширения",
-  "Not set": "Не задано"
+  "Not set": "Не задано",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Чтобы включить это меню, задайте для «Внешняя рабочая директория» существующую директорию"
 }

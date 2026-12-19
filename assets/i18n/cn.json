@@ -255,5 +255,6 @@
   "Post": "发布",
   "Show in the context menu": "在右键菜单中显示",
   "Extensions": "扩展",
-  "Not set": "未设置"
+  "Not set": "未设置",
+  "To enable this menu, set “Ext working dir” to an existing directory": "要启用此菜单，请将“外部工作目录”设置为一个已存在的目录"
 }

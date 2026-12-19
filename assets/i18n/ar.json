@@ -255,5 +255,6 @@
   "Post": "نشر",
   "Show in the context menu": "إظهار في قائمة السياق",
   "Extensions": "الإضافات",
-  "Not set": "غير محدد"
+  "Not set": "غير محدد",
+  "To enable this menu, set “Ext working dir” to an existing directory": "لتفعيل هذه القائمة، اضبط «دليل العمل الخارجي» على دليل موجود"
 }

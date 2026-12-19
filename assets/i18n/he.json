@@ -255,5 +255,6 @@
   "Post": "פרסם",
   "Show in the context menu": "הצג בתפריט ההקשר",
   "Extensions": "הרחבות",
-  "Not set": "לא הוגדר"
+  "Not set": "לא הוגדר",
+  "To enable this menu, set “Ext working dir” to an existing directory": "כדי להפעיל תפריט זה, הגדר את “ספריית עבודה חיצונית” לספרייה קיימת"
 }

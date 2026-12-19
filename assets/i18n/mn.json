@@ -255,5 +255,6 @@
   "Post": "Нийтлэх",
   "Show in the context menu": "Контекст цэсэд харуулах",
   "Extensions": "Өргөтгөлүүд",
-  "Not set": "Тохируулаагүй"
+  "Not set": "Тохируулаагүй",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Энэ цэсийг идэвхжүүлэхийн тулд “Гадаад ажлын хавтас”-ыг байгаа хавтсанд тохируулна уу"
 }

@@ -255,5 +255,6 @@
   "Post": "পোস্ট করুন",
   "Show in the context menu": "প্রসঙ্গ মেনুতে দেখান",
   "Extensions": "এক্সটেনশন",
-  "Not set": "সেট করা নেই"
+  "Not set": "সেট করা নেই",
+  "To enable this menu, set “Ext working dir” to an existing directory": "এই মেনু চালু করতে, “এক্সটার্নাল ওয়ার্কিং ডির” একটি বিদ্যমান ডিরেক্টরিতে সেট করুন"
 }

@@ -255,5 +255,6 @@
   "Post": "Közzététel",
   "Show in the context menu": "Megjelenítés a helyi menüben",
   "Extensions": "Bővítmények",
-  "Not set": "Nincs beállítva"
+  "Not set": "Nincs beállítva",
+  "To enable this menu, set “Ext working dir” to an existing directory": "A menü engedélyezéséhez állítsa a „Külső munkakönyvtár” értékét egy létező könyvtárra"
 }

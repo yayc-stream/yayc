@@ -255,5 +255,6 @@
   "Post": "Gönder",
   "Show in the context menu": "Bağlam menüsünde göster",
   "Extensions": "Uzantılar",
-  "Not set": "Ayarlanmadı"
+  "Not set": "Ayarlanmadı",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Bu menüyü etkinleştirmek için “Harici çalışma dizini”ni mevcut bir dizine ayarlayın"
 }

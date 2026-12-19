@@ -255,5 +255,6 @@
   "Post": "Birta",
   "Show in the context menu": "Sýna í samhengisvalmynd",
   "Extensions": "Viðbætur",
-  "Not set": "Ekki stillt"
+  "Not set": "Ekki stillt",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Til að virkja þessa valmynd skaltu stilla „Ytri vinnustöð“ á möppu sem er til"
 }

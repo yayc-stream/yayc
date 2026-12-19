@@ -255,5 +255,6 @@
   "Post": "Објави",
   "Show in the context menu": "Прикажи у контекстном менију",
   "Extensions": "Проширења",
-  "Not set": "Није подешено"
+  "Not set": "Није подешено",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Da biste omogućili ovaj meni, podesite „Spoljni radni dir.“ na postojeći direktorijum"
 }

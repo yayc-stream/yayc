@@ -255,5 +255,6 @@
   "Post": "Publicar",
   "Show in the context menu": "Mostrar no menu de contexto",
   "Extensions": "Extensões",
-  "Not set": "Não definido"
+  "Not set": "Não definido",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Para ativar este menu, defina “Dir. de trabalho ext.” para um diretório existente"
 }

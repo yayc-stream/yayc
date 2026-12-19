@@ -255,5 +255,6 @@
   "Post": "Publicēt",
   "Show in the context menu": "Rādīt kontekstizvēlnē",
   "Extensions": "Paplašinājumi",
-  "Not set": "Nav iestatīts"
+  "Not set": "Nav iestatīts",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Lai iespējotu šo izvēlni, iestatiet “Ārējā darba mape” uz esošu mapi"
 }

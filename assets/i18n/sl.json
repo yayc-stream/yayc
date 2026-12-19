@@ -255,5 +255,6 @@
   "Post": "Objavi",
   "Show in the context menu": "Prikaži v kontekstnem meniju",
   "Extensions": "Razširitve",
-  "Not set": "Ni nastavljeno"
+  "Not set": "Ni nastavljeno",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Če želite omogočiti ta meni, nastavite »Zunanja delovna mapa« na obstoječo mapo"
 }

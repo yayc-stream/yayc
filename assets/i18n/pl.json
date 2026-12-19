@@ -255,5 +255,6 @@
   "Post": "Opublikuj",
   "Show in the context menu": "Pokaż w menu kontekstowym",
   "Extensions": "Rozszerzenia",
-  "Not set": "Nie ustawiono"
+  "Not set": "Nie ustawiono",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Aby włączyć to menu, ustaw „Zewn. katalog roboczy” na istniejący katalog"
 }

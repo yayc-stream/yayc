@@ -255,5 +255,6 @@
   "Post": "Objavi",
   "Show in the context menu": "Prikaži u kontekstnom izborniku",
   "Extensions": "Proširenja",
-  "Not set": "Nije postavljeno"
+  "Not set": "Nije postavljeno",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Za omogućavanje ovog izbornika postavite „Vanjski radni direktorij” na postojeći direktorij"
 }

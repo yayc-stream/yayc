@@ -255,5 +255,6 @@
   "Post": "投稿",
   "Show in the context menu": "コンテキストメニューに表示",
   "Extensions": "拡張機能",
-  "Not set": "未設定"
+  "Not set": "未設定",
+  "To enable this menu, set “Ext working dir” to an existing directory": "このメニューを有効にするには、「外部作業ディレクトリ」を既存のディレクトリに設定してください"
 }

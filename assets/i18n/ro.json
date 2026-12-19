@@ -255,5 +255,6 @@
   "Post": "Postează",
   "Show in the context menu": "Afișează în meniul contextual",
   "Extensions": "Extensii",
-  "Not set": "Nesetat"
+  "Not set": "Nesetat",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Pentru a activa acest meniu, setați „Dir. lucru ext.” la un director existent"
 }

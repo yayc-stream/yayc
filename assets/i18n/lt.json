@@ -255,5 +255,6 @@
   "Post": "Skelbti",
   "Show in the context menu": "Rodyti kontekstiniame meniu",
   "Extensions": "Plėtiniai",
-  "Not set": "Nenustatyta"
+  "Not set": "Nenustatyta",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Norėdami įjungti šį meniu, nustatykite „Išor. darbo katalogas“ į esamą katalogą"
 }

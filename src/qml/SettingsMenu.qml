@@ -491,11 +491,13 @@ Popup {
                     onActivated: smenu.openExtWorkDirEdit()
                 }
                 MenuRow {
+                    objectName: "extCommandsRow"
                     label: uiTr("External commands")
                     iconSource: "/icons/extension.svg"
                     chevron: true
                     visible: smenu.host && smenu.host.debugMode
-                    rowTooltip: uiTr("Configure commands run via the context menu")
+                    rowTooltip: rowEnabled ? uiTr("Configure commands run via the context menu")
+                                           : uiTr("To enable this menu, set “Ext working dir” to an existing directory")
                     rowEnabled: smenu.host && smenu.host.extWorkingDirExists
                     onActivated: smenu.openExtCommandsPopup()
                 }

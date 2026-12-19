@@ -255,5 +255,6 @@
   "Post": "Send",
   "Show in the context menu": "Vis i genvejsmenuen",
   "Extensions": "Udvidelser",
-  "Not set": "Ikke angivet"
+  "Not set": "Ikke angivet",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Angiv „Ekst. arbejdsmappe“ til en eksisterende mappe for at aktivere denne menu"
 }

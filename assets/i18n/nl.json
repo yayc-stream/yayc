@@ -255,5 +255,6 @@
   "Post": "Plaatsen",
   "Show in the context menu": "Weergeven in het contextmenu",
   "Extensions": "Extensies",
-  "Not set": "Niet ingesteld"
+  "Not set": "Niet ingesteld",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Stel “Ext werkmap” in op een bestaande map om dit menu in te schakelen"
 }

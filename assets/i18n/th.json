@@ -255,5 +255,6 @@
   "Post": "โพสต์",
   "Show in the context menu": "แสดงในเมนูคลิกขวา",
   "Extensions": "ส่วนขยาย",
-  "Not set": "ไม่ได้ตั้งค่า"
+  "Not set": "ไม่ได้ตั้งค่า",
+  "To enable this menu, set “Ext working dir” to an existing directory": "หากต้องการเปิดใช้เมนูนี้ ให้ตั้ง “ไดเรกทอรีทำงานภายนอก” เป็นไดเรกทอรีที่มีอยู่"
 }

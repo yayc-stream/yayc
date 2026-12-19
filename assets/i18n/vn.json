@@ -255,5 +255,6 @@
   "Post": "Đăng",
   "Show in the context menu": "Hiển thị trong menu ngữ cảnh",
   "Extensions": "Tiện ích mở rộng",
-  "Not set": "Chưa đặt"
+  "Not set": "Chưa đặt",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Để bật menu này, hãy đặt “Thư mục làm việc ngoài” thành một thư mục có sẵn"
 }

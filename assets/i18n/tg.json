@@ -255,5 +255,6 @@
   "Post": "I-post",
   "Show in the context menu": "Ipakita sa context menu",
   "Extensions": "Mga extension",
-  "Not set": "Hindi nakatakda"
+  "Not set": "Hindi nakatakda",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Para i-enable ang menu na ito, itakda ang “Ext working dir” sa isang umiiral na direktoryo"
 }

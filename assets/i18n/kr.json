@@ -255,5 +255,6 @@
   "Post": "게시",
   "Show in the context menu": "컨텍스트 메뉴에 표시",
   "Extensions": "확장 기능",
-  "Not set": "설정되지 않음"
+  "Not set": "설정되지 않음",
+  "To enable this menu, set “Ext working dir” to an existing directory": "이 메뉴를 사용하려면 “외부 작업 디렉터리”를 기존 디렉터리로 설정하세요"
 }

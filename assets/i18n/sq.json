@@ -255,5 +255,6 @@
   "Post": "Posto",
   "Show in the context menu": "Shfaq në menynë e kontekstit",
   "Extensions": "Shtesat",
-  "Not set": "Nuk është caktuar"
+  "Not set": "Nuk është caktuar",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Për ta aktivizuar këtë menu, vendosni “Dir. e punës së jashtme” në një direktori ekzistuese"
 }

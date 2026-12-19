@@ -255,5 +255,6 @@
   "Post": "पोस्ट करें",
   "Show in the context menu": "संदर्भ मेनू में दिखाएँ",
   "Extensions": "एक्सटेंशन",
-  "Not set": "सेट नहीं है"
+  "Not set": "सेट नहीं है",
+  "To enable this menu, set “Ext working dir” to an existing directory": "इस मेनू को सक्षम करने के लिए, “बाहरी वर्किंग डायरेक्टरी” को किसी मौजूदा डायरेक्टरी पर सेट करें"
 }

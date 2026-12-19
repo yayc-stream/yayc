@@ -255,5 +255,6 @@
   "Post": "Публикуване",
   "Show in the context menu": "Показване в контекстното меню",
   "Extensions": "Разширения",
-  "Not set": "Не е зададено"
+  "Not set": "Не е зададено",
+  "To enable this menu, set “Ext working dir” to an existing directory": "За да активирате това меню, задайте „Външна работна директория“ на съществуваща директория"
 }

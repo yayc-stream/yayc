@@ -255,5 +255,6 @@
   "Post": "Kirim",
   "Show in the context menu": "Tampilkan di menu konteks",
   "Extensions": "Ekstensi",
-  "Not set": "Belum diatur"
+  "Not set": "Belum diatur",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Untuk mengaktifkan menu ini, atur “Dir kerja eksternal” ke direktori yang ada"
 }

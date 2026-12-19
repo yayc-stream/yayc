@@ -255,5 +255,6 @@
   "Post": "Δημοσίευση",
   "Show in the context menu": "Εμφάνιση στο μενού περιεχομένου",
   "Extensions": "Επεκτάσεις",
-  "Not set": "Δεν έχει οριστεί"
+  "Not set": "Δεν έχει οριστεί",
+  "To enable this menu, set “Ext working dir” to an existing directory": "Για να ενεργοποιήσετε αυτό το μενού, ορίστε το «Εξ. φάκελος εργασίας» σε υπάρχοντα φάκελο"
 }

@@ -255,5 +255,6 @@
   "Post": "இடுக",
   "Show in the context menu": "சூழல் பட்டியலில் காட்டு",
   "Extensions": "நீட்டிப்புகள்",
-  "Not set": "அமைக்கப்படவில்லை"
+  "Not set": "அமைக்கப்படவில்லை",
+  "To enable this menu, set “Ext working dir” to an existing directory": "இந்த மெனுவை இயக்க, “வெளிப்புற வேலைக் கோப்பகம்” என்பதை ஏற்கனவே உள்ள கோப்பகத்திற்கு அமைக்கவும்"
 }
