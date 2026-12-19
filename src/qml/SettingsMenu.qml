@@ -90,6 +90,8 @@ Popup {
         property string iconSource: ""
         property bool chevron: false
         property bool destructive: false
+        property color iconTint: destructive ? YaycProperties.checkedButtonColor
+                                             : YaycProperties.iconColor
         property string shortcutText: ""
         property string rowTooltip: ""
         property alias rightItem: rightContainer.children
@@ -138,8 +140,7 @@ Popup {
                 ColorOverlay {
                     anchors.fill: rowIcon
                     source: rowIcon
-                    color: rowRoot.destructive ? YaycProperties.checkedButtonColor
-                                               : YaycProperties.iconColor
+                    color: rowRoot.iconTint
                 }
             }
             Label {
@@ -440,28 +441,35 @@ Popup {
                     }
                 }
 
+                // No directory: a warning icon, so it is seen before it is missed
                 MenuRow {
+                    objectName: "bookmarksRow"
                     label: uiTr("Bookmarks")
-                    iconSource: "qrc:/images/youtube-128.png"
+                    iconSource: smenu.youtubePath !== "" ? "qrc:/images/youtube-128.png" : "/icons/warning.svg"
+                    iconTint: smenu.youtubePath !== "" ? YaycProperties.iconColor : YaycProperties.checkedButtonColor
                     chevron: true
-                    rowTooltip: uiTr("Directory where bookmarks data is stored")
-                        + (smenu.youtubePath !== "" ? "\n" + smenu.youtubePath : "")
+                    rowTooltip: uiTr("Directory where bookmarks data is stored") + "\n"
+                        + (smenu.youtubePath !== "" ? smenu.youtubePath : uiTr("Not set"))
                     onActivated: smenu.openBookmarksEdit()
                 }
                 MenuRow {
+                    objectName: "historyRow"
                     label: uiTr("History")
-                    iconSource: "/icons/history.svg"
+                    iconSource: smenu.historyPath !== "" ? "/icons/history.svg" : "/icons/warning.svg"
+                    iconTint: smenu.historyPath !== "" ? YaycProperties.iconColor : YaycProperties.checkedButtonColor
                     chevron: true
-                    rowTooltip: uiTr("Directory where watch history is stored")
-                        + (smenu.historyPath !== "" ? "\n" + smenu.historyPath : "")
+                    rowTooltip: uiTr("Directory where watch history is stored") + "\n"
+                        + (smenu.historyPath !== "" ? smenu.historyPath : uiTr("Not set"))
                     onActivated: smenu.openHistoryEdit()
                 }
                 MenuRow {
+                    objectName: "profileRow"
                     label: uiTr("Profile")
-                    iconSource: "qrc:/images/google-chrome-is.svg"
+                    iconSource: smenu.profilePath !== "" ? "qrc:/images/google-chrome-is.svg" : "/icons/warning.svg"
+                    iconTint: smenu.profilePath !== "" ? YaycProperties.iconColor : YaycProperties.checkedButtonColor
                     chevron: true
-                    rowTooltip: uiTr("Chromium profile directory for login cookies")
-                        + (smenu.profilePath !== "" ? "\n" + smenu.profilePath : "")
+                    rowTooltip: uiTr("Chromium profile directory for login cookies") + "\n"
+                        + (smenu.profilePath !== "" ? smenu.profilePath : uiTr("Not set"))
                     onActivated: smenu.openProfileEdit()
                 }
                 MenuRow {
